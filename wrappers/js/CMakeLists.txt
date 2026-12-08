@@ -1,4 +1,4 @@
-find_package(Boost REQUIRED)
+find_package(Boost REQUIRED CONFIG)
 
 if(NOT EXISTS "${CMAKE_CURRENT_BINARY_DIR}/icu/source/common")
     file(

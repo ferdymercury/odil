@@ -1,4 +1,4 @@
-find_package(Boost REQUIRED COMPONENTS exception filesystem log)
+find_package(Boost REQUIRED CONFIG COMPONENTS exception filesystem log)
 find_package(ICU REQUIRED COMPONENTS uc)
 find_package(JsonCpp REQUIRED)
 if(WITH_DCMTK)
