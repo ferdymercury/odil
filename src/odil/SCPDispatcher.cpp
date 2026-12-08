@@ -12,6 +12,7 @@
 #include "odil/SCPDispatcher.h"
 #include "odil/Value.h"
 
+#include <iomanip>
 #include <map>
 #include <memory>
 #include <sstream>

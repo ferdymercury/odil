@@ -11,8 +11,9 @@
 #include <memory>
 #include <string>
 
+#include <chrono>
+
 #include <boost/asio.hpp>
-#include <boost/date_time.hpp>
 
 #include "odil/Exception.h"
 #include "odil/logging.h"
@@ -25,7 +26,7 @@ namespace dul
 
 Transport
 ::Transport()
-: _service(), _socket(nullptr), _timeout(boost::posix_time::pos_infin),
+: _service(), _socket(nullptr), _timeout(boost::asio::steady_timer::duration::max()),
   _deadline(_service)
 {
     // Nothing else
@@ -235,7 +236,15 @@ void
 Transport
 ::_start_deadline(Source & source, boost::system::error_code & error)
 {
-    auto const canceled = this->_deadline.expires_from_now(this->_timeout);
+    std::size_t canceled;
+    if(this->_timeout == boost::asio::steady_timer::duration::max())
+    {
+        canceled = this->_deadline.expires_at(boost::asio::steady_timer::time_point::max());
+    }
+    else
+    {
+        canceled = this->_deadline.expires_after(this->_timeout);
+    }
     if(canceled != 0)
     {
         throw Exception("TCP timer started with pending operations");
@@ -254,7 +263,7 @@ void
 Transport
 ::_stop_deadline()
 {
-    this->_deadline.expires_at(boost::posix_time::pos_infin);
+    this->_deadline.expires_at(boost::asio::steady_timer::time_point::max());
 }
 
 void

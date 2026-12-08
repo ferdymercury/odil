@@ -69,7 +69,6 @@ When building the Python wrappers, the Python interpreter and libraries default 
 .. _Boost.Python: http://www.boost.org/doc/libs/release/libs/python/
 .. _Boost Test: http://www.boost.org/doc/libs/release/libs/test/
 .. _CMake: https://cmake.org/
-.. _Date Time: http://www.boost.org/doc/libs/release/libs/date_time/
 .. _Debian: https://packages.debian.org/search?keywords=odil&searchon=sourcenames&suite=all&section=all
 .. _DCMTK: http://dicom.offis.de/dcmtk.php.en
 .. _Filesystem: http://www.boost.org/doc/libs/release/libs/filesystem/

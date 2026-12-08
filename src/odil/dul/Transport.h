@@ -12,8 +12,9 @@
 #include <memory>
 #include <string>
 
+#include <chrono>
+
 #include <boost/asio.hpp>
-#include <boost/date_time.hpp>
 
 // NOTE: the io_service type alias has been removed in boost 1.87.0
 #if BOOST_VERSION >= 108700
@@ -47,7 +48,7 @@ struct ODIL_API Transport
     typedef boost::asio::ip::tcp::socket Socket;
 
     /// @brief Duration of the timeout.
-    typedef boost::asio::deadline_timer::duration_type duration_type;
+    typedef boost::asio::steady_timer::duration duration_type;
 
     /// @brief Constructor.
     Transport();
@@ -98,7 +99,7 @@ private:
     boost::asio::io_service _service;
     std::shared_ptr<Socket> _socket;
     duration_type _timeout;
-    boost::asio::deadline_timer _deadline;
+    boost::asio::steady_timer _deadline;
 
     std::shared_ptr<boost::asio::ip::tcp::acceptor> _acceptor;
 
