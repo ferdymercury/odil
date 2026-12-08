@@ -4,7 +4,6 @@ As of November 11 2026, Odil is no longer supported or updated by the original d
 
 # Odil
 
-[![Build Status (Travis)](https://travis-ci.com/lamyj/odil.svg?branch=master)](https://travis-ci.com/lamyj/odil)
 [![Build Status (Appveyor)](https://ci.appveyor.com/api/projects/status/github/lamyj/odil?svg=true)](https://ci.appveyor.com/project/lamyj/odil)
 [![Conda Version](https://img.shields.io/conda/vn/conda-forge/odil.svg)](https://anaconda.org/conda-forge/odil)
 
@@ -15,7 +14,7 @@ Odil is a [DICOM][] library which provides a user-friendly C++11 and Python API 
 - Implementation of the DICOM web-services (WADO-RS, QIDO-RS, STOW-RS)
 - Conversion to and from [DCMTK][] data structures.
 
-Packaged versions of Odil are available on [Anaconda][] for Linux, macOS and Windows. Official packages are available for [Debian][] and [Ubuntu][], as well as [unofficial backports][].
+Packaged versions of Odil are available on [Anaconda][] for Linux, macOS and Windows. Official packages are available for [Debian][] and [Ubuntu][].
 
 Installation and usage instructions are available on the [documentation website][].
 
@@ -25,4 +24,3 @@ Installation and usage instructions are available on the [documentation website]
 [DICOM]: http://dicom.nema.org/
 [documentation website]: http://odil.readthedocs.io/
 [Ubuntu]: http://packages.ubuntu.com/search?keywords=odil&searchon=sourcenames&suite=all&section=all
-[unofficial backports]: https://github.com/lamyj/packages
