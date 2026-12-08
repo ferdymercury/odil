@@ -1,7 +1,6 @@
 # Important Note
 
-As of November 11 2026, Odil is no longer supported or updated. Current opened issues will stay unresolved, and current pull requests will stay unmerged. Many thanks to all contributors!
-
+As of November 11 2026, Odil is no longer supported or updated by the original developer [Julien Lamy](https://github.com/lamyj/odil). This fork will provide a basic maintenance so that it can be built with newer version of the dependent packages. All credit goes to the original developer and contributors therein, license stays unchanged.
 
 # Odil
 
