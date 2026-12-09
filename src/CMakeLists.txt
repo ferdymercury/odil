@@ -1,4 +1,4 @@
-find_package(Boost REQUIRED CONFIG COMPONENTS exception filesystem log)
+find_package(Boost REQUIRED CONFIG COMPONENTS filesystem log)
 find_package(ICU REQUIRED COMPONENTS uc)
 find_package(JsonCpp REQUIRED)
 if(WITH_DCMTK)
@@ -39,7 +39,7 @@ target_include_directories(
 target_link_libraries(
     libodil 
     PUBLIC
-        Boost::exception Boost::filesystem Boost::log 
+        Boost::filesystem Boost::log 
         ICU::uc JsonCpp::JsonCpp
         $<$<PLATFORM_ID:Windows>:netapi32>
         # WARNING Need to link with bcrypt explicitly, 
