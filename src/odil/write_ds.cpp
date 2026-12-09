@@ -8,6 +8,7 @@
 
 #include "odil/write_ds.h"
 
+#include <algorithm>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -121,53 +122,70 @@ namespace odil
 
 void write_ds(double f, char * buffer, int size)
 {
-    // Negative number: add initial '-' to buffer and process as positive number
-    if(f < 0)
+    // buffer length for DS is 17, 16 chars + 1 nul terminator, so size = 17
+    if(size <= 0)
+    {
+        return;
+    }
+
+    if(!std::isfinite(f))
+    {
+        snprintf(buffer, size, "%g", f);
+        return;
+    }
+
+    // Reserve 1 byte for the trailing '\0' so buffer[size] never overflows
+    size -= 1;
+    // so now size is 16 and means no longer the buffer size but the actual string length
+
+    // Negative number (including -0.0): add initial '-' to buffer and process as positive
+    if(std::signbit(f))
     {
         f = -f;
         size -= 1;
         *buffer = '-';
         ++buffer;
     }
-    
-    
+
+    if(size <= 0)
+    {
+        *buffer = '\0';
+        return;
+    }
+
     char line[40];
-    sprintf(line, "%1.16e", f);
-    
-    if(line[0] == '-')
-    {
-        // Happens in the case of -0, other negative numbers have been already
-        // handled
-        f = -f;
-        size -= 1;
-        *buffer = '-';
-        ++buffer;
-        sprintf(line, "%1.16e", f);
-    }
-    
+    snprintf(line, sizeof(line), "%1.16e", f);
+
     char * mantissa = line+1;
     *mantissa = line[0];
-    
+
     auto const end_of_mantissa = strcspn(mantissa, "eE");
     mantissa[end_of_mantissa] = '\0';
     int const exponent = strtol(mantissa + end_of_mantissa + 1, NULL, 10);
-    
+
     if((exponent >= size) || (exponent < -3))
     {
-        char exponent_buffer[6];
-        auto const exponent_length = sprintf(exponent_buffer, "e%d", exponent);
-        
+        char exponent_buffer[16];
+        auto const exponent_length = snprintf(
+            exponent_buffer, sizeof(exponent_buffer), "e%d", exponent);
+
+        if(size < 2 + exponent_length)
+        {
+            buffer[0] = '\0';
+            return;
+        }
         auto const i = roundat(
                 mantissa, size - 1 - exponent_length, exponent, size);
         if(i == 1)
         {
             strncpy(buffer, mantissa, size);
+            buffer[size] = '\0';
             return;
         }
         buffer[0] = mantissa[0];
         buffer[1] = '.';
         strncpy(buffer + i + 2, mantissa + 1, size - 2 - exponent_length);
-        buffer[size-exponent_length] = 0;
+        buffer[size-exponent_length] = '\0';
         clean(buffer);
         strcat(buffer, exponent_buffer);
     }
@@ -175,6 +193,7 @@ void write_ds(double f, char * buffer, int size)
     {
         roundat(mantissa, exponent + 1, exponent, size);
         strncpy(buffer, mantissa, size);
+        buffer[size] = '\0';
     }
     else if(exponent >= 0)
     {
@@ -182,20 +201,27 @@ void write_ds(double f, char * buffer, int size)
         if(i == 1)
         {
             strncpy(buffer, mantissa, size);
+            buffer[size] = '\0';
             return;
         }
         strncpy(buffer, mantissa, exponent + 1);
         buffer[exponent + 1] = '.';
-        strncpy(buffer + exponent + 2, mantissa + exponent + 1, size - exponent - 1);
-        buffer[size] = 0;
+        strncpy(buffer + exponent + 2, mantissa + exponent + 1, size - exponent - 2);
+        buffer[size] = '\0';
         clean(buffer);
     }
     else
     {
+        if(size <= -exponent)
+        {
+            buffer[0] = '\0';
+            return;
+        }
         int const i = roundat(mantissa, size + 1 + exponent, exponent, size);
         if (i == 1)
         {
             strncpy(buffer, mantissa, size);
+            buffer[size] = '\0';
             return;
         }
         buffer[0] = '.';
@@ -203,13 +229,8 @@ void write_ds(double f, char * buffer, int size)
         {
             buffer[j+1] = '0';
         }
-        if((i == 1) && (exponent != -1))
-        {
-            buffer[-exponent] = '1';
-            ++buffer;
-        }
-        strncpy(buffer - exponent, mantissa, size + 1 + exponent);
-        buffer[size] = 0;
+        strncpy(buffer - exponent, mantissa, size + exponent);
+        buffer[size] = '\0';
         clean(buffer);
     }
 }
