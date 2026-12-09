@@ -16,6 +16,8 @@
 #include "odil/message/CStoreRequest.h"
 #include "odil/message/NSetRequest.h"
 
+#include <iostream>
+
 class FindGenerator: public odil::SCP::DataSetGenerator
 {
 public:

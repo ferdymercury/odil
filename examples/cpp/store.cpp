@@ -4,6 +4,8 @@
 #include "odil/Reader.h"
 #include "odil/StoreSCU.h"
 
+#include <fstream>
+
 int main(int argc, char** argv)
 {
     odil::Association association;
