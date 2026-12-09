@@ -25,6 +25,7 @@ set_target_properties(
     pyodil PROPERTIES 
     OUTPUT_NAME _odil 
     FOLDER "Wrappers"
+    NO_SONAME ON
     $<$<PLATFORM_ID:Darwin>:SUFFIX .so>)
 
 execute_process(
