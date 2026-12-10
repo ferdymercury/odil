@@ -60,7 +60,7 @@ DataSet
     }
     else
     {
-        iterator->second = element;
+        iterator->second = std::move(element);
     }
 }
 
