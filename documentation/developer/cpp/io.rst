@@ -122,7 +122,7 @@ The following snippet saves a data set to an XML file:
       auto const xml = odil.as_xml(data_set);
       
       std::ofstream foo{"foo.xml"};
-      boost::propery_tree::write_xml(foo, xml);
+      boost::property_tree::write_xml(foo, xml);
       
       return 0;
   }
@@ -139,7 +139,7 @@ The following snippet loads a data set from an XML file:
   {
       std::ifstream foo{"foo.xml"};
       boost::property_tree::ptree xml;
-      boost::propery_tree::read_xml(foo, xml);
+      boost::property_tree::read_xml(foo, xml);
       
       auto const data_set = odil::as_dataset(xml);
       

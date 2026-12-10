@@ -265,9 +265,9 @@ WADORSRequest
 
 void
 WADORSRequest
-::set_include_character_set_in_query(bool include_charcter_set_in_query)
+::set_include_character_set_in_query(bool include_character_set_in_query)
 {
-    this->_include_character_set_in_query = include_charcter_set_in_query;
+    this->_include_character_set_in_query = include_character_set_in_query;
 }
 
 Type
