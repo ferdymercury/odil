@@ -284,7 +284,7 @@ Association
     this->_state_machine.receive(data);
     this->_state_machine.receive_pdu(data);
 
-    if(data.pdu == NULL)
+    if(data.pdu == nullptr)
     {
         // We have rejected the request
         if(!data.reject)

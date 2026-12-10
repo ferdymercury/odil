@@ -580,7 +580,7 @@ StateMachine
             data.reject->get_result(), data.reject->get_source(),
             data.reject->get_reason());
         this->_send_pdu(data, 0x03);
-        data.pdu = NULL;
+        data.pdu = nullptr;
     }
     else
     {

@@ -159,7 +159,7 @@ get_binary(DcmElement const & element, unsigned long const position)
     TValueType result;
     OFCondition condition;
 
-    typename TValueType::value_type * data=NULL;
+    typename TValueType::value_type * data=nullptr;
     if(evr == EVR_OB || evr == EVR_UN)
     {
         Uint8 * typed_data;
