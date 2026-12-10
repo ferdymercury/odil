@@ -115,7 +115,7 @@ DcmElement * convert(const Tag & tag, Element const & source)
 {
     DcmTag const destination_tag(convert(tag), convert(source.vr));
 
-    DcmElement * destination = NULL;
+    DcmElement * destination = nullptr;
     if(source.vr == VR::AE)
     {
         destination = new DcmApplicationEntity(destination_tag);
@@ -422,7 +422,7 @@ Element convert(DcmElement * source)
     {
         destination = std::make_shared<Element>(Value::DataSets(), destination_vr);
         DcmSequenceOfItems * sequence = dynamic_cast<DcmSequenceOfItems*>(source);
-        if(sequence == NULL)
+        if(sequence == nullptr)
         {
             throw Exception("Element is not a DcmSequenceOfItems");
         }

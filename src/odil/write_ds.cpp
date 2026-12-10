@@ -161,7 +161,7 @@ void write_ds(double f, char * buffer, int size)
 
     auto const end_of_mantissa = strcspn(mantissa, "eE");
     mantissa[end_of_mantissa] = '\0';
-    int const exponent = strtol(mantissa + end_of_mantissa + 1, NULL, 10);
+    int const exponent = strtol(mantissa + end_of_mantissa + 1, nullptr, 10);
 
     if((exponent >= size) || (exponent < -3))
     {
