@@ -8,6 +8,7 @@
 
 #include "odil/MoveSCU.h"
 
+#include <atomic>
 #include <chrono>
 #include <functional>
 #include <thread>
@@ -94,22 +95,19 @@ MoveSCU
     std::shared_ptr<message::CMoveRequest const> request,
     StoreCallback store_callback, MoveCallback move_callback) const
 {
-    this->_association.send_message(request, this->_affected_sop_class);
-
     // Receive the responses
+    std::thread accept_thread;
     Association store_association;
-    bool done = false;
+    std::atomic<bool> accept_done{false};
     if(this->_incoming_port != 0)
     {
-        while(!done)
-        {
-            // Use a small timeout to avoid blocking for a long time.
-            std::chrono::milliseconds const timeout(10);
-            store_association.set_tcp_timeout(timeout);
-            store_association.set_message_timeout(timeout);
-
-            if(!store_association.is_associated())
+        accept_thread = std::thread([this, &store_association, &accept_done]() {
+            while(!accept_done)
             {
+                // Use a small timeout to avoid blocking for a long time.
+                std::chrono::milliseconds const timeout(10);
+                store_association.set_tcp_timeout(timeout);
+                store_association.set_message_timeout(timeout);
                 try
                 {
                     store_association.receive_association(
@@ -118,21 +116,36 @@ MoveSCU
                         this->_association.get_tcp_timeout());
                     store_association.set_message_timeout(
                         this->_association.get_message_timeout());
+                    accept_done = true;
                 }
                 catch(std::exception const &)
                 {
-                    std::this_thread::sleep_for(std::chrono::milliseconds(10));
-                }
-
-                if(store_association.is_associated())
-                {
-                    done = true;
-                }
-                else if(this->_association.get_transport().get_socket()->available() > 0)
-                {
-                    done = true;
+                    std::this_thread::sleep_for(std::chrono::milliseconds(5));
                 }
             }
+        });
+        // Give the acceptor thread a brief moment to bind _incoming_port
+        std::this_thread::sleep_for(std::chrono::milliseconds(10));
+    }
+
+    this->_association.send_message(request, this->_affected_sop_class);
+
+    if(this->_incoming_port != 0)
+    {
+        while(!accept_done)
+        {
+            if(this->_association.get_transport().get_socket()->available() > 0)
+            {
+                accept_done = true;
+            }
+            else
+            {
+                std::this_thread::sleep_for(std::chrono::milliseconds(5));
+            }
+        }
+        if(accept_thread.joinable())
+        {
+            accept_thread.join();
         }
     }
 
