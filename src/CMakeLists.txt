@@ -7,7 +7,7 @@ if(WITH_DCMTK)
     find_package(PNG QUIET)
     find_package(LibXml2 QUIET)
 
-    find_package(DCMTK REQUIRED COMPONENTS ofstd oflog dcmdata dcmjpeg dcmjpls)
+    find_package(DCMTK REQUIRED COMPONENTS ofstd oflog dcmdata dcmimgle dcmimage dcmjpeg dcmjpls)
     find_package(ZLIB REQUIRED)
 endif()
 
@@ -55,7 +55,7 @@ if(WITH_DCMTK)
         target_include_directories(libodil PUBLIC ${DCMTK_INCLUDE_DIRS})
         target_link_libraries(libodil PUBLIC ${DCMTK_LIBRARIES})
     else()
-        target_link_libraries(libodil PUBLIC DCMTK::ofstd DCMTK::oflog DCMTK::dcmdata DCMTK::dcmjpeg DCMTK::dcmjpls ZLIB::ZLIB)
+        target_link_libraries(libodil PUBLIC DCMTK::ofstd DCMTK::oflog DCMTK::dcmdata DCMTK::dcmimgle DCMTK::dcmimage DCMTK::dcmjpeg DCMTK::dcmjpls ZLIB::ZLIB)
     endif()
 endif()
 

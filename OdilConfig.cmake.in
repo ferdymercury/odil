@@ -23,7 +23,7 @@ if("@WITH_DCMTK@")
     find_dependency(PNG QUIET)
     find_dependency(LibXml2 QUIET)
 
-    find_dependency(DCMTK REQUIRED COMPONENTS ofstd oflog dcmdata dcmjpeg dcmjpls)
+    find_dependency(DCMTK REQUIRED COMPONENTS ofstd oflog dcmdata dcmimgle dcmimage dcmjpeg dcmjpls)
     find_dependency(ZLIB REQUIRED)
 endif()
 
