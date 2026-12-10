@@ -36,9 +36,7 @@ def transcode(input, output, format, transfer_syntax, pretty_print):
             kwargs["transfer_syntax"] = transfer_syntax
         else:
             kwargs["transfer_syntax"] = None
-    elif format == "json":
-        kwargs["pretty_print"] = pretty_print
-    elif format == "xml":
+    elif format in {"json", "xml"}:
         kwargs["pretty_print"] = pretty_print
 
     globals()["as_{}".format(format)](input, output, **kwargs)
