@@ -1,7 +1,6 @@
 find_package(
     Boost COMPONENTS filesystem log unit_test_framework REQUIRED CONFIG)
-find_package(DCMTK REQUIRED)
-find_package(TIFF REQUIRED)
+find_package(DCMTK REQUIRED COMPONENTS ofstd oflog dcmdata dcmjpeg dcmjpls)
 find_package(ZLIB REQUIRED)
 find_package(JsonCpp REQUIRED)
 
