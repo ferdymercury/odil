@@ -1,3 +1,8 @@
+# Optional ones: (required in Conda to avoid config errors)
+find_package(TIFF CONFIG QUIET)
+find_package(PNG QUIET)
+find_package(LibXml2 QUIET)
+
 find_package(DCMTK REQUIRED COMPONENTS oflog ofstd dcmdata dcmnet)
 find_package(ZLIB REQUIRED)
 
