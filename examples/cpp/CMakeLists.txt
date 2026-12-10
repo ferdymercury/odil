@@ -1,4 +1,10 @@
 find_package(Boost REQUIRED CONFIG)
+
+# Optional ones: (required in Conda to avoid config errors)
+find_package(TIFF CONFIG QUIET)
+find_package(PNG QUIET)
+find_package(LibXml2 QUIET)
+
 find_package(DCMTK REQUIRED COMPONENTS ofstd oflog dcmdata dcmjpeg dcmjpls)
 find_package(JsonCpp REQUIRED)
 
