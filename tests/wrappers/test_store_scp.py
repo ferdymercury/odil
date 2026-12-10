@@ -12,6 +12,34 @@ if sys.platform != "win32" and multiprocessing.get_start_method(True) is None:
 
 import odil
 
+def run_server(use_abort):
+    called = [False]
+    def store_callback(message):
+        called[0] = True
+        return 0
+
+    association = odil.Association()
+    association.set_tcp_timeout(1)
+    association.receive_association("v4", 11113)
+
+    store_scp = odil.StoreSCP(association)
+    store_scp.set_callback(store_callback)
+
+    message = association.receive_message()
+    store_scp(message)
+
+    termination_ok = False
+
+    try:
+        association.receive_message()
+    except odil.AssociationReleased:
+        termination_ok = True
+
+    if called[0] and termination_ok:
+        sys.exit(0)
+    else:
+        sys.exit(1)
+
 class TestStoreSCP(unittest.TestCase):
     def __init__(self, *args, **kwargs):
         unittest.TestCase.__init__(self, *args, **kwargs)
@@ -39,7 +67,7 @@ class TestStoreSCP(unittest.TestCase):
         shutil.rmtree(self.directory)
 
     def test_store_scp_release(self):
-        process = multiprocessing.Process(target=self.run_server, args=(False,))
+        process = multiprocessing.Process(target=run_server, args=(False,))
         process.start()
         time.sleep(0.5)
         client_code = self.run_client()
@@ -55,34 +83,6 @@ class TestStoreSCP(unittest.TestCase):
             os.path.join(self.directory, "data.dcm")]
 
         return subprocess.call(command)
-
-    def run_server(self, use_abort):
-        called = [False]
-        def store_callback(message):
-            called[0] = True
-            return 0
-
-        association = odil.Association()
-        association.set_tcp_timeout(1)
-        association.receive_association("v4", 11113)
-
-        store_scp = odil.StoreSCP(association)
-        store_scp.set_callback(store_callback)
-
-        message = association.receive_message()
-        store_scp(message)
-
-        termination_ok = False
-
-        try:
-            association.receive_message()
-        except odil.AssociationReleased:
-            termination_ok = True
-
-        if called[0] and termination_ok:
-            sys.exit(0)
-        else:
-            sys.exit(1)
 
 if __name__ == "__main__":
     unittest.main()
