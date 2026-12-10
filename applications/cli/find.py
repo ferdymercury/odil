@@ -48,7 +48,7 @@ def find(host, port, calling_ae_title, called_ae_title, level, keys, decode_uids
     
     sop_class = getattr(
         odil.registry,
-        "{}RootQueryRetrieveInformationModelFind".format(level.capitalize()))
+        f"{level.capitalize()}RootQueryRetrieveInformationModelFind")
     
     find_pc = odil.AssociationParameters.PresentationContext(
         1, sop_class,

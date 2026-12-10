@@ -19,7 +19,7 @@ def add_subparser(subparsers):
 
 def print_(inputs, print_header, decode_uids):
     for input in inputs:
-        logging.info("Printing {}".format(input))
+        logging.info(f"Printing {input}")
         with odil.open(input) as stream:
             header, data_set = odil.Reader.read_file(stream)
 
@@ -37,7 +37,7 @@ def print_(inputs, print_header, decode_uids):
 def print_data_set(
         data_set, decode_uids, padding, max_length, specific_character_set):
     for tag, element in data_set.items():
-        name = "{:04x},{:04x}".format(tag.group, tag.element)
+        name = f"{tag.group:04x},{tag.element:04x}"
         if tag in odil.registry.public_dictionary:
             entry = odil.registry.public_dictionary[tag]
             name = entry.name
