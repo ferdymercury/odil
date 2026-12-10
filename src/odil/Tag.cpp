@@ -143,6 +143,10 @@ Tag
         {
             found = false;
         }
+        catch(std::out_of_range const &)
+        {
+            found = false;
+        }
     }
     
     if(!found)
