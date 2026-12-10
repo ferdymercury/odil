@@ -52,7 +52,7 @@ foreach(test_file ${tests})
         target_include_directories(test_${test} PUBLIC ${DCMTK_INCLUDE_DIRS})
         target_link_libraries(test_${test} PUBLIC ${DCMTK_LIBRARIES})
     else()
-        target_link_libraries(test_${test} PUBLIC DCMTK::DCMTK ZLIB::ZLIB)
+        target_link_libraries(test_${test} PUBLIC DCMTK::ofstd DCMTK::oflog DCMTK::dcmdata DCMTK::dcmjpeg DCMTK::dcmjpls ZLIB::ZLIB)
     endif()
     
     set_target_properties(
