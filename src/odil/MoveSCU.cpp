@@ -119,9 +119,9 @@ MoveSCU
                     store_association.set_message_timeout(
                         this->_association.get_message_timeout());
                 }
-                catch(Exception const & e)
+                catch(std::exception const &)
                 {
-                    // Ignore
+                    std::this_thread::sleep_for(std::chrono::milliseconds(10));
                 }
 
                 if(store_association.is_associated())
