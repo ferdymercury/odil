@@ -117,7 +117,7 @@ def get(
     get = odil.GetSCU(association)
     get.set_affected_sop_class(get_syntax)
     
-    class Callback(object):
+    class Callback:
         def __init__(self, directory):
             self.directory = directory
             self.completed = 0
