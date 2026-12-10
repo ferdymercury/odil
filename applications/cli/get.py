@@ -299,6 +299,4 @@ def find_abstract_syntaxes(
     return sop_classes
 
 def to_iso_9660(value):
-    value = value[:8].upper()
-    value = re.sub(r"[^A-Z0-9_]", "_", value)
-    return value
+    return re.sub(r"[^A-Z0-9_]", "_", value[:8].upper())
