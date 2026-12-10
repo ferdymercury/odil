@@ -2,7 +2,14 @@ include(CMakeFindDependencyMacro)
 
 set(ICU_ROOT @ICU_ROOT@)
 
-find_dependency(Boost REQUIRED CONFIG COMPONENTS filesystem log)
+find_dependency(
+  Boost
+  REQUIRED
+  CONFIG
+  COMPONENTS
+  filesystem
+  log
+  iostreams)
 find_dependency(ICU REQUIRED COMPONENTS uc)
 
 get_filename_component(ODIL_CMAKE_DIR "${CMAKE_CURRENT_LIST_FILE}" PATH)
@@ -21,5 +28,5 @@ if("@WITH_DCMTK@")
 endif()
 
 if(NOT TARGET Odil::Odil)
-    include("${ODIL_CMAKE_DIR}/OdilTargets.cmake")
+  include("${ODIL_CMAKE_DIR}/OdilTargets.cmake")
 endif()

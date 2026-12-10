@@ -18,6 +18,9 @@
 #include <string>
 #include <utility>
 
+#include <boost/iostreams/filter/zlib.hpp>
+#include <boost/iostreams/filtering_stream.hpp>
+
 #include "odil/DataSet.h"
 #include "odil/Element.h"
 #include "odil/endian.h"
@@ -288,10 +291,30 @@ Reader
         throw Exception("Empty Transfer Syntax UID");
     }
 
-    Reader data_set_reader(
-        stream, meta_information->as_string(registry::TransferSyntaxUID)[0],
-        keep_group_length);
-    auto data_set = data_set_reader.read_data_set(halt_condition);
+    auto const transfer_syntax =
+        meta_information->as_string(registry::TransferSyntaxUID)[0];
+
+    std::shared_ptr<DataSet> data_set;
+    if(transfer_syntax == registry::DeflatedExplicitVRLittleEndian)
+    {
+        boost::iostreams::filtering_istream inflated_stream;
+        boost::iostreams::zlib_params params;
+        params.noheader = true;
+        inflated_stream.push(boost::iostreams::zlib_decompressor(params));
+        inflated_stream.push(stream);
+
+        Reader data_set_reader(inflated_stream,
+                               registry::ExplicitVRLittleEndian,
+                               keep_group_length);
+        data_set = data_set_reader.read_data_set(halt_condition);
+    }
+    else
+    {
+        Reader data_set_reader(stream, transfer_syntax, keep_group_length);
+        data_set = data_set_reader.read_data_set(halt_condition);
+    }
+
+    return std::make_pair(meta_information, data_set);
 
     return std::make_pair(meta_information, data_set);
 }
