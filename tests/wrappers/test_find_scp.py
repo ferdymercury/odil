@@ -39,9 +39,35 @@ class Generator(odil.FindSCP.DataSetGenerator):
     def get(self):
         return self._responses[self._response_index]
 
+def run_server():
+    association = odil.Association()
+    association.set_tcp_timeout(1)
+    association.receive_association("v4", 11113)
+
+    find_scp = odil.FindSCP(association)
+    generator = Generator()
+    find_scp.set_generator(generator)
+
+    message = association.receive_message()
+    find_scp(message)
+    
+    termination_ok = False
+
+    try:
+        association.receive_message()
+    except odil.AssociationReleased:
+        termination_ok = True
+    except odil.AssociationAborted:
+        pass
+    
+    if termination_ok:
+        sys.exit(0)
+    else:
+        sys.exit(1)
+
 class TestFindSCP(unittest.TestCase):
     def test_find_scp_release(self):
-        process = multiprocessing.Process(target=self.run_server)
+        process = multiprocessing.Process(target=run_server)
         process.start()
         time.sleep(0.5)
         data_sets = self.run_client()
@@ -83,32 +109,6 @@ class TestFindSCP(unittest.TestCase):
             os.remove(file_)
         
         return data_sets
-
-    def run_server(self):
-        association = odil.Association()
-        association.set_tcp_timeout(1)
-        association.receive_association("v4", 11113)
-
-        find_scp = odil.FindSCP(association)
-        generator = Generator()
-        find_scp.set_generator(generator)
-
-        message = association.receive_message()
-        find_scp(message)
-        
-        termination_ok = False
-
-        try:
-            association.receive_message()
-        except odil.AssociationReleased:
-            termination_ok = True
-        except odil.AssociationAborted:
-            pass
-        
-        if termination_ok:
-            sys.exit(0)
-        else:
-            sys.exit(1)
 
 if __name__ == "__main__":
     unittest.main()

@@ -9,9 +9,41 @@ if sys.platform != "win32" and multiprocessing.get_start_method(True) is None:
 
 import odil
 
+def _run_server(use_abort):
+    called = [False]
+    def echo_callback(message):
+        called[0] = True
+        return 0
+
+    association = odil.Association()
+    association.set_tcp_timeout(1)
+    association.receive_association("v4", 11113)
+
+    echo_scp = odil.EchoSCP(association)
+    echo_scp.set_callback(echo_callback)
+
+    message = association.receive_message()
+    echo_scp(message)
+
+    termination_ok = False
+
+    try:
+        association.receive_message()
+    except odil.AssociationReleased:
+        if not use_abort:
+            termination_ok = True
+    except odil.AssociationAborted:
+        if use_abort:
+            termination_ok = True
+
+    if called[0] and termination_ok:
+        sys.exit(0)
+    else:
+        sys.exit(1)
+
 class TestEchoSCP(unittest.TestCase):
     def test_echo_scp_release(self):
-        process = multiprocessing.Process(target=self.run_server, args=(False,))
+        process = multiprocessing.Process(target=_run_server, args=(False,))
         process.start()
         time.sleep(0.5)
         client_code = self.run_client(False)
@@ -22,7 +54,7 @@ class TestEchoSCP(unittest.TestCase):
         self.assertEqual(server_code, 0)
     
     def test_echo_scp_abort(self):
-        process = multiprocessing.Process(target=self.run_server, args=(True,))
+        process = multiprocessing.Process(target=_run_server, args=(True,))
         process.start()
         time.sleep(0.5)
         client_code = self.run_client(True)
@@ -39,38 +71,6 @@ class TestEchoSCP(unittest.TestCase):
         command.extend(["localhost", "11113"])
         
         return subprocess.call(command)
-
-    def run_server(self, use_abort):
-        called = [False]
-        def echo_callback(message):
-            called[0] = True
-            return 0
-
-        association = odil.Association()
-        association.set_tcp_timeout(1)
-        association.receive_association("v4", 11113)
-
-        echo_scp = odil.EchoSCP(association)
-        echo_scp.set_callback(echo_callback)
-
-        message = association.receive_message()
-        echo_scp(message)
-        
-        termination_ok = False
-
-        try:
-            association.receive_message()
-        except odil.AssociationReleased:
-            if not use_abort:
-                termination_ok = True
-        except odil.AssociationAborted:
-            if use_abort:
-                termination_ok = True
-        
-        if called[0] and termination_ok:
-            sys.exit(0)
-        else:
-            sys.exit(1)
 
 if __name__ == "__main__":
     unittest.main()
