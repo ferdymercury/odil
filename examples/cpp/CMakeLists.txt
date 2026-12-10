@@ -1,5 +1,5 @@
 find_package(Boost REQUIRED CONFIG)
-find_package(DCMTK REQUIRED)
+find_package(DCMTK REQUIRED COMPONENTS ofstd oflog dcmdata dcmjpeg dcmjpls)
 find_package(JsonCpp REQUIRED)
 
 include_directories(

@@ -1,6 +1,6 @@
 find_package(
     Boost COMPONENTS filesystem log unit_test_framework REQUIRED CONFIG)
-find_package(DCMTK REQUIRED COMPONENTS ofstd oflog dcmdata dcmjpeg dcmjpls)
+find_package(DCMTK REQUIRED COMPONENTS ofstd oflog dcmdata dcmjpeg dcmjpls dcmnet)
 find_package(ZLIB REQUIRED)
 find_package(JsonCpp REQUIRED)
 
@@ -52,7 +52,7 @@ foreach(test_file ${tests})
         target_include_directories(test_${test} PUBLIC ${DCMTK_INCLUDE_DIRS})
         target_link_libraries(test_${test} PUBLIC ${DCMTK_LIBRARIES})
     else()
-        target_link_libraries(test_${test} PUBLIC DCMTK::ofstd DCMTK::oflog DCMTK::dcmdata DCMTK::dcmjpeg DCMTK::dcmjpls ZLIB::ZLIB)
+        target_link_libraries(test_${test} PUBLIC DCMTK::ofstd DCMTK::oflog DCMTK::dcmdata DCMTK::dcmnet DCMTK::dcmjpeg DCMTK::dcmjpls ZLIB::ZLIB)
     endif()
     
     set_target_properties(
