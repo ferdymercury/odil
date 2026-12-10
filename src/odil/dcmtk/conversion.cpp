@@ -10,6 +10,8 @@
 
 #include <memory>
 
+#include <boost/algorithm/string/join.hpp>
+
 #include <dcmtk/config/osconfig.h>
 #include <dcmtk/dcmdata/dctk.h>
 
@@ -161,12 +163,26 @@ DcmElement * convert(const Tag & tag, Element const & source)
             convert<Value::Strings>(source, destination, &Element::as_string);
         }
     }
-    else if (source.vr == VR::DS)
+    else if(source.vr == VR::DS)
     {
         destination = new DcmDecimalString(destination_tag);
         if(!source.empty())
         {
-            convert<Value::Reals>(source, destination, &Element::as_real);
+            if(source.is_real())
+            {
+                convert<Value::Reals>(source, destination, &Element::as_real);
+            }
+            else if(source.is_string())
+            {
+                std::string const joined =
+                    boost::algorithm::join(source.as_string(), "\\");
+                auto const condition = destination->putString(joined.c_str());
+                if(condition.bad()) { throw Exception(condition.text()); }
+            }
+            else
+            {
+                throw Exception("Type mismatch");
+            }
         }
     }
     else if (source.vr == VR::DT)
@@ -193,12 +209,26 @@ DcmElement * convert(const Tag & tag, Element const & source)
             convert<Value::Reals, Float32>(source, destination, &Element::as_real);
         }
     }
-    else if (source.vr == VR::IS)
+    else if(source.vr == VR::IS)
     {
         destination = new DcmIntegerString(destination_tag);
         if(!source.empty())
         {
-            convert<Value::Integers>(source, destination, &Element::as_int);
+            if(source.is_int())
+            {
+                convert<Value::Integers>(source, destination, &Element::as_int);
+            }
+            else if(source.is_string())
+            {
+                std::string const joined =
+                    boost::algorithm::join(source.as_string(), "\\");
+                auto const condition = destination->putString(joined.c_str());
+                if(condition.bad()) { throw Exception(condition.text()); }
+            }
+            else
+            {
+                throw Exception("Type mismatch");
+            }
         }
     }
     else if (source.vr == VR::LO)
