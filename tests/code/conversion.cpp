@@ -158,7 +158,7 @@ BOOST_AUTO_TEST_CASE(vr##ToOdil) \
 
 ElementTest(
     AE, odil::Value::Strings, DcmApplicationEntity,
-    odil::Value::Strings({"foo", "bar"}), &odil::Element::as_string);
+    odil::Value::Strings({"FOO", "BAR"}), &odil::Element::as_string);
 
 ElementTest(
     AS, odil::Value::Strings, DcmAgeString,
