@@ -67,7 +67,7 @@ def print_data_set(
                 getter = lambda: [
                     odil.as_unicode(x, specific_character_set)
                     for x in element.as_string()]
-            value = [x for x in getter()]
+            value = list(getter())
 
             if decode_uids and element.vr == odil.VR.UI:
                 value = [
