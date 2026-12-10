@@ -58,7 +58,7 @@ def print_data_set(
         else:
             getter = None
             if element.empty():
-                getter = lambda: []
+                getter = list
             elif element.is_int():
                 getter = element.as_int
             elif element.is_real():
