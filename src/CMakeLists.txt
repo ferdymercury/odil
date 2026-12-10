@@ -3,6 +3,7 @@ find_package(ICU REQUIRED COMPONENTS uc)
 find_package(JsonCpp REQUIRED)
 if(WITH_DCMTK)
     find_package(DCMTK REQUIRED)
+    find_package(TIFF REQUIRED)
     find_package(ZLIB REQUIRED)
 endif()
 
