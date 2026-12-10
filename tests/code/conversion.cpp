@@ -85,7 +85,9 @@ void test_element_to_odil(
     TInputType const & source_value,
     TInputType const & (odil::Element::*getter)() const)
 {
-    DcmTag const source_tag(0xdead, 0xbeef, VEVR);
+    DcmTag const source_tag(
+        VEVR == EVR_AE ? DcmTagKey(0x0008, 0x0054) : DcmTagKey(0xdead, 0xbeef),
+        VEVR);
     TElementType source(source_tag);
     if(typeid(TInputType) == typeid(odil::Value::Strings) ||
         VEVR == EVR_IS || VEVR == EVR_DS)
