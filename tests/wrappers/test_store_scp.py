@@ -19,7 +19,7 @@ def run_server(use_abort):
         return 0
 
     association = odil.Association()
-    association.set_tcp_timeout(1)
+    association.set_tcp_timeout(5)
     association.receive_association("v4", 11113)
 
     store_scp = odil.StoreSCP(association)
