@@ -149,8 +149,9 @@ void run_client(Status * status)
             continue;
         }
 
-        std::ifstream stream(it->path().string());
+        std::ifstream stream(it->path().string(), std::ios::binary);
         auto data_set = odil::Reader::read_file(stream).second;
+        stream.close();
         status->responses.push_back(data_set);
 
         boost::filesystem::remove(it->path());
