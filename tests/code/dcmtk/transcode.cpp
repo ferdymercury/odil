@@ -2,9 +2,15 @@
 #include <boost/test/unit_test.hpp>
 
 #include <cstdint>
+#include <cstdio>
+#include <fstream>
 #include <memory>
 #include <sstream>
 #include <string>
+
+#include <dcmtk/dcmdata/dctk.h>
+#include <dcmtk/dcmdata/dcistrmb.h>
+#include <dcmtk/dcmjpls/djdecode.h>
 
 #include "odil/DataSet.h"
 #include "odil/Exception.h"
@@ -354,4 +360,111 @@ BOOST_AUTO_TEST_CASE(TranscodeMultiFrame)
         file.first->as_string(odil::registry::TransferSyntaxUID)[0]);
     BOOST_REQUIRE(file_decoded->as_binary(odil::registry::PixelData) ==
                   original->as_binary(odil::registry::PixelData));
+}
+
+BOOST_AUTO_TEST_CASE(TranscodeSigned16BitCTPhantom)
+{
+    auto ds = std::make_shared<odil::DataSet>();
+    ds->add(odil::registry::SOPClassUID, {odil::registry::CTImageStorage});
+    ds->add(odil::registry::SOPInstanceUID, {"1.2.826.0.1.3680043.8.498.5"});
+    ds->add(odil::registry::SamplesPerPixel, {1});
+    ds->add(odil::registry::PhotometricInterpretation, {"MONOCHROME2"});
+    ds->add(odil::registry::Rows, {16});
+    ds->add(odil::registry::Columns, {16});
+    ds->add(odil::registry::BitsAllocated, {16});
+    ds->add(odil::registry::BitsStored, {16});
+    ds->add(odil::registry::HighBit, {15});
+    ds->add(odil::registry::PixelRepresentation, {1});
+
+    // Signed 16-bit phantom: air (-1000 HU) margin with water (0 HU) center
+    odil::Value::Binary::value_type pixels(16 * 16 * 2);
+    for(int r = 0; r < 16; ++r)
+    {
+        for(int c = 0; c < 16; ++c)
+        {
+            std::int16_t const hu =
+                (r >= 4 && r < 12 && c >= 4 && c < 12) ? 0 : -1000;
+            auto const raw = static_cast<std::uint16_t>(hu);
+            std::size_t const idx = (r * 16 + c) * 2;
+            pixels[idx] = static_cast<std::uint8_t>(raw & 0xFF);
+            pixels[idx + 1] = static_cast<std::uint8_t>((raw >> 8) & 0xFF);
+        }
+    }
+    ds->add(odil::registry::PixelData, odil::Value::Binary{pixels},
+            odil::VR::OW);
+
+    std::stringstream stream(std::ios::in | std::ios::out | std::ios::binary);
+    odil::dcmtk::write_file(ds, stream, odil::registry::JPEGLSLossless,
+                            odil::dcmtk::JPEGLSParameters{true, 0});
+
+    stream.seekg(0);
+    auto const file = odil::Reader::read_file(stream);
+    auto const decoded = odil::dcmtk::transcode(
+        file.second, odil::registry::ExplicitVRLittleEndian, boost::blank{},
+        file.first->as_string(odil::registry::TransferSyntaxUID)[0]);
+    BOOST_REQUIRE(decoded->as_binary(odil::registry::PixelData) ==
+                  ds->as_binary(odil::registry::PixelData));
+}
+
+BOOST_AUTO_TEST_CASE(StringISAndDSToDcmtk)
+{
+    auto const dataset = std::make_shared<odil::DataSet>();
+    dataset->add(odil::registry::SOPClassUID, {odil::registry::CTImageStorage});
+    dataset->add(odil::registry::SOPInstanceUID,
+                 {"1.2.826.0.1.3680043.8.498.6"});
+    dataset->add(odil::registry::SeriesNumber, {"42"});
+    dataset->add(odil::registry::WindowCenter, {"-500.5", "40"});
+
+    std::stringstream stream(std::ios::in | std::ios::out | std::ios::binary);
+    odil::dcmtk::write_file(dataset, stream,
+                            odil::registry::ExplicitVRLittleEndian);
+
+    stream.seekg(0);
+    auto const file = odil::Reader::read_file(stream);
+    BOOST_REQUIRE_EQUAL(file.second->as_int(odil::registry::SeriesNumber)[0],
+                        42);
+    BOOST_REQUIRE_CLOSE(file.second->as_real(odil::registry::WindowCenter)[0],
+                        -500.5, 1e-6);
+    BOOST_REQUIRE_CLOSE(file.second->as_real(odil::registry::WindowCenter)[1],
+                        40.0, 1e-6);
+}
+
+BOOST_AUTO_TEST_CASE(WriteFileSetsMetaInformationTransferSyntax)
+{
+    auto ds = std::make_shared<odil::DataSet>();
+    ds->add(odil::registry::SOPClassUID, {odil::registry::CTImageStorage});
+    ds->add(odil::registry::SOPInstanceUID, {"1.2.826.0.1.3680043.8.498.7"});
+    ds->add(odil::registry::SamplesPerPixel, {1});
+    ds->add(odil::registry::PhotometricInterpretation, {"MONOCHROME2"});
+    ds->add(odil::registry::Rows, {110});
+    ds->add(odil::registry::Columns, {360});
+    ds->add(odil::registry::BitsAllocated, {16});
+    ds->add(odil::registry::BitsStored, {16});
+    ds->add(odil::registry::HighBit, {15});
+    ds->add(odil::registry::PixelRepresentation, {1});
+    ds->add(odil::registry::RescaleIntercept, {"0"});
+    ds->add(odil::registry::RescaleSlope, {"1"});
+
+    odil::Value::Binary::value_type pixels(110 * 360 * 2, 0);
+    ds->add(odil::registry::PixelData, odil::Value::Binary{pixels},
+            odil::VR::OW);
+
+    std::string const path = "/tmp/test_jpegls_slicer.dcm";
+    {
+        std::ofstream stream(path, std::ios::binary);
+        odil::dcmtk::write_file(ds, stream, odil::registry::JPEGLSLossless,
+                                odil::dcmtk::JPEGLSParameters{true, 0});
+    }
+
+    DJLSDecoderRegistration::registerCodecs();
+    DcmFileFormat dcm_file;
+    OFCondition status = dcm_file.loadFile(path.c_str());
+    BOOST_REQUIRE_MESSAGE(status.good(), status.text());
+    status = dcm_file.getDataset()->loadAllDataIntoMemory();
+    BOOST_REQUIRE_MESSAGE(status.good(), status.text());
+    status = dcm_file.getDataset()->chooseRepresentation(
+        EXS_LittleEndianExplicit, nullptr);
+    BOOST_REQUIRE_MESSAGE(status.good(), status.text());
+    DJLSDecoderRegistration::cleanup();
+    std::remove(path.c_str());
 }
