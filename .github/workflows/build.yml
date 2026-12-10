@@ -34,7 +34,7 @@ jobs:
         if: ${{ contains(matrix.packaging, 'apt') }}
       
       - name: Provision (Micromamba)
-        uses: mamba-org/setup-micromamba@v1
+        uses: mamba-org/setup-micromamba@v3
         with:
           init-shell: bash powershell
           environment-name: odil
@@ -42,7 +42,7 @@ jobs:
         if: ${{ contains(matrix.packaging, 'conda') }}
       
       - name: Checkout latest revision
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       
       - name: Set-up (${{ matrix.packaging }})
         run: ${{ matrix.python }} .ci/build/${{ matrix.packaging }}.py
