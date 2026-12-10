@@ -3,6 +3,7 @@
 #include <fstream>
 #include <memory>
 
+#include <dcmtk/config/osconfig.h>
 #include <dcmtk/dcmdata/dcdatset.h>
 #include <dcmtk/dcmdata/dcdeftag.h>
 #include <dcmtk/dcmdata/dcpixel.h>
@@ -29,6 +30,15 @@ namespace dcmtk
 
 namespace
 {
+
+bool is_encapsulated_xfer(DcmXfer const & xfer)
+{
+#if OFFIS_DCMTK_VERSION_NUMBER >= 368
+    return xfer.usesEncapsulatedFormat();
+#else
+    return xfer.isEncapsulated();
+#endif
+}
 
 void ensure_codecs_registered()
 {
@@ -93,7 +103,7 @@ void ensure_dcm_pixel_data(DataSet const & source, DcmDataset & dcm_dataset,
 
     const bool is_encapsulated =
         (src_xfer != EXS_Unknown &&
-         DcmXfer(src_xfer).usesEncapsulatedFormat()) ||
+         is_encapsulated_xfer(DcmXfer(src_xfer))) ||
         source.as_binary(registry::PixelData).size() > 1;
 
     const auto & fragments = source.as_binary(registry::PixelData);
@@ -201,7 +211,7 @@ transcode(std::shared_ptr<const DataSet> const & dataset,
     }
 
     auto result = convert(dcm_dataset.get());
-    if(xfer.usesEncapsulatedFormat())
+    if(is_encapsulated_xfer(xfer))
     {
         DcmElement * element = nullptr;
         if(dcm_dataset->findAndGetElement(DCM_PixelData, element).good() &&
