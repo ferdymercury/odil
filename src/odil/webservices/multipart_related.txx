@@ -50,8 +50,6 @@ void transform_parts(
             end = body.find("\r\n--"+boundary+"--\r\n", begin+1);
         }
 
-        std::string part;
-
         if(end != std::string::npos)
         {
             auto const part_content = body.substr(
@@ -93,7 +91,6 @@ void for_each_part(Message const & message, UnaryFunctor functor)
             end = body.find("\r\n--"+boundary+"--\r\n", begin+1);
         }
 
-        std::string part;
         if(end != std::string::npos)
         {
             auto const part_content = body.substr(
