@@ -1,4 +1,3 @@
-from __future__ import print_function
 import argparse
 import logging
 
@@ -20,7 +19,7 @@ def add_subparser(subparsers):
 
 def print_(inputs, print_header, decode_uids):
     for input in inputs:
-        logging.info("Printing {}".format(input))
+        logging.info(f"Printing {input}")
         with odil.open(input) as stream:
             header, data_set = odil.Reader.read_file(stream)
 
@@ -38,7 +37,7 @@ def print_(inputs, print_header, decode_uids):
 def print_data_set(
         data_set, decode_uids, padding, max_length, specific_character_set):
     for tag, element in data_set.items():
-        name = "{:04x},{:04x}".format(tag.group, tag.element)
+        name = f"{tag.group:04x},{tag.element:04x}"
         if tag in odil.registry.public_dictionary:
             entry = odil.registry.public_dictionary[tag]
             name = entry.name
@@ -58,7 +57,7 @@ def print_data_set(
         else:
             getter = None
             if element.empty():
-                getter = lambda: []
+                getter = list
             elif element.is_int():
                 getter = element.as_int
             elif element.is_real():
@@ -67,7 +66,7 @@ def print_data_set(
                 getter = lambda: [
                     odil.as_unicode(x, specific_character_set)
                     for x in element.as_string()]
-            value = [x for x in getter()]
+            value = list(getter())
 
             if decode_uids and element.vr == odil.VR.UI:
                 value = [

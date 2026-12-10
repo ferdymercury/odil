@@ -1,4 +1,3 @@
-from __future__ import print_function, unicode_literals
 import argparse
 import logging
 import os
@@ -76,7 +75,7 @@ def get(
     
     get_syntax = getattr(
         odil.registry,
-        "{}RootQueryRetrieveInformationModelGet".format(level.capitalize()))
+        f"{level.capitalize()}RootQueryRetrieveInformationModelGet")
     
     transfer_syntaxes = [
         odil.registry.ImplicitVRLittleEndian,
@@ -117,7 +116,7 @@ def get(
     get = odil.GetSCU(association)
     get.set_affected_sop_class(get_syntax)
     
-    class Callback(object):
+    class Callback:
         def __init__(self, directory):
             self.directory = directory
             self.completed = 0
@@ -199,7 +198,7 @@ def get(
             self.stored.setdefault(directory, 0)
 
             if iso_9660:
-                filename = "IM{:06d}".format(1+self.stored[directory])
+                filename = f"IM{1+self.stored[directory]:06d}"
             else:
                 filename = as_unicode(data_set.as_string("SOPInstanceUID")[0])
             
@@ -211,25 +210,22 @@ def get(
         
         def get(self, message):
             for type_ in ["completed", "remaining", "failed", "warning"]:
-                base = "number_of_{}_sub_operations".format(type_)
-                if getattr(message, "has_{}".format(base))():
+                base = f"number_of_{type_}_sub_operations"
+                if getattr(message, f"has_{base}")():
                     setattr(
-                        self, type_, getattr(message, "get_{}".format(base))())
+                        self, type_, getattr(message, f"get_{base}")())
             logging.info(
-                "Remaining: {}, completed: {}, failed: {}, warning: {}".format(
-                    self.remaining, self.completed, self.failed, self.warning))
+                f"Remaining: {self.remaining}, completed: {self.completed}, failed: {self.failed}, warning: {self.warning}")
         
     if not os.path.isdir(directory):
         os.makedirs(directory)
     if len(os.listdir(directory)):
-        logging.warning("{} is not empty".format(directory))
+        logging.warning(f"{directory} is not empty")
         
     callback = Callback(directory)
     get.get(query, callback.store, callback.get)
     print(
-        "Completed: {}, remaining: {}, failed: {}, warning: {}".format(
-            callback.completed, callback.remaining, callback.failed, 
-            callback.warning))
+        f"Completed: {callback.completed}, remaining: {callback.remaining}, failed: {callback.failed}, warning: {callback.warning}")
     
     association.release()
     logging.info("Association released")
@@ -268,7 +264,7 @@ def find_abstract_syntaxes(
     
     find_syntax = getattr(
         odil.registry,
-        "{}RootQueryRetrieveInformationModelFind".format(level.capitalize()))
+        f"{level.capitalize()}RootQueryRetrieveInformationModelFind")
     
     transfer_syntaxes = [
         odil.registry.ImplicitVRLittleEndian,
@@ -299,6 +295,4 @@ def find_abstract_syntaxes(
     return sop_classes
 
 def to_iso_9660(value):
-    value = value[:8].upper()
-    value = re.sub(r"[^A-Z0-9_]", "_", value)
-    return value
+    return re.sub(r"[^A-Z0-9_]", "_", value[:8].upper())

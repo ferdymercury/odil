@@ -32,16 +32,14 @@ def transcode(input, output, format, transfer_syntax, pretty_print):
             ts_info = odil.registry.uids_dictionary[transfer_syntax]
             if ts_info.type != "Transfer Syntax":
                 raise Exception(
-                    "{} is not a transfer syntax".format(ts_info.name))
+                    f"{ts_info.name} is not a transfer syntax")
             kwargs["transfer_syntax"] = transfer_syntax
         else:
             kwargs["transfer_syntax"] = None
-    elif format == "json":
-        kwargs["pretty_print"] = pretty_print
-    elif format == "xml":
+    elif format in {"json", "xml"}:
         kwargs["pretty_print"] = pretty_print
 
-    globals()["as_{}".format(format)](input, output, **kwargs)
+    globals()[f"as_{format}"](input, output, **kwargs)
 
 def as_binary(input, output, transfer_syntax):
     with odil.open(input) as stream:

@@ -1,5 +1,3 @@
-from __future__ import print_function
-
 import argparse
 
 import odil
@@ -61,6 +59,6 @@ def store(host, port, calling_ae_title, called_ae_title, filenames):
             store.set_affected_sop_class(data_set)
             store.store(data_set)
         except Exception as e:
-            print("Could not store {}: {}".format(filename, e))
+            print(f"Could not store {filename}: {e}")
     
     association.release()
