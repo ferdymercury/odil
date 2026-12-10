@@ -129,6 +129,10 @@ Transport
     boost::system::error_code error;
     this->_start_deadline(source, error);
 
+    if(this->_acceptor && this->_acceptor->is_open())
+    {
+        this->_acceptor->close();
+    }
     this->_socket = std::make_shared<Socket>(this->_service);
     this->_acceptor = std::make_shared<boost::asio::ip::tcp::acceptor>(
         this->_service, endpoint);
