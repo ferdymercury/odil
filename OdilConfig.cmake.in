@@ -11,7 +11,8 @@ find_dependency(JsonCpp REQUIRED COMPONENTS JsonCpp)
 list(REMOVE_AT CMAKE_MODULE_PATH -1)
 
 if("@WITH_DCMTK@")
-    find_dependency(DCMTK REQUIRED)
+    find_dependency(DCMTK REQUIRED COMPONENTS ofstd oflog dcmdata dcmjpeg dcmjpls)
+    find_dependency(ZLIB REQUIRED)
 endif()
 
 if(NOT TARGET Odil::Odil)
