@@ -12,4 +12,5 @@ subprocess.check_call([
     "libboost-log-dev", "libboost-filesystem-dev", "libboost-regex-dev",
     "libdcmtk-dev", "libicu-dev", "libjsoncpp-dev", "libnsl-dev",
     "zlib1g-dev", "pybind11-dev",
-    "python3-pybind11", "python3-dev", "libboost-test-dev", "dcmtk"])
+    "python3-pybind11", "python3-dev", "libboost-test-dev", "dcmtk",
+    "libpng-dev", "libtiff-dev", "libxml2-dev"])
