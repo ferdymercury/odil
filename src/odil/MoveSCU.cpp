@@ -128,6 +128,10 @@ MoveSCU
                 {
                     done = true;
                 }
+                else if(this->_association.get_transport().get_socket()->available() > 0)
+                {
+                    done = true;
+                }
             }
         }
     }
