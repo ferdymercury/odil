@@ -28,7 +28,7 @@ function getQIDORequest()
         selector.set_series(series);
         selector.set_instance("");
     }
-    else // retriveLevel === studies
+    else // retrieveLevel === studies
     {
         // do Nothing (let selector unchanged)
     }

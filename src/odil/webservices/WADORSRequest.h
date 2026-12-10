@@ -72,7 +72,7 @@ public:
     bool get_include_character_set_in_query() const;
 
     /// @brief Set whether to include the character_set in the URL query.
-    void set_include_character_set_in_query(bool include_charcter_set_in_query);
+    void set_include_character_set_in_query(bool include_character_set_in_query);
 
     /// @brief Return the query type.
     Type get_type() const;

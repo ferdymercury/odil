@@ -295,7 +295,7 @@ Association
         {
             throw AssociationRejected(
                 Association::RejectedTransient,
-                Association::ULServiceProvderPresentationRelatedFunction,
+                Association::ULServiceProviderPresentationRelatedFunction,
                 Association::NoReasonGiven,
                 "No reject information");
         }

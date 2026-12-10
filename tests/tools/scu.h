@@ -634,7 +634,7 @@ public:
   /** Set the directory that should be used by the standard C-GET handler to store objects
    *  that come in with the corresponding C-STORE requests
    *  @param storeDir [in] The directory to store to. It is checked in handleSTORERequest()
-   *                       whether the directory is writeable and readable. Per default, the
+   *                       whether the directory is writable and readable. Per default, the
    *                       received objects are stored in the current working directory.
    */
   void setStorageDir(const OFString& storeDir);
@@ -924,7 +924,7 @@ private:
    */
   DcmSCU &operator=(const DcmSCU &src);
 
-  /// Associaton of this SCU. This class only handles 1 association at a time.
+  /// Association of this SCU. This class only handles 1 association at a time.
   T_ASC_Association *m_assoc;
 
   /// The DICOM network the association is based on
@@ -1105,13 +1105,13 @@ private:
 ** Completed doxygen documentation of DcmSCU class. Fixed some minor formatting
 ** issues. Fixed CVS log at end of the file. Implemented C-CANCEL message.
 ** Fixed some minor formatting issues. Changed C-ECHO implementation to rely
-** on sendDIMSEMesage as the other DIMSE functions do. Changed some public
+** on sendDIMSEMessage as the other DIMSE functions do. Changed some public
 ** function arguments to const to be more correct. Fixed CVS log at the end
 ** of the file. Re-formatted CHANGES log entry from 2011-04-28.
 **
 ** Revision 1.19 2011-05-17 14:26:19  onken
 ** Implemented C-CANCEL message. Fixed some minor formatting issues.
-** Changed C-ECHO implementation to rely on sendDIMSEMesage as the other
+** Changed C-ECHO implementation to rely on sendDIMSEMessage as the other
 ** DIMSE functions do. Changed some public function arguments to const to be
 ** more correct. Fixed CVS log at the end of the scu.cc file.
 **

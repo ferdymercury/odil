@@ -363,7 +363,7 @@ main(int argc, char *argv[])
       << DCM_DICT_ENVIRONMENT_VARIABLE);
   }
 
-  /* make sure output directory exists and is writeable */
+  /* make sure output directory exists and is writable */
 
   if (!OFStandard::dirExists(opt_outputDirectory))
   {

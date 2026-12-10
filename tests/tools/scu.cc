@@ -109,7 +109,7 @@ void DcmSCU::freeNetwork()
   {
     ASC_destroyAssociationParameters(&m_params);
     m_params = NULL;
-    // make sure destroyAssocation does not try to free params a second time
+    // make sure destroyAssociation does not try to free params a second time
     // (happens in case we have already have an association structure)
     if (m_assoc)
       m_assoc->params = NULL;
@@ -2473,7 +2473,7 @@ void RetrieveResponse::print()
 **
 ** Revision 1.24  2011-05-17 14:26:19  onken
 ** Implemented C-CANCEL message. Fixed some minor formatting issues.
-** Changed C-ECHO implementation to rely on sendDIMSEMesage as the other
+** Changed C-ECHO implementation to rely on sendDIMSEMessage as the other
 ** DIMSE functions do. Changed some public function arguments to const to be
 ** more correct. Fixed CVS log at the end of the scu.cc file.
 **

@@ -43,7 +43,8 @@ public:
     {
         ULServiceUser=1,
         ULServiceProviderACSERelatedFunction=2,
-        ULServiceProvderPresentationRelatedFunction=3,
+        ULServiceProviderPresentationRelatedFunction=3,
+        ULServiceProvderPresentationRelatedFunction=3,  // backwards compatibility
     };
 
     // PS 3.8, 7.1.1.9, and PS 3.8, 9.3.4, and ITU-T X.227 (UL service-user,
