@@ -7,6 +7,9 @@ import tempfile
 import time
 import unittest
 
+if sys.platform != "win32" and multiprocessing.get_start_method(True) is None:
+    multiprocessing.set_start_method("fork")
+
 import odil
 
 class TestStoreSCP(unittest.TestCase):
@@ -36,7 +39,7 @@ class TestStoreSCP(unittest.TestCase):
         shutil.rmtree(self.directory)
 
     def test_store_scp_release(self):
-        process = multiprocessing.Process(target=lambda: self.run_server(False))
+        process = multiprocessing.Process(target=self.run_server, args=(False,))
         process.start()
         time.sleep(0.5)
         client_code = self.run_client()
