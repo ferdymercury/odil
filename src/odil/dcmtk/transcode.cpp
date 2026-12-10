@@ -10,7 +10,6 @@
 #include <dcmtk/dcmdata/dcpxitem.h>
 #include <dcmtk/dcmdata/dcrledrg.h>
 #include <dcmtk/dcmdata/dcrleerg.h>
-#include <dcmtk/dcmimage/diregist.h>
 #include <dcmtk/dcmjpeg/djdecode.h>
 #include <dcmtk/dcmjpeg/djencode.h>
 #include <dcmtk/dcmjpeg/djrplol.h>
@@ -18,6 +17,7 @@
 #include <dcmtk/dcmjpls/djdecode.h>
 #include <dcmtk/dcmjpls/djencode.h>
 #include <dcmtk/dcmjpls/djrparam.h>
+#include <dcmtk/oflog/oflog.h>
 
 #include "odil/dcmtk/Exception.h"
 #include "odil/dcmtk/conversion.h"
@@ -140,14 +140,33 @@ void ensure_dcm_pixel_data(DataSet const & source, DcmDataset & dcm_dataset,
     if(insert_status.bad()) { throw dcmtk::Exception(insert_status); }
 }
 
+struct ScopedLogLevel
+{
+    OFLogger logger;
+    decltype(OFLog::getLogger("").getLogLevel()) previous;
+    bool active;
+
+    explicit ScopedLogLevel(bool verbose)
+        : logger(OFLog::getLogger("")), previous(logger.getLogLevel()),
+          active(!verbose)
+    {
+        if(this->active) { this->logger.setLogLevel(OFLogger::WARN_LOG_LEVEL); }
+    }
+
+    ~ScopedLogLevel()
+    {
+        if(this->active) { this->logger.setLogLevel(this->previous); }
+    }
+};
 }
 
 std::shared_ptr<DataSet>
 transcode(std::shared_ptr<const DataSet> const & dataset,
           std::string const & transfer_syntax_uid,
           CodecParameters const & parameters,
-          std::string const & source_transfer_syntax_uid)
+          std::string const & source_transfer_syntax_uid, bool verbose)
 {
+    ScopedLogLevel const log_guard(verbose);
     if(!dataset) { throw Exception("Cannot transcode null DataSet"); }
 
     ensure_codecs_registered();
@@ -215,8 +234,8 @@ transcode(std::shared_ptr<const DataSet> const & dataset,
                 result->add(registry::PixelData, std::move(fragments), VR::OB);
             }
         }
+        result->add(registry::TransferSyntaxUID, {transfer_syntax_uid});
     }
-    result->add(registry::TransferSyntaxUID, {transfer_syntax_uid});
     return result;
 }
 
@@ -225,7 +244,7 @@ void write_file(std::shared_ptr<const DataSet> const & dataset,
                 CodecParameters const & parameters,
                 std::shared_ptr<const DataSet> const & meta_information,
                 Writer::ItemEncoding item_encoding, bool use_group_length,
-                std::string const & source_transfer_syntax_uid)
+                std::string const & source_transfer_syntax_uid, bool verbose)
 {
     auto effective_source_ts = source_transfer_syntax_uid;
     if(effective_source_ts.empty() && meta_information &&
@@ -238,7 +257,7 @@ void write_file(std::shared_ptr<const DataSet> const & dataset,
     }
 
     auto transcoded = transcode(dataset, transfer_syntax_uid, parameters,
-                                effective_source_ts);
+                                effective_source_ts, verbose);
     if(transcoded->has(registry::TransferSyntaxUID))
     {
         transcoded->remove(registry::TransferSyntaxUID);
@@ -253,7 +272,7 @@ void write_file(std::shared_ptr<const DataSet> const & dataset,
                 CodecParameters const & parameters,
                 std::shared_ptr<const DataSet> const & meta_information,
                 Writer::ItemEncoding item_encoding, bool use_group_length,
-                std::string const & source_transfer_syntax_uid)
+                std::string const & source_transfer_syntax_uid, bool verbose)
 {
     std::ofstream stream(filename, std::ios::binary);
     if(!stream)
@@ -262,7 +281,7 @@ void write_file(std::shared_ptr<const DataSet> const & dataset,
     }
     write_file(dataset, stream, transfer_syntax_uid, parameters,
                meta_information, item_encoding, use_group_length,
-               source_transfer_syntax_uid);
+               source_transfer_syntax_uid, verbose);
 }
 
 }

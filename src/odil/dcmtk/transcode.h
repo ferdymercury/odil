@@ -40,7 +40,8 @@ ODIL_API std::shared_ptr<DataSet>
 transcode(std::shared_ptr<const DataSet> const & dataset,
           std::string const & transfer_syntax_uid,
           CodecParameters const & parameters = boost::blank{},
-          std::string const & source_transfer_syntax_uid = "");
+          std::string const & source_transfer_syntax_uid = "",
+          bool verbose = false);
 
 ODIL_API void write_file(
     std::shared_ptr<const DataSet> const & dataset, std::ostream & stream,
@@ -49,7 +50,7 @@ ODIL_API void write_file(
     std::shared_ptr<const DataSet> const & meta_information = nullptr,
     Writer::ItemEncoding item_encoding = Writer::ItemEncoding::ExplicitLength,
     bool use_group_length = false,
-    std::string const & source_transfer_syntax_uid = "");
+    std::string const & source_transfer_syntax_uid = "", bool verbose = false);
 
 ODIL_API void write_file(
     std::shared_ptr<const DataSet> const & dataset,
@@ -59,7 +60,7 @@ ODIL_API void write_file(
     std::shared_ptr<const DataSet> const & meta_information = nullptr,
     Writer::ItemEncoding item_encoding = Writer::ItemEncoding::ExplicitLength,
     bool use_group_length = false,
-    std::string const & source_transfer_syntax_uid = "");
+    std::string const & source_transfer_syntax_uid = "", bool verbose = false);
 
 } // namespace dcmtk
 } // namespace odil
