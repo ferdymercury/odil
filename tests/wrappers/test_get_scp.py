@@ -6,7 +6,7 @@ import sys
 import time
 import unittest
 
-if sys.platform == "darwin" and multiprocessing.get_start_method(True) is None:
+if sys.platform != "win32" and multiprocessing.get_start_method(True) is None:
     multiprocessing.set_start_method("fork")
 
 import odil

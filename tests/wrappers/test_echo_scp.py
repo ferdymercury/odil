@@ -4,14 +4,14 @@ import sys
 import time
 import unittest
 
-if sys.platform == "darwin" and multiprocessing.get_start_method(True) is None:
+if sys.platform != "win32" and multiprocessing.get_start_method(True) is None:
     multiprocessing.set_start_method("fork")
 
 import odil
 
 class TestEchoSCP(unittest.TestCase):
     def test_echo_scp_release(self):
-        process = multiprocessing.Process(target=lambda: self.run_server(False))
+        process = multiprocessing.Process(target=self.run_server, args=(False,))
         process.start()
         time.sleep(0.5)
         client_code = self.run_client(False)
@@ -22,7 +22,7 @@ class TestEchoSCP(unittest.TestCase):
         self.assertEqual(server_code, 0)
     
     def test_echo_scp_abort(self):
-        process = multiprocessing.Process(target=lambda: self.run_server(True))
+        process = multiprocessing.Process(target=self.run_server, args=(True,))
         process.start()
         time.sleep(0.5)
         client_code = self.run_client(True)
