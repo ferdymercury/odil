@@ -16,21 +16,31 @@
 namespace odil {
 namespace dcmtk {
 
-struct JPEGLosslessParameters
+struct ODIL_API JPEGLosslessParameters
 {
-    int selection_value = 6;
-    int point_transform = 0;
+    int selection_value;
+    int point_transform;
+
+    JPEGLosslessParameters(int selection_value = 6, int point_transform = 0)
+        : selection_value(selection_value), point_transform(point_transform)
+    {}
 };
 
-struct JPEGLossyParameters
+struct ODIL_API JPEGLossyParameters
 {
-    int quality = 90;
+    int quality;
+
+    JPEGLossyParameters(int quality = 90) : quality(quality) {}
 };
 
-struct JPEGLSParameters
+struct ODIL_API JPEGLSParameters
 {
-    bool lossless = true;
-    std::uint16_t near_lossless_deviation = 2;
+    bool lossless;
+    int near_lossless_deviation;
+
+    JPEGLSParameters(bool lossless = true, int near_lossless_deviation = 2)
+        : lossless(lossless), near_lossless_deviation(near_lossless_deviation)
+    {}
 };
 
 using CodecParameters
