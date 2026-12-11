@@ -54,6 +54,13 @@ jobs:
       
       - name: Build
         run: ${{ matrix.python }} ./.ci/build/build.py
-              
+      
+      - name: Shorten macOS hostname
+        if: runner.os == 'macOS'
+        run: |
+          sudo scutil --set HostName macos-runner
+          sudo scutil --set LocalHostName macos-runner
+          sudo scutil --set ComputerName macos-runner
+      
       - name: Run tests
         run: ${{ matrix.python }} ./.ci/build/post_build.py
