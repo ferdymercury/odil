@@ -26,7 +26,7 @@ def main():
     arguments.transfer_syntax = uid
 
     arguments.item_length = getattr(
-        odil.Writer.ItemEncoding, "{}Length".format(arguments.item_length))
+        odil.Writer.ItemEncoding, f"{arguments.item_length}Length")
 
     convert(**arguments.__dict__)
 
