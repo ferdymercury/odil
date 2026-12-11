@@ -16,7 +16,7 @@ def main():
         header, data_set = odil.Reader.read_file(stream)
     if arguments.header:
         print_data_set(header, arguments.decode_uids)
-        print
+        print()
     print_data_set(data_set, arguments.decode_uids)
 
 def print_data_set(data_set, decode_uids=False, padding=""):
@@ -63,7 +63,7 @@ def print_data_set(data_set, decode_uids=False, padding=""):
         if element.is_data_set():
             for item in element.as_data_set()[:-1]:
                 print_data_set(item, decode_uids, padding+"  ")
-                print
+                print()
             print_data_set(element.as_data_set()[-1], padding+"  ")
 
 if __name__ == "__main__":
