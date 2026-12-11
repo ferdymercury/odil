@@ -165,7 +165,7 @@ class TestValue(unittest.TestCase):
             odil.Value.Type.Binary, odil.Value.as_binary)
         
     def test_unknown_constructor(self):
-        class Foo(object): pass
+        class Foo: pass
         items = [Foo()]
         with self.assertRaises(odil.Exception):
             odil.Value(items)
