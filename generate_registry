@@ -174,7 +174,7 @@ def parse_uids(url, id_):
         retired = name.endswith(" (Retired)")
         old_keyword = name.replace(" (Retired)", "")
         old_keyword = re.sub(":.*", "", old_keyword)
-        old_keyword = re.sub("\W", " ", old_keyword).strip().replace(" ", "")
+        old_keyword = re.sub(r"\W", " ", old_keyword).strip().replace(" ", "")
         old_keywords_map.get(old_keyword, old_keyword)
         if retired:
             old_keyword += "_Retired"
