@@ -2,7 +2,14 @@ include(CMakeFindDependencyMacro)
 
 set(ICU_ROOT @ICU_ROOT@)
 
-find_dependency(Boost REQUIRED CONFIG COMPONENTS filesystem log)
+find_dependency(
+  Boost
+  REQUIRED
+  CONFIG
+  COMPONENTS
+  filesystem
+  log
+  iostreams)
 find_dependency(ICU REQUIRED COMPONENTS uc)
 
 get_filename_component(ODIL_CMAKE_DIR "${CMAKE_CURRENT_LIST_FILE}" PATH)
@@ -12,14 +19,18 @@ list(REMOVE_AT CMAKE_MODULE_PATH -1)
 
 if("@WITH_DCMTK@")
     # optional ones; required for Conda to avoid config erros
-    find_dependency(TIFF CONFIG QUIET)
-    find_dependency(PNG QUIET)
-    find_dependency(LibXml2 QUIET)
+    find_package(TIFF CONFIG QUIET)
+    find_package(PNG QUIET)
+    find_package(LibXml2 QUIET)
 
-    find_dependency(DCMTK REQUIRED COMPONENTS ofstd oflog dcmdata dcmjpeg dcmjpls)
+    if("@DCMTK_VERSION@" VERSION_LESS 3.6.7)
+        find_dependency(DCMTK REQUIRED)
+    else()
+        find_dependency(DCMTK REQUIRED COMPONENTS ofstd oflog dcmdata dcmimgle dcmimage dcmjpeg dcmjpls)
+    endif()
     find_dependency(ZLIB REQUIRED)
 endif()
 
 if(NOT TARGET Odil::Odil)
-    include("${ODIL_CMAKE_DIR}/OdilTargets.cmake")
+  include("${ODIL_CMAKE_DIR}/OdilTargets.cmake")
 endif()

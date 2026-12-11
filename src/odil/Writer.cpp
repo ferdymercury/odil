@@ -16,6 +16,9 @@
 #include <sstream>
 #include <string>
 
+#include <boost/iostreams/filter/zlib.hpp>
+#include <boost/iostreams/filtering_stream.hpp>
+
 #include "odil/DataSet.h"
 #include "odil/endian.h"
 #include "odil/Element.h"
@@ -397,9 +400,26 @@ Writer
     meta_information_writer.write_data_set(meta_info);
 
     // Data Set
-    Writer data_set_writer(
-        stream, transfer_syntax, item_encoding, use_group_length);
-    data_set_writer.write_data_set(data_set);
+    if(transfer_syntax == registry::DeflatedExplicitVRLittleEndian)
+    {
+        boost::iostreams::filtering_ostream deflated_stream;
+        boost::iostreams::zlib_params params;
+        params.noheader = true;
+        deflated_stream.push(boost::iostreams::zlib_compressor(params));
+        deflated_stream.push(stream);
+
+        Writer data_set_writer(deflated_stream,
+                               registry::ExplicitVRLittleEndian, item_encoding,
+                               use_group_length);
+        data_set_writer.write_data_set(data_set);
+        deflated_stream.reset();
+    }
+    else
+    {
+        Writer data_set_writer(stream, transfer_syntax, item_encoding,
+                               use_group_length);
+        data_set_writer.write_data_set(data_set);
+    }
 }
 
 Writer::WriteVisitor

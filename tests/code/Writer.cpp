@@ -10,6 +10,7 @@
 #include "odil/endian.h"
 #include "odil/Element.h"
 #include "odil/registry.h"
+#include "odil/Reader.h"
 #include "odil/Writer.h"
 #include "odil/VR.h"
 #include "odil/dcmtk/conversion.h"
@@ -367,4 +368,47 @@ BOOST_AUTO_TEST_CASE(File)
         odil::Element({item1, item2}, odil::VR::SQ));
 
     do_file_test(odil_data_set);
+}
+
+BOOST_AUTO_TEST_CASE(WriteAndReadFileDeflated)
+{
+    auto ds = std::make_shared<odil::DataSet>();
+    ds->add(odil::registry::SOPClassUID,
+            {odil::registry::RTStructureSetStorage});
+    ds->add(odil::registry::SOPInstanceUID, {"1.2.826.0.1.3680043.8.498.99"});
+    ds->add(odil::registry::PatientName, {"Cube^Water"});
+
+    // Repetitive contour coordinates to verify real DEFLATE compression
+    odil::Value::Reals contour_data;
+    for(int i = 0; i < 100; ++i)
+    {
+        contour_data.insert(contour_data.end(),
+                            {-174.5, -49.5, 49.5 - i, -174.5, 49.5, 49.5 - i,
+                             174.5, 49.5, 49.5 - i, 174.5, -49.5, 49.5 - i});
+    }
+    ds->add(odil::registry::ContourData, contour_data);
+
+    std::stringstream raw_stream(std::ios::in | std::ios::out |
+                                 std::ios::binary);
+    odil::Writer::write_file(ds, raw_stream, nullptr,
+                             odil::registry::ExplicitVRLittleEndian);
+
+    std::stringstream deflated_stream(std::ios::in | std::ios::out |
+                                      std::ios::binary);
+    odil::Writer::write_file(ds, deflated_stream, nullptr,
+                             odil::registry::DeflatedExplicitVRLittleEndian);
+
+    // 1. Deflated output must be significantly smaller than uncompressed
+    BOOST_REQUIRE_LT(deflated_stream.str().size(), raw_stream.str().size() / 2);
+
+    // 2. odil::Reader::read_file must inflate and recover identical data
+    deflated_stream.seekg(0);
+    auto const file = odil::Reader::read_file(deflated_stream);
+    BOOST_REQUIRE_EQUAL(
+        file.first->as_string(odil::registry::TransferSyntaxUID)[0],
+        odil::registry::DeflatedExplicitVRLittleEndian);
+    BOOST_REQUIRE_EQUAL(file.second->as_string(odil::registry::PatientName)[0],
+                        "Cube^Water");
+    BOOST_REQUIRE(file.second->as_real(odil::registry::ContourData) ==
+                  contour_data);
 }
