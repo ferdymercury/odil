@@ -17,7 +17,7 @@ class TestQIDORSResponse(unittest.TestCase):
     data_set_2.add("PatientName", ["Doe^John"])
     data_set_2.add("PatientAge", ["042Y"])
 
-    data_sets =  [data_set_1, data_set_2]
+    data_sets = (data_set_1, data_set_2)
 
     def test_constructor(self):
         response = odil.webservices.QIDORSResponse()
