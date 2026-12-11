@@ -84,6 +84,9 @@ Association
         this->set_peer_host(other.get_peer_host());
         this->set_peer_port(other.get_peer_port());
         this->set_parameters(other.get_parameters());
+        this->_next_message_id = other._next_message_id;
+        this->set_tcp_timeout(other.get_tcp_timeout());
+        this->set_message_timeout(other.get_message_timeout());
     }
 
     return *this;
