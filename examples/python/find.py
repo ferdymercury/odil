@@ -31,10 +31,10 @@ find = odil.FindSCU(association)
 find.set_affected_sop_class(odil.registry.StudyRootQueryRetrieveInformationModelFind)
 
 def callback(data_set):
-    print data_set.as_string(odil.registry.PatientName)[0]
+    print(data_set.as_string(odil.registry.PatientName)[0])
 find.find(query, callback)
 
 data_sets = find.find(query)
-print len(data_sets), "found"
+print(f"{len(data_sets)} found")
 for data_set in data_sets:
-    print data_set.as_string(odil.registry.PatientName)[0]
+    print(data_set.as_string(odil.registry.PatientName)[0])

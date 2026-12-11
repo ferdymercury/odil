@@ -54,11 +54,11 @@ def print_data_set(data_set, decode_uids=False, padding=""):
                     for uid in value
                 ]
 
-        print "{}{}{} {:04x},{:04x} {} {}".format(
+        print("{}{}{} {:04x},{:04x} {} {}".format(
             padding,
             name, (max_length-len(name))*" ", 
             tag.group, tag.element, element.vr,
-            value)
+            value))
 
         if element.is_data_set():
             for item in element.as_data_set()[:-1]:
