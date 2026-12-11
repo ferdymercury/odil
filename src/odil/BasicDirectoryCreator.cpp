@@ -129,7 +129,7 @@ BasicDirectoryCreator
             this->_fill_record(data_set, image, "IMAGE");
 
             Value::Strings file_id;
-            int begin = 0;
+            std::string::size_type begin = 0;
             while(begin != std::string::npos)
             {
                 auto const end = file.find('/', begin);
@@ -422,7 +422,7 @@ BasicDirectoryCreator
             absolute_offsets[last_top_level];
 
     Value::DataSets record_sequence;
-    for(int record_index=0; record_index<linearized_tree.records.size(); ++record_index)
+    for(std::size_t record_index=0; record_index<linearized_tree.records.size(); ++record_index)
     {
         auto & record = linearized_tree.records[record_index];
         auto & item = record->data_set;
