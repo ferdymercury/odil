@@ -502,7 +502,7 @@ Writer::WriteVisitor
     if(this->vr == VR::DS)
     {
         int written = 0;
-        for(int i=0; i<value.size(); ++i)
+        for(std::size_t i=0; i<value.size(); ++i)
         {
             auto const & item = value[i];
             
@@ -664,7 +664,7 @@ Writer::WriteVisitor
             {
                 throw Exception("Value cannot be written as OW");
             }
-            for(int i=0; i<value[0].size(); i+=2)
+            for(std::size_t i=0; i<value[0].size(); i+=2)
             {
                 uint16_t item = *reinterpret_cast<uint16_t const *>(&value[0][i]);
                 Writer::write_binary(item, this->stream, this->byte_ordering);
@@ -676,7 +676,7 @@ Writer::WriteVisitor
             {
                 throw Exception("Value cannot be written as " + as_string(this->vr));
             }
-            for(int i=0; i<value[0].size(); i+=4)
+            for(std::size_t i=0; i<value[0].size(); i+=4)
             {
                 uint32_t item = *reinterpret_cast<uint32_t const *>(&value[0][i]);
                 Writer::write_binary(item, this->stream, this->byte_ordering);
@@ -688,7 +688,7 @@ Writer::WriteVisitor
             {
                 throw Exception("Value cannot be written as " + as_string(this->vr));
             }
-            for(int i=0; i<value[0].size(); i+=8)
+            for(std::size_t i=0; i<value[0].size(); i+=8)
             {
                 uint64_t item = *reinterpret_cast<uint64_t const *>(&value[0][i]);
                 Writer::write_binary(item, this->stream, this->byte_ordering);
