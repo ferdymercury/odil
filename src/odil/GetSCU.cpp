@@ -87,7 +87,7 @@ GetSCU
             }
             catch(...)
             {
-                // FIXME: logging
+                ODIL_LOG(error) << "Exception while handling C-STORE request in C-GET";
                 done = true;
             }
         }
