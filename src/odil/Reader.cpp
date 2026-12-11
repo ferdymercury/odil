@@ -358,6 +358,12 @@ Reader::Visitor
                             << "Cannot convert \"" << s << "\" to IS, "
                             << "setting to 0";
                     }
+                    catch(std::out_of_range const &)
+                    {
+                        ODIL_LOG(error)
+                            << "Cannot convert \"" << s << "\" to IS, "
+                            << "setting to 0";
+                    }
                     return static_cast<Value::Integer>(value);
                 });
         }
@@ -446,6 +452,12 @@ Reader::Visitor
                         value = std::stold(s);
                     }
                     catch(std::invalid_argument const &)
+                    {
+                        ODIL_LOG(error)
+                            << "Cannot convert \"" << s << "\" to DS, "
+                            << "setting to 0";
+                    }
+                    catch(std::out_of_range const &)
                     {
                         ODIL_LOG(error)
                             << "Cannot convert \"" << s << "\" to DS, "

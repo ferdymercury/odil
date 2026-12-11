@@ -302,6 +302,10 @@ QIDORSRequest
             {
                 throw Exception("Limit value is not an integer");
             }
+            catch(std::out_of_range const &)
+            {
+                throw Exception("Limit value is out of range");
+            }
         }
         else if(item.first == "offset")
         {
@@ -312,6 +316,10 @@ QIDORSRequest
             catch (std::invalid_argument const &)
             {
                 throw Exception("Offset value is not an integer");
+            }
+            catch (std::out_of_range const &)
+            {
+                throw Exception("Offset value is out of range");
             }
         }
         else
@@ -347,6 +355,10 @@ QIDORSRequest
                     {
                         throw Exception("Value must be an integer");
                     }
+                    catch(std::out_of_range const &)
+                    {
+                        throw Exception("Integer value is out of range");
+                    }
                 }
                 else if(element.is_real())
                 {
@@ -357,6 +369,10 @@ QIDORSRequest
                     catch(std::invalid_argument const &)
                     {
                         throw Exception("Value must be a real");
+                    }
+                    catch(std::out_of_range const &)
+                    {
+                        throw Exception("Real value is out of range");
                     }
                 }
                 else if(element.is_string())
