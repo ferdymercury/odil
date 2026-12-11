@@ -20,7 +20,7 @@ namespace odil
 
 Element
 ::Element(VR const & vr)
-: _value(Value::Integers()), vr(vr)
+: vr(vr), _value(Value::Integers())
 {
     if(odil::is_int(vr))
     {
@@ -50,14 +50,14 @@ Element
 
 Element
 ::Element(Value const & value, VR const & vr)
-: _value(value), vr(vr)
+: vr(vr), _value(value)
 {
     // Nothing else
 }
 
 Element
 ::Element(Value && value, VR const & vr)
-: _value(std::move(value)), vr(vr)
+: vr(vr), _value(std::move(value))
 {
     // Nothing else
 }

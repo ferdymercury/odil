@@ -61,17 +61,17 @@ namespace odil
 #define ODIL_VALUE_CONSTRUCTORS(type, holder) \
     Value\
     ::Value(type const & value)\
-    : _type(Type::type), holder(value) \
+    : holder(value), _type(Type::type) \
     {} \
     \
     Value\
     ::Value(type && value)\
-    : _type(Type::type), holder(std::move(value)) \
+    : holder(std::move(value)), _type(Type::type) \
     {} \
     \
     Value\
     ::Value(std::initializer_list<type::value_type> const & value)\
-    : _type(Type::type), holder(value) \
+    : holder(value), _type(Type::type) \
     {}
     /*
      * No need for a rvalue reference version of std::initializer_list:
@@ -87,19 +87,19 @@ namespace odil
 
 Value
 ::Value(DataSets const & value)
-: _type(Type::DataSets), _data_sets(std::make_shared<DataSets>(value))
+: _data_sets(std::make_shared<DataSets>(value)), _type(Type::DataSets)
 {
 }
 
 Value
 ::Value(DataSets && value)
-: _type(Type::DataSets), _data_sets(std::make_shared<DataSets>(std::move(value)))
+: _data_sets(std::make_shared<DataSets>(std::move(value))), _type(Type::DataSets)
 {
 }
 
 Value
 ::Value(std::initializer_list<DataSets::value_type> const & value)
-: _type(Type::DataSets), _data_sets(std::make_shared<DataSets>(value))
+: _data_sets(std::make_shared<DataSets>(value)), _type(Type::DataSets)
 {
 }
 
