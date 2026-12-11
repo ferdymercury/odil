@@ -21,7 +21,7 @@ def main():
 
 def print_data_set(data_set, decode_uids=False, padding=""):
     max_length = 0
-    for tag in data_set.keys():
+    for tag in data_set:
         if tag in odil.registry.public_dictionary:
             entry = odil.registry.public_dictionary[tag]
             max_length = max(max_length, len(entry.name))
