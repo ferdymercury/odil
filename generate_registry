@@ -64,7 +64,7 @@ def main():
         "src/odil/registry.cpp": jinja_environment.get_template("registry.cpp.tmpl"),
     }
     groups = [
-        "{:04x}".format(x) if x != "misc" else x for x in elements_dictionary.keys()]
+        "{:04x}".format(x) if x != "misc" else x for x in elements_dictionary]
     for path, template in main_templates.items():
         with open(path, "w") as fd:
             fd.write(template.render(uids=uids, groups=groups))
