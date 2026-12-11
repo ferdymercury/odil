@@ -127,7 +127,7 @@ def parse_elements_dictionaries(url, id_):
         elif isinstance(tag, str):
             group = "misc"
         else:
-            raise NotImplementedError("Unknown tag type: ".format(type(tag)))
+            raise NotImplementedError(f"Unknown tag type: {type(tag)}")
 
         entries.setdefault(group, []).append((tag, name, keyword, vr, vm))
 
