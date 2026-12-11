@@ -449,7 +449,7 @@ BOOST_AUTO_TEST_CASE(WriteFileSetsMetaInformationTransferSyntax)
     ds->add(odil::registry::PixelData, odil::Value::Binary{pixels},
             odil::VR::OW);
 
-    std::string const path = "/tmp/test_jpegls_slicer.dcm";
+    std::string const path = "test_jpegls_slicer.dcm";
     {
         std::ofstream stream(path, std::ios::binary);
         odil::dcmtk::write_file(ds, stream, odil::registry::JPEGLSLossless,
