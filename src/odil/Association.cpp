@@ -287,7 +287,7 @@ Association
     if(data.pdu == nullptr)
     {
         // We have rejected the request
-        if(!data.reject)
+        if(data.reject)
         {
             throw (*data.reject);
         }
