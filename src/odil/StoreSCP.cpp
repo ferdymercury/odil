@@ -16,8 +16,6 @@
 #include "odil/Value.h"
 #include "odil/message/CStoreRequest.h"
 #include "odil/message/CStoreResponse.h"
-#include "odil/message/CStoreRequest.h"
-#include "odil/message/CStoreResponse.h"
 
 namespace odil
 {
