@@ -17,11 +17,6 @@ class TestAssociation(unittest.TestCase):
         association.set_peer_port(1234)
         self.assertEqual(association.get_peer_port(), 1234)
 
-    def test_peer_port(self):
-        association = odil.Association()
-        association.set_peer_port(1234)
-        self.assertEqual(association.get_peer_port(), 1234)
-
     def test_parameters(self):
         parameters = odil.AssociationParameters()
         parameters.set_called_ae_title("foo")
