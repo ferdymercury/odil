@@ -45,7 +45,7 @@ def print_data_set(data_set, decode_uids=False, padding=""):
                 getter = element.as_real
             elif element.is_string():
                 getter = element.as_string
-            value = [x for x in getter()]
+            value = list(getter())
 
             if decode_uids and element.vr == odil.VR.UI:
                 value = [
