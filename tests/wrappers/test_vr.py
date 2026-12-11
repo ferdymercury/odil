@@ -9,7 +9,7 @@ class TestVR(unittest.TestCase):
         self.assertEqual(vr, odil.VR.UT)
 
     def test_unicode_constructor(self):
-        vr = odil.VR(u"UT")
+        vr = odil.VR("UT")
         self.assertEqual(vr, odil.VR.UT)
 
     def test_invalid_bytes_constructor(self):
@@ -18,7 +18,7 @@ class TestVR(unittest.TestCase):
 
     def test_invalid_unicode_constructor(self):
         with self.assertRaises(Exception):
-            odil.VR(u"XX")
+            odil.VR("XX")
 
     def test_string(self):
         vr = odil.VR.AE
