@@ -94,6 +94,18 @@ BOOST_AUTO_TEST_CASE(AddInvalidTag)
     BOOST_CHECK_THROW(dataset.add(tag), odil::Exception);
 }
 
+BOOST_AUTO_TEST_CASE(ReplaceWithRvalue)
+{
+    odil::Tag const tag("PatientName");
+
+    odil::DataSet dataset;
+    dataset.add(tag, odil::Element(odil::Value::Strings({ "Doe^John" }), odil::VR::PN));
+    dataset.add(tag, odil::Element(odil::Value::Strings({ "Smith^Jane" }), odil::VR::PN));
+
+    BOOST_CHECK_EQUAL(dataset.size(), 1);
+    BOOST_CHECK(dataset.as_string(tag) == odil::Value::Strings({ "Smith^Jane" }));
+}
+
 template<typename TContainer>
 void test_element_value(
     odil::DataSet const & data_set, odil::Tag const & tag,
