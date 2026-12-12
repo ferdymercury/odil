@@ -57,7 +57,7 @@ class TestBasicDirectoryCreator(unittest.TestCase):
         creator = odil.BasicDirectoryCreator(self.root, self.files)
         creator()
         with open(os.path.join(self.root, "DICOMDIR"), "rb") as fd:
-            header, dicomdir = odil.Reader.read_file(odil.iostream(fd))
+            _header, dicomdir = odil.Reader.read_file(odil.iostream(fd))
 
         records = dicomdir.as_data_set("DirectoryRecordSequence")
 
@@ -69,7 +69,7 @@ class TestBasicDirectoryCreator(unittest.TestCase):
             { "SERIES": [["SeriesDescription", 1]]})
         creator()
         with open(os.path.join(self.root, "DICOMDIR"), "rb") as fd:
-            header, dicomdir = odil.Reader.read_file(odil.iostream(fd))
+            _header, dicomdir = odil.Reader.read_file(odil.iostream(fd))
 
         records = dicomdir.as_data_set("DirectoryRecordSequence")
 
@@ -83,7 +83,7 @@ class TestBasicDirectoryCreator(unittest.TestCase):
             { "SERIES": (("SeriesDescription", 1), )})
         creator()
         with open(os.path.join(self.root, "DICOMDIR"), "rb") as fd:
-            header, dicomdir = odil.Reader.read_file(odil.iostream(fd))
+            _header, dicomdir = odil.Reader.read_file(odil.iostream(fd))
 
         records = dicomdir.as_data_set("DirectoryRecordSequence")
 

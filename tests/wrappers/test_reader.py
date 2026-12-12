@@ -125,7 +125,7 @@ class TestReader(unittest.TestCase):
     
         try:
             with odil.open(path) as fd:
-                header, data_set = odil.Reader.read_file(fd)
+                _header, _data_set = odil.Reader.read_file(fd)
         finally:
             os.remove(path)
 
