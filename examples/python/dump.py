@@ -16,18 +16,18 @@ def main():
         header, data_set = odil.Reader.read_file(stream)
     if arguments.header:
         print_data_set(header, arguments.decode_uids)
-        print
+        print()
     print_data_set(data_set, arguments.decode_uids)
 
 def print_data_set(data_set, decode_uids=False, padding=""):
     max_length = 0
-    for tag in data_set.keys():
+    for tag in data_set:
         if tag in odil.registry.public_dictionary:
             entry = odil.registry.public_dictionary[tag]
             max_length = max(max_length, len(entry.name))
         
     for tag, element in data_set.items():
-        name = "{:04x},{:04x}".format(tag.group, tag.element)
+        name = f"{tag.group:04x},{tag.element:04x}"
         if tag in odil.registry.public_dictionary:
             entry = odil.registry.public_dictionary[tag]
             name = entry.name
@@ -45,7 +45,7 @@ def print_data_set(data_set, decode_uids=False, padding=""):
                 getter = element.as_real
             elif element.is_string():
                 getter = element.as_string
-            value = [x for x in getter()]
+            value = list(getter())
 
             if decode_uids and element.vr == odil.VR.UI:
                 value = [
@@ -54,16 +54,16 @@ def print_data_set(data_set, decode_uids=False, padding=""):
                     for uid in value
                 ]
 
-        print "{}{}{} {:04x},{:04x} {} {}".format(
+        print("{}{}{} {:04x},{:04x} {} {}".format(
             padding,
             name, (max_length-len(name))*" ", 
             tag.group, tag.element, element.vr,
-            value)
+            value))
 
         if element.is_data_set():
             for item in element.as_data_set()[:-1]:
                 print_data_set(item, decode_uids, padding+"  ")
-                print
+                print()
             print_data_set(element.as_data_set()[-1], padding+"  ")
 
 if __name__ == "__main__":
