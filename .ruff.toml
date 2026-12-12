@@ -1,0 +1,12 @@
+[lint]
+ignore = [
+  "S110",
+  "BLE001",
+  "B017",
+  "B023",
+  "TRY002",
+]
+
+[lint.per-file-ignores]
+"__init__.py" = ["F401"]
+"tests/**" = ["PLR0124"]

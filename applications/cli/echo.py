@@ -3,6 +3,8 @@ import logging
 
 import odil
 
+logger = logging.getLogger(__name__)
+
 def add_subparser(subparsers):
     parser = subparsers.add_parser(
         "echo", help="Ping a remote DICOM server (C-ECHO)",
@@ -26,16 +28,16 @@ def echo(host, port, calling_ae_title, called_ae_title):
         .set_presentation_contexts([
             odil.AssociationParameters.PresentationContext(
                 3, odil.registry.Verification,
-                [ odil.registry.ImplicitVRLittleEndian ], 
+                [ odil.registry.ImplicitVRLittleEndian ],
                 odil.AssociationParameters.PresentationContext.Role.SCU
             )
         ])
     association.associate()
-    logging.info("Association established")
+    logger.info("Association established")
 
     echo = odil.EchoSCU(association)
     echo.echo()
-    logging.info("C-ECHO successful")
+    logger.info("C-ECHO successful")
 
     association.release()
-    logging.info("Association released")
+    logger.info("Association released")

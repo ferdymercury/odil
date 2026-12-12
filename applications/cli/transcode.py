@@ -2,6 +2,7 @@ import argparse
 
 import odil
 
+
 def add_subparser(subparsers):
     parser = subparsers.add_parser(
         "transcode",
@@ -31,7 +32,7 @@ def transcode(input, output, format, transfer_syntax, pretty_print):
             transfer_syntax = getattr(odil.registry, transfer_syntax)
             ts_info = odil.registry.uids_dictionary[transfer_syntax]
             if ts_info.type != "Transfer Syntax":
-                raise Exception(
+                raise ValueError(
                     f"{ts_info.name} is not a transfer syntax")
             kwargs["transfer_syntax"] = transfer_syntax
         else:

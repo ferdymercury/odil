@@ -9,11 +9,11 @@ if os.environ.get("READTHEDOCS", None) == "True":
     if not os.path.isdir(os.path.join("_build", "doxygen")):
         os.makedirs(os.path.join("_build", "doxygen"))
     subprocess.check_call(["doxygen", "Doxyfile"])
-    
+
     if os.path.isdir(os.path.join("_build", "html", "_static", "doxygen")):
         shutil.rmtree(os.path.join("_build", "html", "_static", "doxygen"))
     os.makedirs(os.path.join("_build", "html", "_static", "doxygen"))
-        
+
     for entry in glob.glob(os.path.join("_build", "doxygen", "html", "*")):
         shutil.move(entry, os.path.join("_build", "html", "_static", "doxygen"))
 

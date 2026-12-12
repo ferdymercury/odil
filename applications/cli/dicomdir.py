@@ -2,6 +2,7 @@ import os
 
 import odil
 
+
 def add_subparser(subparsers):
     parser = subparsers.add_parser(
         "dicomdir",
@@ -18,7 +19,7 @@ def add_subparser(subparsers):
         "--study-key", "-S", default=[], action="append",
         help="User-defined keys for STUDY-level records")
     parser.add_argument(
-        "--series-key", "-s", default=[], action="append", 
+        "--series-key", "-s", default=[], action="append",
         help="User-defined keys for SERIES-level records")
     parser.add_argument(
         "--image-key", "-i", default=[], action="append",
@@ -35,9 +36,8 @@ def create_dicomdir(
         elif os.path.isdir(name):
             for dirpath, _, filenames in os.walk(name):
                 dirpath = os.path.abspath(dirpath)
-                filenames = [os.path.join(dirpath, x) for x in filenames]
-                dicom_files = []
                 for filename in filenames:
+                    filename = os.path.join(dirpath, filename)
                     try:
                         odil.Reader.read_file(
                             filename, halt_condition=lambda x: True)
@@ -45,15 +45,14 @@ def create_dicomdir(
                         # Not a DICOM file
                         pass
                     else:
-                        dicom_files.append(filename)
-                files.extend(dicom_files)
-    
+                        files.append(filename)
+
     directory = os.path.abspath(directory)
-    if not all(x.startswith(directory) for x in files):
+    if any(not x.startswith(directory) for x in files):
         raise Exception(f"All files must be under {directory}")
-    
+
     files = [x[len(directory)+1:] for x in files]
-    
+
     keys = {}
     for level in ["patient", "study", "series", "image"]:
         for entry in locals()[f"{level}_key"]:
@@ -64,6 +63,6 @@ def create_dicomdir(
             tag = getattr(odil.registry, tag)
             type_ = int(type_)
             keys.setdefault(level.upper(), []).append((tag, type_))
-    
+
     creator = odil.BasicDirectoryCreator(directory, files, keys)
     creator()

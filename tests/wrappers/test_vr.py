@@ -3,6 +3,7 @@ import unittest
 
 import odil
 
+
 class TestVR(unittest.TestCase):
     def test_bytes_constructor(self):
         vr = odil.VR(b"UT")
@@ -23,7 +24,7 @@ class TestVR(unittest.TestCase):
     def test_string(self):
         vr = odil.VR.AE
         self.assertEqual(str(vr), "AE")
-    
+
     def test_pickle(self):
         self.assertEqual(pickle.loads(pickle.dumps(odil.VR.AE)), odil.VR.AE)
 

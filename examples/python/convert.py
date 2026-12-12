@@ -3,16 +3,17 @@ import sys
 
 import odil
 
+
 def main():
     parser = argparse.ArgumentParser(description="Convert a DICOM file")
     parser.add_argument("input")
     parser.add_argument("output")
     parser.add_argument("--transfer-syntax", "-t", help="Transfer syntax")
     parser.add_argument(
-        "--item-length", "-i", choices=["Explicit", "Undefined"], 
+        "--item-length", "-i", choices=["Explicit", "Undefined"],
         default="Explicit", help="Item length encoding")
     parser.add_argument(
-        "--use-group-length", "-g", action="store_true", 
+        "--use-group-length", "-g", action="store_true",
         help="Include group length tags")
     arguments = parser.parse_args()
 
@@ -36,8 +37,8 @@ def convert(input, output, transfer_syntax, item_length, use_group_length):
 
     to_remove = [
         "FileMetaInformationVersion",
-        "MediaStorageSOPClassUID", "MediaStorageSOPInstanceUID", 
-        "TransferSyntaxUID", 
+        "MediaStorageSOPClassUID", "MediaStorageSOPInstanceUID",
+        "TransferSyntaxUID",
         "ImplementationClassUID", "ImplementationVersionName"
     ]
     for name in to_remove:

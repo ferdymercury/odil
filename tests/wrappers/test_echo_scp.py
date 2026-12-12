@@ -9,6 +9,7 @@ if sys.platform != "win32" and multiprocessing.get_start_method(True) is None:
 
 import odil
 
+
 def _run_server(use_abort):
     called = [False]
     def echo_callback(message):
@@ -49,10 +50,10 @@ class TestEchoSCP(unittest.TestCase):
         client_code = self.run_client(False)
         process.join(2)
         server_code = process.exitcode
-        
+
         self.assertEqual(client_code, 0)
         self.assertEqual(server_code, 0)
-    
+
     def test_echo_scp_abort(self):
         process = multiprocessing.Process(target=_run_server, args=(True,))
         process.start()
@@ -60,16 +61,16 @@ class TestEchoSCP(unittest.TestCase):
         client_code = self.run_client(True)
         process.join(2)
         server_code = process.exitcode
-        
+
         self.assertEqual(client_code, 0)
         self.assertEqual(server_code, 0)
-    
+
     def run_client(self, use_abort):
         command = ["echoscu", "-q"]
         if use_abort:
             command.append("--abort")
         command.extend(["localhost", "11113"])
-        
+
         return subprocess.call(command)
 
 if __name__ == "__main__":

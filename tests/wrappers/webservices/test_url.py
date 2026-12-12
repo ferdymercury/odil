@@ -2,6 +2,7 @@ import unittest
 
 import odil
 
+
 class TestURL(unittest.TestCase):
     def test_parse(self):
         url = odil.webservices.URL.parse("http://foo.com/bar?plip=plop#here")

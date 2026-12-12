@@ -2,6 +2,7 @@ import unittest
 
 import odil
 
+
 class TestRegistry(unittest.TestCase):
     def test_attribute(self):
         tag = odil.registry.PatientID
@@ -16,7 +17,7 @@ class TestRegistry(unittest.TestCase):
         self.assertEqual(entry.keyword, "PatientID")
         self.assertEqual(entry.vr, "LO")
         self.assertEqual(entry.vm, "1")
-    
+
     def test_public_dictionary_string(self):
         string = "60xx0010"
         self.assertTrue(string in odil.registry.public_dictionary)

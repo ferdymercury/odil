@@ -3,6 +3,7 @@ import unittest
 
 import odil
 
+
 class PeerFixtureBase(unittest.TestCase):
     def setUp(self, contexts):
         self.association = odil.Association()

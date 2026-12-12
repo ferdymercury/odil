@@ -3,6 +3,7 @@ import unittest
 
 import odil
 
+
 class TestJSONConverter(unittest.TestCase):
     def setUp(self):
         self.data_set = odil.DataSet()

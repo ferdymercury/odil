@@ -3,6 +3,7 @@ import unittest
 
 import odil
 
+
 class TestDataSet(unittest.TestCase):
     def test_empty_constructor(self):
         data_set = odil.DataSet()
@@ -16,7 +17,7 @@ class TestDataSet(unittest.TestCase):
         self.assertEqual(
             data_set.get_transfer_syntax().encode(),
             odil.registry.ExplicitVRLittleEndian)
-    
+
     def test_kwargs_constructor(self):
         data_set = odil.DataSet(
             odil.registry.ImplicitVRLittleEndian,
@@ -24,9 +25,9 @@ class TestDataSet(unittest.TestCase):
             ReferencedStudySequence=[
                 odil.DataSet(StudyInstanceUID=["1.2.3"])],
             PixelData=[odil.Value.BinaryItem([1,2,3])])
-        
+
         self.assertEqual(data_set.size(), 4)
-        
+
         self._test_element_value(
             data_set, "PatientName", [b"Doe^John"], odil.VR.PN,
             odil.DataSet.is_string, odil.DataSet.as_string)
@@ -41,10 +42,10 @@ class TestDataSet(unittest.TestCase):
         self._test_element_value(
             data_set, "PixelData", [odil.Value.BinaryItem([1,2,3])], odil.VR.OW,
             odil.DataSet.is_binary, odil.DataSet.as_binary)
-        
+
         with self.assertRaises(odil.Exception):
             odil.DataSet(FooBar=["foo"])
-    
+
     def test_transfer_syntax(self):
         data_set = odil.DataSet()
         data_set.set_transfer_syntax(odil.registry.ExplicitVRLittleEndian)
@@ -68,7 +69,7 @@ class TestDataSet(unittest.TestCase):
     def _test_sequences(self, odil_contents, python_contents):
         if python_contents and isinstance(python_contents[0], bytearray):
             self.assertSequenceEqual(
-                [bytearray([x for x in item]) for item in odil_contents], 
+                [bytearray(list(item)) for item in odil_contents],
                 python_contents)
         else:
             self.assertSequenceEqual(list(odil_contents), list(python_contents))
@@ -135,7 +136,7 @@ class TestDataSet(unittest.TestCase):
         else:
             accessor(data_set, tag).append(contents[1])
         self._test_sequences(accessor(data_set, tag), contents)
-        
+
         # Polymorphic test
         data_set = odil.DataSet()
         data_set.add(tag, [contents[0]])
@@ -187,14 +188,14 @@ class TestDataSet(unittest.TestCase):
 
     def test_real(self):
         self._test_element(
-            odil.registry.B1rms, odil.Value.Reals(), 
+            odil.registry.B1rms, odil.Value.Reals(),
             [12.34, 56.78], odil.VR.FL,
             odil.DataSet.is_real, odil.DataSet.as_real,
             odil.Element.is_real, odil.Element.as_real)
-    
+
     def test_real_string(self):
         self._test_element(
-            odil.registry.FieldOfViewOrigin, odil.Value.Reals(), 
+            odil.registry.FieldOfViewOrigin, odil.Value.Reals(),
             [12.34, 56.78], odil.VR.DS,
             odil.DataSet.is_real, odil.DataSet.as_real,
             odil.Element.is_real, odil.Element.as_real)
@@ -209,19 +210,19 @@ class TestDataSet(unittest.TestCase):
     def test_data_set(self):
         data_set_1 = odil.DataSet()
         data_set_1.add("PatientID", ["DJ1234"])
-    
+
         data_set_2 = odil.DataSet()
         data_set_2.add("EchoTime", [100])
 
         self._test_element(
-            odil.registry.ReferencedStudySequence, odil.Value.DataSets(), 
+            odil.registry.ReferencedStudySequence, odil.Value.DataSets(),
             [data_set_1, data_set_2], odil.VR.SQ,
             odil.DataSet.is_data_set, odil.DataSet.as_data_set,
             odil.Element.is_data_set, odil.Element.as_data_set)
 
     def test_binary(self):
         self._test_element(
-            odil.registry.BadPixelImage, odil.Value.Binary(), 
+            odil.registry.BadPixelImage, odil.Value.Binary(),
             [bytearray([0x01, 0x02]), bytearray([0x03])], odil.VR.OB,
             odil.DataSet.is_binary, odil.DataSet.as_binary,
             odil.Element.is_binary, odil.Element.as_binary)
@@ -232,18 +233,18 @@ class TestDataSet(unittest.TestCase):
         self.assertSequenceEqual(
             data_set["PatientName"].as_string(), [b"Doe^John"])
         self.assertRaises(Exception, lambda x: data_set["PatientID"])
-    
+
     def test_delitem(self):
         data_set = odil.DataSet()
         data_set.add("PatientName", ["Doe^John"])
         del data_set[odil.registry.PatientName]
         self.assertTrue(data_set.empty())
-        
+
         data_set = odil.DataSet()
         data_set.add("PatientName", ["Doe^John"])
         del data_set["PatientName"]
         self.assertTrue(data_set.empty())
-    
+
     def test_contains(self):
         data_set = odil.DataSet()
         data_set.add("PatientName", ["Doe^John"])
@@ -251,22 +252,22 @@ class TestDataSet(unittest.TestCase):
         self.assertTrue(odil.registry.PatientName in data_set)
         self.assertTrue("PatientID" not in data_set)
         self.assertTrue(odil.registry.PatientID not in data_set)
-    
+
     def test_get(self):
         data_set = odil.DataSet()
         data_set.add("PatientName", ["Doe^John"])
-        
+
         self.assertSequenceEqual(
             data_set.get(odil.registry.PatientName).as_string(), [b"Doe^John"])
         self.assertSequenceEqual(
             data_set.get("PatientName").as_string(), [b"Doe^John"])
-        
+
         self.assertEqual(data_set.get(odil.registry.PatientID), None)
         self.assertEqual(data_set.get("PatientID"), None)
-        
+
         self.assertEqual(data_set.get(odil.registry.PatientID, 123), 123)
         self.assertEqual(data_set.get("PatientID", 123), 123)
-        
+
     def test_iter(self):
         data_set = odil.DataSet()
         data_set.add("PatientName", ["Doe^John"])
@@ -295,7 +296,7 @@ class TestDataSet(unittest.TestCase):
         data_set.add("PatientID", ["DJ123"])
         self.assertEqual(
             [
-                [item for item in element.as_string()]
+                list(element.as_string())
                 for element in data_set.values()],
             [[b"Doe^John"], [b"DJ123"]])
 
@@ -305,30 +306,30 @@ class TestDataSet(unittest.TestCase):
         data_set.add("PatientID", ["DJ123"])
         self.assertSequenceEqual(
             [
-                [tag.get_name(), [item for item in element.as_string()]]
+                [tag.get_name(), list(element.as_string())]
                 for tag, element in data_set.items()],
             [["PatientName", [b"Doe^John"]], ["PatientID", [b"DJ123"]]])
-    
+
     def test_update(self):
         data_set = odil.DataSet()
         data_set.add("PatientName", ["Doe^John"])
         data_set.add("PatientSex", ["M"])
-        
+
         other = odil.DataSet()
         data_set.add("PatientName", ["Bloggs^Joe"])
         other.add("PatientID", ["BJ123"])
         other.add("IssuerOfPatientID", ["Hospital"])
-        
+
         data_set.update(other)
-        
+
         self.assertSequenceEqual(
             [
-                [tag.get_name(), [item for item in element.as_string()]]
+                [tag.get_name(), list(element.as_string())]
                 for tag, element in data_set.items()],
             [
                 ["PatientName", [b"Bloggs^Joe"]], ["PatientID", [b"BJ123"]],
                 ["IssuerOfPatientID", [b"Hospital"]], ["PatientSex", [b"M"]]])
-    
+
     def test_pickle(self):
         data_set = odil.DataSet()
         data_set.add("PatientName", ["Doe^John"])

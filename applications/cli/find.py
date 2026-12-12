@@ -5,6 +5,8 @@ import odil
 
 from .print_ import find_max_name_length, print_data_set
 
+logger = logging.getLogger(__name__)
+
 def add_subparser(subparsers):
     parser = subparsers.add_parser(
         "find", help="DICOM query (C-FIND)",
@@ -32,24 +34,24 @@ def find(host, port, calling_ae_title, called_ae_title, level, keys, decode_uids
             value = value.split("\\")
         else:
             value = None
-        
+
         tag = getattr(odil.registry, key)
-        
+
         if value is not None:
             vr = odil.registry.public_dictionary[tag].vr
             if vr in ["DS", "FL", "FD"]:
                 value = [float(x) for x in value]
             elif vr in ["IS", "SL", "SS", "UL", "US"]:
                 value = [int(x) for x in value]
-            
+
             query.add(tag, value)
         else:
             query.add(tag)
-    
+
     sop_class = getattr(
         odil.registry,
         f"{level.capitalize()}RootQueryRetrieveInformationModelFind")
-    
+
     find_pc = odil.AssociationParameters.PresentationContext(
         1, sop_class,
         [
@@ -57,7 +59,7 @@ def find(host, port, calling_ae_title, called_ae_title, level, keys, decode_uids
             odil.registry.ExplicitVRLittleEndian
         ], odil.AssociationParameters.PresentationContext.Role.SCU
     )
-    
+
     association = odil.Association()
     association.set_peer_host(host)
     association.set_peer_port(port)
@@ -66,8 +68,8 @@ def find(host, port, calling_ae_title, called_ae_title, level, keys, decode_uids
         .set_called_ae_title(called_ae_title) \
         .set_presentation_contexts([find_pc])
     association.associate()
-    logging.info("Association established")
-    
+    logger.info("Association established")
+
     find = odil.FindSCU(association)
     find.set_affected_sop_class(sop_class)
     data_sets = find.find(query)
@@ -82,4 +84,4 @@ def find(host, port, calling_ae_title, called_ae_title, level, keys, decode_uids
         print()
 
     association.release()
-    logging.info("Association released")
+    logger.info("Association released")

@@ -2,6 +2,7 @@ import unittest
 
 import odil
 
+
 class TestSelector(unittest.TestCase):
     def test_default_constructor(self):
         selector = odil.webservices.Selector()

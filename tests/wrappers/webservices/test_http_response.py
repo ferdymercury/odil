@@ -2,6 +2,7 @@ import unittest
 
 import odil
 
+
 class TestHTTPResponse(unittest.TestCase):
     def test_default_constructor(self):
         response = odil.webservices.HTTPResponse()

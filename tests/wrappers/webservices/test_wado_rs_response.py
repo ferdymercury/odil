@@ -6,6 +6,7 @@ import unittest
 
 import odil
 
+
 class WADORSResponse(unittest.TestCase):
     def setUp(self):
         data_set_1 = odil.DataSet()
@@ -191,8 +192,7 @@ class WADORSResponse(unittest.TestCase):
         message_bytes.append(http_message.get_body())
         message_bytes = b"\r\n".join(message_bytes)
 
-        email_message = email.message_from_bytes(message_bytes)
-        return email_message
+        return email.message_from_bytes(message_bytes)
 
 if __name__ == "__main__":
     unittest.main()

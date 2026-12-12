@@ -110,7 +110,7 @@ class TestSTOWRSRequest(unittest.TestCase):
     def test_data_sets_equality(self):
         request = odil.webservices.STOWRSRequest(self.base_url_http)
         request.request_dicom([self.data_sets[1]], self.selector, odil.webservices.Utils.Representation.DICOM_JSON)
-        http_request = request.get_http_request()
+        _http_request = request.get_http_request()
         self.assertSequenceEqual(request.get_data_sets(), [self.data_sets[1]])
 
     def test_equality(self):
@@ -138,8 +138,7 @@ class TestSTOWRSRequest(unittest.TestCase):
         message_bytes.append(http_message.get_body())
         message_bytes = b"\r\n".join(message_bytes)
 
-        email_message = email.message_from_bytes(message_bytes)
-        return email_message
+        return email.message_from_bytes(message_bytes)
 
 if __name__ == "__main__":
     unittest.main()

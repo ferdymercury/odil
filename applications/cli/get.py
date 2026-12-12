@@ -7,6 +7,8 @@ import odil
 
 from .dicomdir import create_dicomdir
 
+logger = logging.getLogger(__name__)
+
 def add_subparser(subparsers):
     parser = subparsers.add_parser(
         "get", help="DICOM retrieve (C-GET)",
@@ -18,7 +20,7 @@ def add_subparser(subparsers):
     parser.add_argument(
         "called_ae_title", help="AE title of the called application")
     parser.add_argument(
-        "level", choices=["patient", "study"], 
+        "level", choices=["patient", "study"],
         help="Root object of the retrieval")
     parser.add_argument("keys", nargs="+", help="Retrieve keys")
     parser.add_argument(
@@ -42,7 +44,7 @@ def add_subparser(subparsers):
         "--study-key", "-S", default=[], action="append",
         help="User-defined keys for STUDY-level records")
     parser.add_argument(
-        "--series-key", "-s", default=[], action="append", 
+        "--series-key", "-s", default=[], action="append",
         help="User-defined keys for SERIES-level records")
     parser.add_argument(
         "--image-key", "-i", default=[], action="append",
@@ -52,7 +54,7 @@ def add_subparser(subparsers):
 
 def get(
         host, port, calling_ae_title, called_ae_title, level, keys, directory,
-        iso_9660, layout, 
+        iso_9660, layout,
         dicomdir, patient_key, study_key, series_key, image_key):
 
     if dicomdir and not iso_9660:
@@ -62,30 +64,30 @@ def get(
     for key in keys:
         key, value = key.split("=", 1)
         value = value.split("\\")
-        
+
         tag = getattr(odil.registry, key)
-        
+
         vr = odil.registry.public_dictionary[tag].vr
         if vr in ["DS", "FL", "FD"]:
             value = [float(x) for x in value]
         elif vr in ["IS", "SL", "SS", "UL", "US"]:
             value = [int(x) for x in value]
-        
+
         query.add(tag, value)
-    
+
     get_syntax = getattr(
         odil.registry,
         f"{level.capitalize()}RootQueryRetrieveInformationModelGet")
-    
+
     transfer_syntaxes = [
         odil.registry.ImplicitVRLittleEndian,
         odil.registry.ExplicitVRLittleEndian
     ]
-    
+
     get_pc = odil.AssociationParameters.PresentationContext(
-        1, get_syntax, transfer_syntaxes, 
+        1, get_syntax, transfer_syntaxes,
         odil.AssociationParameters.PresentationContext.Role.SCU)
-    
+
     abstract_syntaxes = find_abstract_syntaxes(
         host, port, calling_ae_title, called_ae_title, level, keys)
     if not abstract_syntaxes:
@@ -98,11 +100,11 @@ def get(
         raise Exception("Too many storage syntaxes")
     storage_pcs = [
         odil.AssociationParameters.PresentationContext(
-            2*(i+1)+1, uid, transfer_syntaxes, 
+            2*(i+1)+1, uid, transfer_syntaxes,
             odil.AssociationParameters.PresentationContext.Role.SCP)
         for i, uid in enumerate(abstract_syntaxes)
     ]
-    
+
     association = odil.Association()
     association.set_peer_host(host)
     association.set_peer_port(port)
@@ -111,11 +113,11 @@ def get(
         .set_called_ae_title(called_ae_title) \
         .set_presentation_contexts([get_pc]+storage_pcs)
     association.associate()
-    logging.info("Association established")
-    
+    logger.info("Association established")
+
     get = odil.GetSCU(association)
     get.set_affected_sop_class(get_syntax)
-    
+
     class Callback:
         def __init__(self, directory):
             self.directory = directory
@@ -127,27 +129,27 @@ def get(
             self.files = []
             self._study_ids = {}
             self._series_ids = {}
-        
+
         def store(self, data_set):
             specific_character_set = odil.Value.Strings()
             if "SpecificCharacterSet" in data_set:
                 specific_character_set = data_set.as_string(
                     "SpecificCharacterSet")
             as_unicode = lambda x: odil.as_unicode(x, specific_character_set)
-            
+
             if layout == "flat":
                 directory = ""
             elif layout == "tree":
-                # Patient directory: <PatientName> or <PatientID>. 
+                # Patient directory: <PatientName> or <PatientID>.
                 patient_directory = None
                 if "PatientName" in data_set and data_set.as_string("PatientName"):
                     patient_directory = data_set.as_string("PatientName")[0]
                 else:
                     patient_directory = data_set.as_string("PatientID")[0]
                 patient_directory = as_unicode(patient_directory)
-                
+
                 # Study directory: <StudyID>_<StudyDescription>, both parts are
-                # optional. If both tags are missing or empty, default to a 
+                # optional. If both tags are missing or empty, default to a
                 # numeric index based on StudyInstanceUID.
                 study_directory = []
                 if "StudyID" in data_set and data_set.as_string("StudyID"):
@@ -156,17 +158,17 @@ def get(
                         data_set.as_string("StudyDescription")):
                     study_directory.append(
                         data_set.as_string("StudyDescription")[0])
-                
+
                 if not study_directory:
                     study_instance_uid = data_set.as_string("StudyInstanceUID")[0]
                     study_directory.append(
                         self._study_ids.setdefault(
                             study_instance_uid, 1+len(self._study_ids)))
-                    
+
                 study_directory = "_".join(as_unicode(x) for x in study_directory)
 
-                # Study directory: <SeriesNumber>_<SeriesDescription>, both 
-                # parts are optional. If both tags are missing or empty, default 
+                # Study directory: <SeriesNumber>_<SeriesDescription>, both
+                # parts are optional. If both tags are missing or empty, default
                 # to a numeric index based on SeriesInstanceUID.
                 series_directory = []
                 if "SeriesNumber" in data_set and data_set.as_int("SeriesNumber"):
@@ -175,13 +177,13 @@ def get(
                         data_set.as_string("SeriesDescription")):
                     series_directory.append(
                         data_set.as_string("SeriesDescription")[0])
-                
+
                 if not series_directory:
                     series_instance_uid = data_set.as_string("series_instance_uid")[0]
                     series_directory.append(
                         self._series_ids.setdefault(
                             series_instance_uid, 1+len(self._series_ids)))
-                
+
                 series_directory = "_".join(as_unicode(x) for x in series_directory)
 
                 if iso_9660:
@@ -201,80 +203,80 @@ def get(
                 filename = f"IM{1+self.stored[directory]:06d}"
             else:
                 filename = as_unicode(data_set.as_string("SOPInstanceUID")[0])
-            
+
             with odil.open(os.path.join(self.directory, directory, filename), "wb") as fd:
                 odil.Writer.write_file(data_set, fd)
 
             self.stored[directory] += 1
             self.files.append(os.path.join(directory, filename))
-        
+
         def get(self, message):
             for type_ in ["completed", "remaining", "failed", "warning"]:
                 base = f"number_of_{type_}_sub_operations"
                 if getattr(message, f"has_{base}")():
                     setattr(
                         self, type_, getattr(message, f"get_{base}")())
-            logging.info(
+            logger.info(
                 f"Remaining: {self.remaining}, completed: {self.completed}, failed: {self.failed}, warning: {self.warning}")
-        
+
     if not os.path.isdir(directory):
         os.makedirs(directory)
     if len(os.listdir(directory)):
-        logging.warning(f"{directory} is not empty")
-        
+        logger.warning(f"{directory} is not empty")
+
     callback = Callback(directory)
     get.get(query, callback.store, callback.get)
     print(
         f"Completed: {callback.completed}, remaining: {callback.remaining}, failed: {callback.failed}, warning: {callback.warning}")
-    
+
     association.release()
-    logging.info("Association released")
+    logger.info("Association released")
 
     if dicomdir:
-        logging.info("Creating DICOMDIR")
+        logger.info("Creating DICOMDIR")
         create_dicomdir(
             [os.path.join(directory, x) for x in callback.files],
             directory, patient_key, study_key, series_key, image_key)
 
 def find_abstract_syntaxes(
         host, port, calling_ae_title, called_ae_title, level, keys):
-    """ Return the abstract syntaxes corresponding to the query, based on 
+    """ Return the abstract syntaxes corresponding to the query, based on
         SOP Classes in Study.
     """
-    
+
     query = odil.DataSet()
     for key in keys:
         key, value = key.split("=", 1)
         value = value.split("\\")
-        
+
         if key in ["QueryRetrieveLevel", "SOPClassesInStudy"]:
             continue
-        
+
         tag = getattr(odil.registry, key)
-        
+
         vr = odil.registry.public_dictionary[tag].vr
         if vr in ["DS", "FL", "FD"]:
             value = [float(x) for x in value]
         elif vr in ["IS", "SL", "SS", "UL", "US"]:
             value = [int(x) for x in value]
-        
+
         query.add(tag, value)
     query.add("QueryRetrieveLevel", ["STUDY"])
     query.add("SOPClassesInStudy")
-    
+
     find_syntax = getattr(
         odil.registry,
         f"{level.capitalize()}RootQueryRetrieveInformationModelFind")
-    
+
     transfer_syntaxes = [
         odil.registry.ImplicitVRLittleEndian,
         odil.registry.ExplicitVRLittleEndian
     ]
-    
+
     find_pc = odil.AssociationParameters.PresentationContext(
-        1, find_syntax, transfer_syntaxes, 
+        1, find_syntax, transfer_syntaxes,
         odil.AssociationParameters.PresentationContext.Role.SCU)
-    
+
     association = odil.Association()
     association.set_peer_host(host)
     association.set_peer_port(port)
@@ -283,8 +285,8 @@ def find_abstract_syntaxes(
         .set_called_ae_title(called_ae_title) \
         .set_presentation_contexts([find_pc])
     association.associate()
-    logging.info("Association established")
-    
+    logger.info("Association established")
+
     find = odil.FindSCU(association)
     find.set_affected_sop_class(find_syntax)
     data_sets = find.find(query)

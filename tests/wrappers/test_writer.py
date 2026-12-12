@@ -1,10 +1,10 @@
 import os
 import tempfile
 import unittest
-
 from io import BytesIO
 
 import odil
+
 
 class TestWriter(unittest.TestCase):
     def test_constructor_1(self):
@@ -83,18 +83,17 @@ class TestWriter(unittest.TestCase):
             b"\x10\x00\x10\x00" b"PN" b"\x08\x00" b"Foo^Bar ")
 
         self.assertEqual(string_io.getvalue(), data)
-    
+
     def test_write_file_path(self):
         data_set = odil.DataSet()
         data_set.add("SOPClassUID", ["1.2.3.4"])
         data_set.add("SOPInstanceUID", ["1.2.3.4.5"])
         data_set.add("PatientName", ["Foo^Bar"])
-        
+
         fd, path = tempfile.mkstemp()
         os.close(fd)
-        
-        string_io = BytesIO()
-        stream = odil.iostream(string_io)
+
+        _stream = odil.iostream(BytesIO())
 
         odil.Writer.write_file(
             data_set, path, odil.DataSet(),
@@ -112,11 +111,11 @@ class TestWriter(unittest.TestCase):
             b"\x08\x00\x16\x00" b"UI" b"\x08\x00" b"1.2.3.4\x00"
             b"\x08\x00\x18\x00" b"UI" b"\x0a\x00" b"1.2.3.4.5\x00"
             b"\x10\x00\x10\x00" b"PN" b"\x08\x00" b"Foo^Bar ")
-        
+
         with open(path, "rb") as fd:
             contents = fd.read()
         os.remove(path)
-        
+
         self.assertEqual(contents, data)
 
 if __name__ == "__main__":

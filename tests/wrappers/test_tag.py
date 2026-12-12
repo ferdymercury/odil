@@ -3,6 +3,7 @@ import unittest
 
 import odil
 
+
 class TestTag(unittest.TestCase):
     def test_two_ints_constructor(self):
         tag = odil.Tag(0x1234, 0x5678)
@@ -92,9 +93,9 @@ class TestTag(unittest.TestCase):
         self.assertTrue(tag in d)
         self.assertTrue(odil.registry.PatientName in d)
 
-        other = odil.Tag(
+        tag = odil.Tag(
             odil.registry.PatientID.group, odil.registry.PatientID.element)
-    
+
     def test_pickle(self):
         self.assertEqual(
             pickle.loads(pickle.dumps(odil.registry.PatientName)),

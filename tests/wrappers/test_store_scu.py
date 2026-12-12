@@ -7,14 +7,15 @@ import odil
 sys.path.append(os.path.dirname(os.path.dirname(__file__)))
 from peer_fixture_base import PeerFixtureBase
 
+
 class TestStoreSCU(PeerFixtureBase):
     def setUp(self):
         PeerFixtureBase.setUp(
-            self, 
+            self,
             [
                 odil.AssociationParameters.PresentationContext(
                     1, odil.registry.RawDataStorage,
-                    [ odil.registry.ImplicitVRLittleEndian ], 
+                    [ odil.registry.ImplicitVRLittleEndian ],
                     odil.AssociationParameters.PresentationContext.Role.SCU
                 )
             ])
@@ -32,19 +33,19 @@ class TestStoreSCU(PeerFixtureBase):
         self.data_set.add(
             "SOPInstanceUID",
             ["2.25.294312554735929033890522327215919068328"])
-    
+
     def test_affected_sop_class_uid_from_data_set(self):
         store = odil.StoreSCU(self.association)
         store.set_affected_sop_class(self.data_set)
         self.assertEqual(
             store.get_affected_sop_class().encode(),
             odil.registry.RawDataStorage)
-    
+
     def test_affected_sop_class_uid(self):
         store = odil.StoreSCU(self.association)
         store.set_affected_sop_class("1.2.3")
         self.assertEqual(store.get_affected_sop_class(), "1.2.3")
-    
+
     def test_store(self):
         store = odil.StoreSCU(self.association)
 

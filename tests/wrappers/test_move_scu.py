@@ -7,6 +7,7 @@ import odil
 sys.path.append(os.path.dirname(os.path.dirname(__file__)))
 from peer_fixture_base import PeerFixtureBase
 
+
 class TestMoveSCU(PeerFixtureBase):
     def setUp(self):
         PeerFixtureBase.setUp(
@@ -14,12 +15,12 @@ class TestMoveSCU(PeerFixtureBase):
             [
                 odil.AssociationParameters.PresentationContext(
                     1, odil.registry.PatientRootQueryRetrieveInformationModelMove,
-                    [ odil.registry.ImplicitVRLittleEndian ], 
+                    [ odil.registry.ImplicitVRLittleEndian ],
                     odil.AssociationParameters.PresentationContext.Role.SCU
                 ),
                 odil.AssociationParameters.PresentationContext(
                     3, odil.registry.RawDataStorage,
-                    [ odil.registry.ImplicitVRLittleEndian ], 
+                    [ odil.registry.ImplicitVRLittleEndian ],
                     odil.AssociationParameters.PresentationContext.Role.SCP
                 )
             ])
