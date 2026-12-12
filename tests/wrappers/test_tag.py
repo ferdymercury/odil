@@ -3,6 +3,7 @@ import unittest
 
 import odil
 
+
 class TestTag(unittest.TestCase):
     def test_two_ints_constructor(self):
         tag = odil.Tag(0x1234, 0x5678)

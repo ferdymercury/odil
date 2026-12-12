@@ -2,6 +2,7 @@ import unittest
 
 import odil
 
+
 class TestWADORSRequest(unittest.TestCase):
     def test_default_constructor(self):
         request = odil.webservices.WADORSRequest()

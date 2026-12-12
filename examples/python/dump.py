@@ -3,6 +3,7 @@ import sys
 
 import odil
 
+
 def main():
     parser = argparse.ArgumentParser(description="Print content of DICOM file")
     parser.add_argument("file")

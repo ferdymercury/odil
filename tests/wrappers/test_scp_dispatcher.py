@@ -9,6 +9,7 @@ if sys.platform != "win32" and multiprocessing.get_start_method(True) is None:
 
 import odil
 
+
 def run_server(use_abort):
     called = [False]
     def echo_callback(message):

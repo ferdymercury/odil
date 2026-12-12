@@ -3,6 +3,7 @@ import unittest
 
 import odil
 
+
 class TestDataSet(unittest.TestCase):
     def test_empty_constructor(self):
         data_set = odil.DataSet()

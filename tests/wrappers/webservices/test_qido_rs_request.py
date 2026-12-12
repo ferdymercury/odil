@@ -2,6 +2,7 @@ import unittest
 
 import odil
 
+
 class TestQIDORSRequest(unittest.TestCase):
     base_url_http = odil.webservices.URL("http", "example.com", "/dicom", "", "")
     full_url = odil.webservices.URL(

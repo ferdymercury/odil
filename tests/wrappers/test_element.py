@@ -4,6 +4,7 @@ import unittest
 
 import odil
 
+
 class TestElement(unittest.TestCase):
     def _test_sequences(self, odil_contents, python_contents):
         if python_contents and isinstance(python_contents[0], bytearray):

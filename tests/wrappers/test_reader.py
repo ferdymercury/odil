@@ -1,10 +1,10 @@
 import os
 import tempfile
 import unittest
-
 from io import BytesIO
 
 import odil
+
 
 class TestReader(unittest.TestCase):
     def test_constructor(self):

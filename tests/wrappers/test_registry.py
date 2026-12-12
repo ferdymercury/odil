@@ -2,6 +2,7 @@ import unittest
 
 import odil
 
+
 class TestRegistry(unittest.TestCase):
     def test_attribute(self):
         tag = odil.registry.PatientID

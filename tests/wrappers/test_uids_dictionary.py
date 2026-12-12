@@ -2,6 +2,7 @@ import unittest
 
 import odil
 
+
 class TestUIDsDictionaryEntry(unittest.TestCase):
     def test_constructor(self):
         entry = odil.UIDsDictionaryEntry(

@@ -2,6 +2,7 @@ import os
 
 import odil
 
+
 def add_subparser(subparsers):
     parser = subparsers.add_parser(
         "dicomdir",

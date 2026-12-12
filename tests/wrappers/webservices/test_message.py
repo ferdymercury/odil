@@ -2,6 +2,7 @@ import unittest
 
 import odil
 
+
 class TestMessage(unittest.TestCase):
     def test_default_constructor(self):
         message = odil.webservices.Message()

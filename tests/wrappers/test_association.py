@@ -2,6 +2,7 @@ import unittest
 
 import odil
 
+
 class TestAssociation(unittest.TestCase):
     def test_default_constructor(self):
         association = odil.Association()

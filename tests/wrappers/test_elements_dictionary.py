@@ -2,6 +2,7 @@ import unittest
 
 import odil
 
+
 class TestElementsDictionaryKey(unittest.TestCase):
     def test_empty_constructor(self):
         key = odil.ElementsDictionaryKey()

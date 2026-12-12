@@ -3,6 +3,7 @@ import unittest
 
 import odil
 
+
 class TestVR(unittest.TestCase):
     def test_bytes_constructor(self):
         vr = odil.VR(b"UT")

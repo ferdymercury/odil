@@ -2,6 +2,7 @@ import unittest
 
 import odil
 
+
 class TestVRFinder(unittest.TestCase):
     def test_default_finder(self):
         finder = odil.VRFinder()

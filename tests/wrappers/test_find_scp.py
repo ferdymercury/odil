@@ -11,6 +11,7 @@ if sys.platform != "win32" and multiprocessing.get_start_method(True) is None:
 
 import odil
 
+
 class Generator(odil.FindSCP.DataSetGenerator):
     def __init__(self):
         odil.FindSCP.DataSetGenerator.__init__(self)

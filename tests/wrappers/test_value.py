@@ -3,6 +3,7 @@ import unittest
 
 import odil
 
+
 class TestValue(unittest.TestCase):
     def _test_sequences(self, odil_contents, python_contents):
         self.assertEqual(len(odil_contents), len(python_contents))

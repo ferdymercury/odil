@@ -5,6 +5,7 @@ import unittest
 
 import odil
 
+
 class TestBasicDirectoryCreator(unittest.TestCase):
     def setUp(self):
         self.root = tempfile.mkdtemp()

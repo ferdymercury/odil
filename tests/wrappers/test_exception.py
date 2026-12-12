@@ -2,6 +2,7 @@ import unittest
 
 import odil
 
+
 class TestException(unittest.TestCase):
     def test_python_generic(self):
         with self.assertRaises(Exception):
