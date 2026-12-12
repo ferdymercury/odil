@@ -8,7 +8,7 @@ class TestElement(unittest.TestCase):
     def _test_sequences(self, odil_contents, python_contents):
         if python_contents and isinstance(python_contents[0], bytearray):
             self.assertSequenceEqual(
-                [bytearray([x for x in item]) for item in odil_contents], 
+                [bytearray(list(item)) for item in odil_contents], 
                 python_contents)
         else:
             self.assertSequenceEqual(list(odil_contents), list(python_contents))

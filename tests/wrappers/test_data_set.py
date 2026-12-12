@@ -68,7 +68,7 @@ class TestDataSet(unittest.TestCase):
     def _test_sequences(self, odil_contents, python_contents):
         if python_contents and isinstance(python_contents[0], bytearray):
             self.assertSequenceEqual(
-                [bytearray([x for x in item]) for item in odil_contents], 
+                [bytearray(list(item)) for item in odil_contents], 
                 python_contents)
         else:
             self.assertSequenceEqual(list(odil_contents), list(python_contents))
@@ -295,7 +295,7 @@ class TestDataSet(unittest.TestCase):
         data_set.add("PatientID", ["DJ123"])
         self.assertEqual(
             [
-                [item for item in element.as_string()]
+                list(element.as_string())
                 for element in data_set.values()],
             [[b"Doe^John"], [b"DJ123"]])
 
@@ -305,7 +305,7 @@ class TestDataSet(unittest.TestCase):
         data_set.add("PatientID", ["DJ123"])
         self.assertSequenceEqual(
             [
-                [tag.get_name(), [item for item in element.as_string()]]
+                [tag.get_name(), list(element.as_string())]
                 for tag, element in data_set.items()],
             [["PatientName", [b"Doe^John"]], ["PatientID", [b"DJ123"]]])
     
@@ -323,7 +323,7 @@ class TestDataSet(unittest.TestCase):
         
         self.assertSequenceEqual(
             [
-                [tag.get_name(), [item for item in element.as_string()]]
+                [tag.get_name(), list(element.as_string())]
                 for tag, element in data_set.items()],
             [
                 ["PatientName", [b"Bloggs^Joe"]], ["PatientID", [b"BJ123"]],

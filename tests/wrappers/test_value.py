@@ -9,7 +9,7 @@ class TestValue(unittest.TestCase):
 
         if python_contents and isinstance(python_contents[0], bytearray):
             self.assertSequenceEqual(
-                [bytearray([x for x in item]) for item in odil_contents], 
+                [bytearray(list(item)) for item in odil_contents], 
                 python_contents)
 
             # Access from start
@@ -20,7 +20,7 @@ class TestValue(unittest.TestCase):
 
             # Slice
             self.assertSequenceEqual(
-                [bytearray([x for x in item]) for item in odil_contents[0:-1]],
+                [bytearray(list(item)) for item in odil_contents[0:-1]],
                 python_contents[0:-1])
         else:
             self.assertSequenceEqual(list(odil_contents), list(python_contents))
@@ -172,52 +172,52 @@ class TestValue(unittest.TestCase):
 class TestValueIntegers(unittest.TestCase):
     def test_empty_constructor(self):
         data = odil.Value.Integers()
-        self.assertEqual([x for x in data], [])
+        self.assertEqual(list(data), [])
 
     def test_sequence_constructor(self):
         items = [1, 2, 3]
         data = odil.Value.Integers(items)
-        self.assertEqual([x for x in data], items)
+        self.assertEqual(list(data), items)
 
 class TestValueReals(unittest.TestCase):
     def test_empty_constructor(self):
         data = odil.Value.Reals()
-        self.assertEqual([x for x in data], [])
+        self.assertEqual(list(data), [])
 
     def test_sequence_constructor(self):
         items = [1.1, 2, 3.3]
         data = odil.Value.Reals(items)
-        self.assertEqual([x for x in data], items)
+        self.assertEqual(list(data), items)
 
 class TestValueStrings(unittest.TestCase):
     def test_empty_constructor(self):
         data = odil.Value.Strings()
-        self.assertEqual([x for x in data], [])
+        self.assertEqual(list(data), [])
 
     def test_sequence_constructor(self):
         items = [b"foo", b"bar"]
         data = odil.Value.Strings(items)
-        self.assertEqual([x for x in data], items)
+        self.assertEqual(list(data), items)
 
 class TestValueDataSets(unittest.TestCase):
     def test_empty_constructor(self):
         data = odil.Value.DataSets()
-        self.assertEqual([x for x in data], [])
+        self.assertEqual(list(data), [])
 
     def test_sequence_constructor(self):
         items = [odil.DataSet(), odil.DataSet()]
         data = odil.Value.DataSets(items)
-        self.assertEqual([x for x in data], items)
+        self.assertEqual(list(data), items)
 
 class TestValueBinary(unittest.TestCase):
     def test_empty_constructor(self):
         data = odil.Value.Binary()
-        self.assertEqual([x for x in data], [])
+        self.assertEqual(list(data), [])
 
     def test_sequence_constructor(self):
         items = [odil.Value.BinaryItem([1, 2, 3])]
         data = odil.Value.Binary(items)
-        self.assertEqual([x for x in data[0]], [x for x in items[0]])
+        self.assertEqual(list(data[0]), list(items[0]))
 
     def test_buffer(self):
         item = odil.Value.BinaryItem([1, 2, 3])

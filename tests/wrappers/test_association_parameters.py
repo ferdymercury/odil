@@ -120,7 +120,7 @@ class TestPresentationContext(unittest.TestCase):
         self.assertEqual(presentation_context.id, 1)
         self.assertEqual(presentation_context.abstract_syntax, "foo")
         self.assertEqual(
-            [x for x in presentation_context.transfer_syntaxes], [b"bar", b"baz"])
+            list(presentation_context.transfer_syntaxes), [b"bar", b"baz"])
         self.assertEqual(
             presentation_context.role, 
             odil.AssociationParameters.PresentationContext.Role.SCP)
