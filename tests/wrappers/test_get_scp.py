@@ -22,7 +22,7 @@ class Generator(odil.GetSCP.DataSetGenerator):
         data_set_1 = odil.DataSet()
         data_set_1.add("SOPClassUID", [odil.registry.RawDataStorage])
         data_set_1.add(
-            "SOPInstanceUID", 
+            "SOPInstanceUID",
             ["1.2.826.0.1.3680043.9.5560.3127449359877365688774406533090568532"])
         data_set_1.add("PatientName", ["Hello^World"])
         data_set_1.add("PatientID", ["1234"])
@@ -31,7 +31,7 @@ class Generator(odil.GetSCP.DataSetGenerator):
         data_set_2 = odil.DataSet()
         data_set_2.add("SOPClassUID", [odil.registry.RawDataStorage])
         data_set_2.add(
-            "SOPInstanceUID", 
+            "SOPInstanceUID",
             ["1.2.826.0.1.3680043.9.5560.3221615743193123463515381981101110692"])
         data_set_2.add("PatientName", ["Doe^John"])
         data_set_2.add("PatientID", ["5678"])
@@ -93,20 +93,20 @@ class TestGetSCP(unittest.TestCase):
         self.assertEqual(len(data_sets[0]), 4)
         
         self.assertSequenceEqual(
-            data_sets[0].as_string("SOPClassUID"), 
+            data_sets[0].as_string("SOPClassUID"),
             [odil.registry.RawDataStorage])
         self.assertSequenceEqual(
-            data_sets[0].as_string("SOPInstanceUID"), 
+            data_sets[0].as_string("SOPInstanceUID"),
             [b"1.2.826.0.1.3680043.9.5560.3127449359877365688774406533090568532"])
         self.assertSequenceEqual(
             data_sets[0].as_string("PatientName"), [b"Hello^World"])
         self.assertSequenceEqual(data_sets[0].as_string("PatientID"), [b"1234"])
         
         self.assertSequenceEqual(
-            data_sets[1].as_string("SOPClassUID"), 
+            data_sets[1].as_string("SOPClassUID"),
             [odil.registry.RawDataStorage])
         self.assertSequenceEqual(
-            data_sets[1].as_string("SOPInstanceUID"), 
+            data_sets[1].as_string("SOPInstanceUID"),
             [b"1.2.826.0.1.3680043.9.5560.3221615743193123463515381981101110692"])
         self.assertSequenceEqual(
             data_sets[1].as_string("PatientName"), [b"Doe^John"])
@@ -114,7 +114,7 @@ class TestGetSCP(unittest.TestCase):
     
     def run_client(self):
         command = [
-            "getscu", 
+            "getscu",
             "-ll", "error",
             "-P", "-k", "QueryRetrieveLevel=PATIENT",
             "-k", "PatientID=*", "-k", "PatientName",

@@ -11,16 +11,16 @@ from peer_fixture_base import PeerFixtureBase
 class TestGetSCU(PeerFixtureBase):
     def setUp(self):
         PeerFixtureBase.setUp(
-            self, 
+            self,
             [
                 odil.AssociationParameters.PresentationContext(
                     1, odil.registry.PatientRootQueryRetrieveInformationModelGet,
-                    [ odil.registry.ImplicitVRLittleEndian ], 
+                    [ odil.registry.ImplicitVRLittleEndian ],
                     odil.AssociationParameters.PresentationContext.Role.SCU
                 ),
                 odil.AssociationParameters.PresentationContext(
                     3, odil.registry.RawDataStorage,
-                    [ odil.registry.ImplicitVRLittleEndian ], 
+                    [ odil.registry.ImplicitVRLittleEndian ],
                     odil.AssociationParameters.PresentationContext.Role.SCP
                 )
             ])

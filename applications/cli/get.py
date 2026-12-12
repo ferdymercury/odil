@@ -20,7 +20,7 @@ def add_subparser(subparsers):
     parser.add_argument(
         "called_ae_title", help="AE title of the called application")
     parser.add_argument(
-        "level", choices=["patient", "study"], 
+        "level", choices=["patient", "study"],
         help="Root object of the retrieval")
     parser.add_argument("keys", nargs="+", help="Retrieve keys")
     parser.add_argument(
@@ -44,7 +44,7 @@ def add_subparser(subparsers):
         "--study-key", "-S", default=[], action="append",
         help="User-defined keys for STUDY-level records")
     parser.add_argument(
-        "--series-key", "-s", default=[], action="append", 
+        "--series-key", "-s", default=[], action="append",
         help="User-defined keys for SERIES-level records")
     parser.add_argument(
         "--image-key", "-i", default=[], action="append",
@@ -54,7 +54,7 @@ def add_subparser(subparsers):
 
 def get(
         host, port, calling_ae_title, called_ae_title, level, keys, directory,
-        iso_9660, layout, 
+        iso_9660, layout,
         dicomdir, patient_key, study_key, series_key, image_key):
 
     if dicomdir and not iso_9660:
@@ -85,7 +85,7 @@ def get(
     ]
     
     get_pc = odil.AssociationParameters.PresentationContext(
-        1, get_syntax, transfer_syntaxes, 
+        1, get_syntax, transfer_syntaxes,
         odil.AssociationParameters.PresentationContext.Role.SCU)
     
     abstract_syntaxes = find_abstract_syntaxes(
@@ -100,7 +100,7 @@ def get(
         raise Exception("Too many storage syntaxes")
     storage_pcs = [
         odil.AssociationParameters.PresentationContext(
-            2*(i+1)+1, uid, transfer_syntaxes, 
+            2*(i+1)+1, uid, transfer_syntaxes,
             odil.AssociationParameters.PresentationContext.Role.SCP)
         for i, uid in enumerate(abstract_syntaxes)
     ]
@@ -140,7 +140,7 @@ def get(
             if layout == "flat":
                 directory = ""
             elif layout == "tree":
-                # Patient directory: <PatientName> or <PatientID>. 
+                # Patient directory: <PatientName> or <PatientID>.
                 patient_directory = None
                 if "PatientName" in data_set and data_set.as_string("PatientName"):
                     patient_directory = data_set.as_string("PatientName")[0]
@@ -149,7 +149,7 @@ def get(
                 patient_directory = as_unicode(patient_directory)
                 
                 # Study directory: <StudyID>_<StudyDescription>, both parts are
-                # optional. If both tags are missing or empty, default to a 
+                # optional. If both tags are missing or empty, default to a
                 # numeric index based on StudyInstanceUID.
                 study_directory = []
                 if "StudyID" in data_set and data_set.as_string("StudyID"):
@@ -167,8 +167,8 @@ def get(
                     
                 study_directory = "_".join(as_unicode(x) for x in study_directory)
 
-                # Study directory: <SeriesNumber>_<SeriesDescription>, both 
-                # parts are optional. If both tags are missing or empty, default 
+                # Study directory: <SeriesNumber>_<SeriesDescription>, both
+                # parts are optional. If both tags are missing or empty, default
                 # to a numeric index based on SeriesInstanceUID.
                 series_directory = []
                 if "SeriesNumber" in data_set and data_set.as_int("SeriesNumber"):
@@ -240,7 +240,7 @@ def get(
 
 def find_abstract_syntaxes(
         host, port, calling_ae_title, called_ae_title, level, keys):
-    """ Return the abstract syntaxes corresponding to the query, based on 
+    """ Return the abstract syntaxes corresponding to the query, based on
         SOP Classes in Study.
     """
     
@@ -274,7 +274,7 @@ def find_abstract_syntaxes(
     ]
     
     find_pc = odil.AssociationParameters.PresentationContext(
-        1, find_syntax, transfer_syntaxes, 
+        1, find_syntax, transfer_syntaxes,
         odil.AssociationParameters.PresentationContext.Role.SCU)
     
     association = odil.Association()

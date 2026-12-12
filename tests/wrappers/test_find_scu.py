@@ -11,11 +11,11 @@ from peer_fixture_base import PeerFixtureBase
 class TestFindSCU(PeerFixtureBase):
     def setUp(self):
         PeerFixtureBase.setUp(
-            self, 
+            self,
             [
                 odil.AssociationParameters.PresentationContext(
                 1, odil.registry.PatientRootQueryRetrieveInformationModelFind,
-                [ odil.registry.ImplicitVRLittleEndian ], 
+                [ odil.registry.ImplicitVRLittleEndian ],
                 odil.AssociationParameters.PresentationContext.Role.SCU)
             ]
         )

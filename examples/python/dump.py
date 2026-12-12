@@ -57,7 +57,7 @@ def print_data_set(data_set, decode_uids=False, padding=""):
 
         print("{}{}{} {:04x},{:04x} {} {}".format(
             padding,
-            name, (max_length-len(name))*" ", 
+            name, (max_length-len(name))*" ",
             tag.group, tag.element, element.vr,
             value))
 

@@ -15,12 +15,12 @@ class TestMoveSCU(PeerFixtureBase):
             [
                 odil.AssociationParameters.PresentationContext(
                     1, odil.registry.PatientRootQueryRetrieveInformationModelMove,
-                    [ odil.registry.ImplicitVRLittleEndian ], 
+                    [ odil.registry.ImplicitVRLittleEndian ],
                     odil.AssociationParameters.PresentationContext.Role.SCU
                 ),
                 odil.AssociationParameters.PresentationContext(
                     3, odil.registry.RawDataStorage,
-                    [ odil.registry.ImplicitVRLittleEndian ], 
+                    [ odil.registry.ImplicitVRLittleEndian ],
                     odil.AssociationParameters.PresentationContext.Role.SCP
                 )
             ])

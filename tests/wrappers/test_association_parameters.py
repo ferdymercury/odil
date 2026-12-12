@@ -12,7 +12,7 @@ class TestAssociationParameters(unittest.TestCase):
 
         user_identity = parameters.get_user_identity()
         self.assertEqual(
-            user_identity.type, 
+            user_identity.type,
             getattr(odil.AssociationParameters.UserIdentity.Type, "None"))
 
         self.assertEqual(parameters.get_maximum_length(), 16384)
@@ -29,7 +29,7 @@ class TestAssociationParameters(unittest.TestCase):
 
     def test_presentation_contexts(self):
         presentation_context = odil.AssociationParameters.PresentationContext(
-            1, "foo", ["bar"], 
+            1, "foo", ["bar"],
             odil.AssociationParameters.PresentationContext.Role.SCU)
         parameters = odil.AssociationParameters()
         parameters.set_presentation_contexts([presentation_context])
@@ -40,7 +40,7 @@ class TestAssociationParameters(unittest.TestCase):
 
     def test_presentation_contexts_simplified(self):
         presentation_context = odil.AssociationParameters.PresentationContext(
-            "quux", ["plip", "plop"], 
+            "quux", ["plip", "plop"],
             odil.AssociationParameters.PresentationContext.Role.SCU)
         parameters = odil.AssociationParameters()
         parameters.set_presentation_contexts([presentation_context])
@@ -57,7 +57,7 @@ class TestAssociationParameters(unittest.TestCase):
 
         user_identity = parameters.get_user_identity()
         self.assertEqual(
-            user_identity.type, 
+            user_identity.type,
             odil.AssociationParameters.UserIdentity.Type.Username)
         self.assertEqual(user_identity.primary_field, "foo")
 
@@ -67,7 +67,7 @@ class TestAssociationParameters(unittest.TestCase):
 
         user_identity = parameters.get_user_identity()
         self.assertEqual(
-            user_identity.type, 
+            user_identity.type,
             odil.AssociationParameters.UserIdentity.Type.UsernameAndPassword)
         self.assertEqual(user_identity.primary_field, "foo")
         self.assertEqual(user_identity.secondary_field, "bar")
@@ -78,7 +78,7 @@ class TestAssociationParameters(unittest.TestCase):
 
         user_identity = parameters.get_user_identity()
         self.assertEqual(
-            user_identity.type, 
+            user_identity.type,
             odil.AssociationParameters.UserIdentity.Type.Kerberos)
         self.assertEqual(user_identity.primary_field, "foo")
 
@@ -88,7 +88,7 @@ class TestAssociationParameters(unittest.TestCase):
 
         user_identity = parameters.get_user_identity()
         self.assertEqual(
-            user_identity.type, 
+            user_identity.type,
             odil.AssociationParameters.UserIdentity.Type.SAML)
         self.assertEqual(user_identity.primary_field, "foo")
 
@@ -99,7 +99,7 @@ class TestAssociationParameters(unittest.TestCase):
 
         user_identity = parameters.get_user_identity()
         self.assertEqual(
-            user_identity.type, 
+            user_identity.type,
             getattr(odil.AssociationParameters.UserIdentity.Type, "None"))
 
     def test_maximum_length(self):
@@ -116,14 +116,14 @@ class TestAssociationParameters(unittest.TestCase):
 class TestPresentationContext(unittest.TestCase):
     def test_constructor(self):
         presentation_context = odil.AssociationParameters.PresentationContext(
-            1, "foo", ["bar", "baz"], 
+            1, "foo", ["bar", "baz"],
             odil.AssociationParameters.PresentationContext.Role.SCP)
         self.assertEqual(presentation_context.id, 1)
         self.assertEqual(presentation_context.abstract_syntax, "foo")
         self.assertEqual(
             list(presentation_context.transfer_syntaxes), [b"bar", b"baz"])
         self.assertEqual(
-            presentation_context.role, 
+            presentation_context.role,
             odil.AssociationParameters.PresentationContext.Role.SCP)
 
 if __name__ == "__main__":

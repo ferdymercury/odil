@@ -19,7 +19,7 @@ def add_subparser(subparsers):
         "--study-key", "-S", default=[], action="append",
         help="User-defined keys for STUDY-level records")
     parser.add_argument(
-        "--series-key", "-s", default=[], action="append", 
+        "--series-key", "-s", default=[], action="append",
         help="User-defined keys for SERIES-level records")
     parser.add_argument(
         "--image-key", "-i", default=[], action="append",

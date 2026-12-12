@@ -69,7 +69,7 @@ class TestDataSet(unittest.TestCase):
     def _test_sequences(self, odil_contents, python_contents):
         if python_contents and isinstance(python_contents[0], bytearray):
             self.assertSequenceEqual(
-                [bytearray(list(item)) for item in odil_contents], 
+                [bytearray(list(item)) for item in odil_contents],
                 python_contents)
         else:
             self.assertSequenceEqual(list(odil_contents), list(python_contents))
@@ -188,14 +188,14 @@ class TestDataSet(unittest.TestCase):
 
     def test_real(self):
         self._test_element(
-            odil.registry.B1rms, odil.Value.Reals(), 
+            odil.registry.B1rms, odil.Value.Reals(),
             [12.34, 56.78], odil.VR.FL,
             odil.DataSet.is_real, odil.DataSet.as_real,
             odil.Element.is_real, odil.Element.as_real)
     
     def test_real_string(self):
         self._test_element(
-            odil.registry.FieldOfViewOrigin, odil.Value.Reals(), 
+            odil.registry.FieldOfViewOrigin, odil.Value.Reals(),
             [12.34, 56.78], odil.VR.DS,
             odil.DataSet.is_real, odil.DataSet.as_real,
             odil.Element.is_real, odil.Element.as_real)
@@ -215,14 +215,14 @@ class TestDataSet(unittest.TestCase):
         data_set_2.add("EchoTime", [100])
 
         self._test_element(
-            odil.registry.ReferencedStudySequence, odil.Value.DataSets(), 
+            odil.registry.ReferencedStudySequence, odil.Value.DataSets(),
             [data_set_1, data_set_2], odil.VR.SQ,
             odil.DataSet.is_data_set, odil.DataSet.as_data_set,
             odil.Element.is_data_set, odil.Element.as_data_set)
 
     def test_binary(self):
         self._test_element(
-            odil.registry.BadPixelImage, odil.Value.Binary(), 
+            odil.registry.BadPixelImage, odil.Value.Binary(),
             [bytearray([0x01, 0x02]), bytearray([0x03])], odil.VR.OB,
             odil.DataSet.is_binary, odil.DataSet.as_binary,
             odil.Element.is_binary, odil.Element.as_binary)

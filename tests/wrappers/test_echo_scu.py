@@ -11,11 +11,11 @@ from peer_fixture_base import PeerFixtureBase
 class TestEchoSCU(PeerFixtureBase):
     def setUp(self):
         PeerFixtureBase.setUp(
-            self, 
+            self,
             [
                 odil.AssociationParameters.PresentationContext(
                     3, odil.registry.Verification,
-                    [ odil.registry.ImplicitVRLittleEndian ], 
+                    [ odil.registry.ImplicitVRLittleEndian ],
                     odil.AssociationParameters.PresentationContext.Role.SCU)
             ]
         )
