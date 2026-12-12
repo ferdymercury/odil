@@ -35,9 +35,8 @@ def create_dicomdir(
         elif os.path.isdir(name):
             for dirpath, _, filenames in os.walk(name):
                 dirpath = os.path.abspath(dirpath)
-                filenames = [os.path.join(dirpath, x) for x in filenames]
-                dicom_files = []
                 for filename in filenames:
+                    filename = os.path.join(dirpath, filename)
                     try:
                         odil.Reader.read_file(
                             filename, halt_condition=lambda x: True)
@@ -45,11 +44,10 @@ def create_dicomdir(
                         # Not a DICOM file
                         pass
                     else:
-                        dicom_files.append(filename)
-                files.extend(dicom_files)
+                        files.append(filename)
     
     directory = os.path.abspath(directory)
-    if not all(x.startswith(directory) for x in files):
+    if any(not x.startswith(directory) for x in files):
         raise Exception(f"All files must be under {directory}")
     
     files = [x[len(directory)+1:] for x in files]
