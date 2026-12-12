@@ -54,7 +54,7 @@ def main():
 
     for group, group_items in elements_dictionary.items():
         for path, template in group_templates.items():
-            suffix = "{:04x}".format(group) if group != "misc" else group
+            suffix = f"{group:04x}" if group != "misc" else group
             with open(path.format(suffix), "w") as fd:
                 fd.write(template.render(
                     elements_dictionary=group_items, group=suffix))
@@ -64,14 +64,14 @@ def main():
         "src/odil/registry.cpp": jinja_environment.get_template("registry.cpp.tmpl"),
     }
     groups = [
-        "{:04x}".format(x) if x != "misc" else x for x in elements_dictionary.keys()]
+        f"{x:04x}" if x != "misc" else x for x in elements_dictionary]
     for path, template in main_templates.items():
         with open(path, "w") as fd:
             fd.write(template.render(uids=uids, groups=groups))
 
 def get_document(url):
     if url not in documents:
-        print("Downloading {}".format(url))
+        print(f"Downloading {url}")
         fd = urllib.request.urlopen(url)
         documents[url] = xml.etree.ElementTree.parse(fd)
         fd.close()
@@ -85,7 +85,7 @@ def parse_elements_dictionaries(url, id_):
         "docbook": "http://docbook.org/ns/docbook"
     }
 
-    table = document.find(".//*[@xml:id=\"{}\"]".format(id_), namespaces)
+    table = document.find(f".//*[@xml:id=\"{id_}\"]", namespaces)
 
     entries = {}
 
@@ -127,7 +127,7 @@ def parse_elements_dictionaries(url, id_):
         elif isinstance(tag, str):
             group = "misc"
         else:
-            raise NotImplementedError("Unknown tag type: ".format(type(tag)))
+            raise NotImplementedError(f"Unknown tag type: {type(tag)}")
 
         entries.setdefault(group, []).append((tag, name, keyword, vr, vm))
 
@@ -141,7 +141,7 @@ def parse_uids(url, id_):
         "docbook": "http://docbook.org/ns/docbook"
     }
 
-    table = document.find(".//*[@xml:id=\"{}\"]".format(id_), namespaces)
+    table = document.find(f".//*[@xml:id=\"{id_}\"]", namespaces)
 
     keywords_map = {
         "12leadECGWaveformStorage": "TwelveleadECGWaveformStorage",
@@ -174,7 +174,7 @@ def parse_uids(url, id_):
         retired = name.endswith(" (Retired)")
         old_keyword = name.replace(" (Retired)", "")
         old_keyword = re.sub(":.*", "", old_keyword)
-        old_keyword = re.sub("\W", " ", old_keyword).strip().replace(" ", "")
+        old_keyword = re.sub(r"\W", " ", old_keyword).strip().replace(" ", "")
         old_keywords_map.get(old_keyword, old_keyword)
         if retired:
             old_keyword += "_Retired"
@@ -189,7 +189,7 @@ def get_value(element, encoding, namespaces):
         element = emphasis
 
     element = element.text or ""
-    element = element.replace(u"\u200b", "").replace(u"\u00b5", "u")
+    element = element.replace("\u200b", "").replace("\u00b5", "u")
     return element.strip()
 
 if __name__ == "__main__":
