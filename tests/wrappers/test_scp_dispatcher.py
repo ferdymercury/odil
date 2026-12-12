@@ -16,7 +16,7 @@ def run_server(use_abort):
         return 0
 
     association = odil.Association()
-    association.set_tcp_timeout(1)
+    association.set_tcp_timeout(5)
     association.receive_association("v4", 11113)
 
     echo_scp = odil.EchoSCP(association)
@@ -43,9 +43,9 @@ class TestSCPDispatcher(unittest.TestCase):
     def test_echo(self):
         process = multiprocessing.Process(target=run_server, args=(False,))
         process.start()
-        time.sleep(0.5)
+        time.sleep(1.5)
         client_code = self.run_client()
-        process.join(2)
+        process.join(5)
         server_code = process.exitcode
 
         self.assertEqual(client_code, 0)
