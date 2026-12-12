@@ -19,7 +19,7 @@ class TestEchoSCU(PeerFixtureBase):
                     odil.AssociationParameters.PresentationContext.Role.SCU)
             ]
         )
-    
+
     def test_echo(self):
         echo = odil.EchoSCU(self.association)
         echo.echo()

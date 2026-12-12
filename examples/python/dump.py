@@ -26,7 +26,7 @@ def print_data_set(data_set, decode_uids=False, padding=""):
         if tag in odil.registry.public_dictionary:
             entry = odil.registry.public_dictionary[tag]
             max_length = max(max_length, len(entry.name))
-        
+
     for tag, element in data_set.items():
         name = f"{tag.group:04x},{tag.element:04x}"
         if tag in odil.registry.public_dictionary:

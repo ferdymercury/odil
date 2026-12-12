@@ -46,13 +46,13 @@ def create_dicomdir(
                         pass
                     else:
                         files.append(filename)
-    
+
     directory = os.path.abspath(directory)
     if any(not x.startswith(directory) for x in files):
         raise Exception(f"All files must be under {directory}")
-    
+
     files = [x[len(directory)+1:] for x in files]
-    
+
     keys = {}
     for level in ["patient", "study", "series", "image"]:
         for entry in locals()[f"{level}_key"]:
@@ -63,6 +63,6 @@ def create_dicomdir(
             tag = getattr(odil.registry, tag)
             type_ = int(type_)
             keys.setdefault(level.upper(), []).append((tag, type_))
-    
+
     creator = odil.BasicDirectoryCreator(directory, files, keys)
     creator()

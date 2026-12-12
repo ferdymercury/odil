@@ -22,7 +22,7 @@ def store(host, port, calling_ae_title, called_ae_title, filenames):
         odil.registry.ExplicitVRLittleEndian,
         odil.registry.ImplicitVRLittleEndian,
     ]
-    
+
     # Find all SOP classes to negotiate at association time. We don't need to
     # read the whole data set for this
     sop_classes = set()
@@ -39,7 +39,7 @@ def store(host, port, calling_ae_title, called_ae_title, filenames):
             odil.AssociationParameters.PresentationContext.Role.SCU)
         for i, sop_class in enumerate(sop_classes)
     ]
-    
+
     # Create the association and the Store SCU
     association = odil.Association()
     association.set_peer_host(host)
@@ -51,15 +51,15 @@ def store(host, port, calling_ae_title, called_ae_title, filenames):
     association.associate()
 
     store = odil.StoreSCU(association)
-    
+
     for filename in filenames:
         with odil.open(filename) as stream:
             _, data_set = odil.Reader.read_file(stream)
-        
+
         try:
             store.set_affected_sop_class(data_set)
             store.store(data_set)
         except Exception as e:
             print(f"Could not store {filename}: {e}")
-    
+
     association.release()

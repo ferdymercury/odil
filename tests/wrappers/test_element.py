@@ -48,32 +48,32 @@ class TestElement(unittest.TestCase):
     def _test_container(self, contents, vr, type_check, accessor):
         element = odil.Element(contents, vr)
         self._test_value(element, vr, contents, type_check, accessor)
-        
+
     def _test_modify(self, contents, vr, accessor):
         # Typed test
         element = odil.Element([contents[0]], vr)
-        
+
         if isinstance(contents[0], bytearray):
             accessor(element).append(odil.Value.BinaryItem(contents[1]))
         else:
             accessor(element).append(contents[1])
         self._test_sequences(accessor(element), contents[:2])
-        
+
         if isinstance(contents[0], bytearray):
             accessor(element)[0] = odil.Value.BinaryItem(contents[1])
         else:
             accessor(element)[0] = contents[1]
         self._test_sequences(accessor(element), [contents[1], contents[1]])
-        
+
         # Polymorphic test
         element = odil.Element([contents[0]], vr)
-        
+
         if isinstance(contents[0], bytearray):
             element.append(odil.Value.BinaryItem(contents[1]))
         else:
             element.append(contents[1])
         self._test_sequences(element, contents[:2])
-        
+
         if isinstance(contents[0], bytearray):
             element[0] = odil.Value.BinaryItem(contents[1])
         else:
@@ -99,13 +99,13 @@ class TestElement(unittest.TestCase):
         self.assertFalse(element_1 != element_2)
         self.assertTrue(element_1 != element_3)
         self.assertTrue(element_1 != element_4)
-    
+
     def _test_pickle(self, contents, vr, accessor):
         element = odil.Element(contents, vr)
         self.assertSequenceEqual(
             accessor(pickle.loads(pickle.dumps(element))), accessor(element))
         self.assertEqual(pickle.loads(pickle.dumps(element)).vr, vr)
-    
+
     def _test(
             self,
             empty_content, contents, other_contents, vr, other_vr,
@@ -116,7 +116,7 @@ class TestElement(unittest.TestCase):
         self._test_clear(contents, vr, type_check)
         self._test_equality(contents, other_contents, vr, other_vr)
         self._test_pickle(contents, vr, accessor)
-        
+
     def test_implicit_type(self):
         for vr in dir(odil.VR):
             if re.match(r"^[A-Z]{2}$", vr) is None:
@@ -161,7 +161,7 @@ class TestElement(unittest.TestCase):
             odil.Value.Strings(), [b"foo", b"bar", b"baz"], [b"plip", b"plop"],
             odil.VR.CS, odil.VR.UT,
             odil.Element.is_string, odil.Element.as_string)
-        
+
     def test_data_sets(self):
         data_set_1 = odil.DataSet(PatientID=["DJ1234"])
         data_set_2 = odil.DataSet(EchoTime=[100])
@@ -180,7 +180,7 @@ class TestElement(unittest.TestCase):
             [bytearray([0x04]), bytearray([0x05, 0x06])],
             odil.VR.OB, odil.VR.OW,
             odil.Element.is_binary, odil.Element.as_binary)
-    
+
     def test_pickle_empty(self):
         self.assertEqual(
             pickle.loads(pickle.dumps(odil.Element(odil.VR.CS))),

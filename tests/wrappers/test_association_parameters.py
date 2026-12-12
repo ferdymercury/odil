@@ -112,7 +112,7 @@ class TestAssociationParameters(unittest.TestCase):
         parameters.set_called_ae_title("foo").set_calling_ae_title("bar")
         self.assertEqual(parameters.get_called_ae_title(), "foo")
         self.assertEqual(parameters.get_calling_ae_title(), "bar")
-    
+
 class TestPresentationContext(unittest.TestCase):
     def test_constructor(self):
         presentation_context = odil.AssociationParameters.PresentationContext(

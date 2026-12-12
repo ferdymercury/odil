@@ -36,7 +36,7 @@ class TestValue(unittest.TestCase):
                 # Slice
                 self.assertSequenceEqual(
                     odil_contents[2:0:-1], python_contents[2:0:-1])
-        
+
     def _test_contents(self, value, contents, type_, accessor):
         self.assertEqual(value.type, type_)
         self.assertEqual(value.empty(), len(contents) == 0)
@@ -70,28 +70,28 @@ class TestValue(unittest.TestCase):
     def _test_modify(self, contents, accessor):
         # Typed test
         value = odil.Value([contents[0]])
-        
+
         if isinstance(contents[0], bytearray):
             accessor(value).append(odil.Value.BinaryItem(contents[1]))
         else:
             accessor(value).append(contents[1])
         self._test_sequences(accessor(value), contents[:2])
-        
+
         if isinstance(contents[0], bytearray):
             accessor(value)[0] = odil.Value.BinaryItem(contents[1])
         else:
             accessor(value)[0] = contents[1]
         self._test_sequences(accessor(value), [contents[1], contents[1]])
-        
+
         # Polymorphic test
         value = odil.Value([contents[0]])
-        
+
         if isinstance(contents[0], bytearray):
             value.append(odil.Value.BinaryItem(contents[1]))
         else:
             value.append(contents[1])
         self._test_sequences(value, contents[:2])
-        
+
         if isinstance(contents[0], bytearray):
             value[0] = odil.Value.BinaryItem(contents[1])
         else:
@@ -117,12 +117,12 @@ class TestValue(unittest.TestCase):
         self.assertFalse(value_1 != value_2)
         self.assertTrue(value_1 != value_3)
         self.assertTrue(value_1 != value_4)
-    
+
     def _test_pickle(self, contents, accessor):
         value = odil.Value(contents)
         self.assertSequenceEqual(
             accessor(pickle.loads(pickle.dumps(value))), accessor(value))
-    
+
     def _test(self, empty_content, contents, other_contents, type_, accessor):
         self._test_container(empty_content, type_, accessor)
         self._test_container(contents, type_, accessor)
@@ -135,7 +135,7 @@ class TestValue(unittest.TestCase):
         self._test(
             odil.Value.Integers(), [1234, 5678, 9012], [9012, 3456],
             odil.Value.Type.Integers, odil.Value.as_integers)
-        
+
     def test_reals(self):
         self._test(
             odil.Value.Reals(), [12.34, 56.78, 90.12], [1., 2.],
@@ -163,7 +163,7 @@ class TestValue(unittest.TestCase):
             [bytearray([0x01, 0x02]), bytearray([0x03]), bytearray([0x04, 0x05])],
             [bytearray([0x04]), bytearray([0x05, 0x06])],
             odil.Value.Type.Binary, odil.Value.as_binary)
-        
+
     def test_unknown_constructor(self):
         class Foo: pass
         items = [Foo()]
