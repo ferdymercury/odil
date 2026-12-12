@@ -28,7 +28,7 @@ class TestXMLConverter(unittest.TestCase):
 
     def test_pretty_print(self):
         serialized = odil.as_xml(self.data_set, True)
-        serialized = re.sub(r"\n\s+", "\n", serialized, re.M)
+        serialized = re.sub(r"\n\s+", "\n", serialized, re.MULTILINE)
         serialized = re.sub(r"\n", "", serialized)
         self.assertEqual(serialized, self.xml)
 

@@ -280,7 +280,7 @@ class TestDataSet(unittest.TestCase):
         data_set.add("PatientName", ["Doe^John"])
         data_set.add("PatientID", ["DJ123"])
         self.assertEqual(
-            [x.get_name() for x in data_set.keys()],
+            [x.get_name() for x in data_set],
             ["PatientName", "PatientID"])
         self.assertEqual(
             [x.get_name() for x in list(data_set)],

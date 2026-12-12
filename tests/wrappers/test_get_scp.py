@@ -124,7 +124,7 @@ class TestGetSCP(unittest.TestCase):
         if retcode != 0:
             return []
         
-        files = sorted(glob.glob("{}*".format(odil.uid_prefix)))
+        files = sorted(glob.glob(f"{odil.uid_prefix}*"))
         data_sets = []
         for file_ in files:
             with odil.open(file_, "rb") as fd:
