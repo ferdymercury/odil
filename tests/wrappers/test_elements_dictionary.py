@@ -5,13 +5,13 @@ import odil
 
 class TestElementsDictionaryKey(unittest.TestCase):
     def test_empty_constructor(self):
-        key = odil.ElementsDictionaryKey()
+        _key = odil.ElementsDictionaryKey()
     
     def test_tag_constructor(self):
-        key = odil.ElementsDictionaryKey(odil.registry.PatientName)
+        _key = odil.ElementsDictionaryKey(odil.registry.PatientName)
     
     def test_string_constructor(self):
-        key = odil.ElementsDictionaryKey("60xx0010")
+        _key = odil.ElementsDictionaryKey("60xx0010")
 
 class TestElementsDictionaryEntry(unittest.TestCase):
     def test_constructor(self):

@@ -34,7 +34,7 @@ class TestQIDORSRequest(unittest.TestCase):
         self.assertEqual(request.get_base_url(), self.base_url_http)
 
     def test_set_base_url(self):
-        request = odil.webservices.QIDORSRequest(odil.webservices.URL())
+        _request = odil.webservices.QIDORSRequest(odil.webservices.URL())
 
     def test_full_url(self):
         http_request = odil.webservices.HTTPRequest("GET", self.full_url)

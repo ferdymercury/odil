@@ -93,7 +93,7 @@ class TestTag(unittest.TestCase):
         self.assertTrue(tag in d)
         self.assertTrue(odil.registry.PatientName in d)
 
-        other = odil.Tag(
+        tag = odil.Tag(
             odil.registry.PatientID.group, odil.registry.PatientID.element)
     
     def test_pickle(self):

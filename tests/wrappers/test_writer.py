@@ -93,8 +93,7 @@ class TestWriter(unittest.TestCase):
         fd, path = tempfile.mkstemp()
         os.close(fd)
         
-        string_io = BytesIO()
-        stream = odil.iostream(string_io)
+        _stream = odil.iostream(BytesIO())
 
         odil.Writer.write_file(
             data_set, path, odil.DataSet(),
