@@ -20,11 +20,13 @@ def read(path, keep_group_length=False, halt_condition=None):
         return Reader.read_file(stream, keep_group_length, halt_condition)
 
 def write(
-        data_set, path, meta_information=DataSet(),
+        data_set, path, meta_information=None,
         transfer_syntax=registry.ExplicitVRLittleEndian,
         item_encoding=Writer.ItemEncoding.ExplicitLength,
         use_group_length=False):
     warnings.warn("odil.write is deprecated. Use odil.open instead")
+    if meta_information is None:
+        meta_information = DataSet()
     with open(path, "wb") as stream:
         Writer.write_file(
             data_set, stream, meta_information, transfer_syntax, item_encoding,
