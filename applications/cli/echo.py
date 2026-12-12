@@ -3,6 +3,8 @@ import logging
 
 import odil
 
+logger = logging.getLogger(__name__)
+
 def add_subparser(subparsers):
     parser = subparsers.add_parser(
         "echo", help="Ping a remote DICOM server (C-ECHO)",
@@ -31,11 +33,11 @@ def echo(host, port, calling_ae_title, called_ae_title):
             )
         ])
     association.associate()
-    logging.info("Association established")
+    logger.info("Association established")
 
     echo = odil.EchoSCU(association)
     echo.echo()
-    logging.info("C-ECHO successful")
+    logger.info("C-ECHO successful")
 
     association.release()
-    logging.info("Association released")
+    logger.info("Association released")

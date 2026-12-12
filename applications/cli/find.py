@@ -5,6 +5,8 @@ import odil
 
 from .print_ import find_max_name_length, print_data_set
 
+logger = logging.getLogger(__name__)
+
 def add_subparser(subparsers):
     parser = subparsers.add_parser(
         "find", help="DICOM query (C-FIND)",
@@ -66,7 +68,7 @@ def find(host, port, calling_ae_title, called_ae_title, level, keys, decode_uids
         .set_called_ae_title(called_ae_title) \
         .set_presentation_contexts([find_pc])
     association.associate()
-    logging.info("Association established")
+    logger.info("Association established")
     
     find = odil.FindSCU(association)
     find.set_affected_sop_class(sop_class)
@@ -82,4 +84,4 @@ def find(host, port, calling_ae_title, called_ae_title, level, keys, decode_uids
         print()
 
     association.release()
-    logging.info("Association released")
+    logger.info("Association released")

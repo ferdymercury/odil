@@ -3,6 +3,8 @@ import logging
 
 import odil
 
+logger = logging.getLogger(__name__)
+
 def add_subparser(subparsers):
     parser = subparsers.add_parser(
         "print", help="Print the contents of data sets",
@@ -19,7 +21,7 @@ def add_subparser(subparsers):
 
 def print_(inputs, print_header, decode_uids):
     for input in inputs:
-        logging.info(f"Printing {input}")
+        logger.info(f"Printing {input}")
         with odil.open(input) as stream:
             header, data_set = odil.Reader.read_file(stream)
 

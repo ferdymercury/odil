@@ -7,6 +7,8 @@ import odil
 
 from .dicomdir import create_dicomdir
 
+logger = logging.getLogger(__name__)
+
 def add_subparser(subparsers):
     parser = subparsers.add_parser(
         "get", help="DICOM retrieve (C-GET)",
@@ -111,7 +113,7 @@ def get(
         .set_called_ae_title(called_ae_title) \
         .set_presentation_contexts([get_pc]+storage_pcs)
     association.associate()
-    logging.info("Association established")
+    logger.info("Association established")
     
     get = odil.GetSCU(association)
     get.set_affected_sop_class(get_syntax)
@@ -214,13 +216,13 @@ def get(
                 if getattr(message, f"has_{base}")():
                     setattr(
                         self, type_, getattr(message, f"get_{base}")())
-            logging.info(
+            logger.info(
                 f"Remaining: {self.remaining}, completed: {self.completed}, failed: {self.failed}, warning: {self.warning}")
         
     if not os.path.isdir(directory):
         os.makedirs(directory)
     if len(os.listdir(directory)):
-        logging.warning(f"{directory} is not empty")
+        logger.warning(f"{directory} is not empty")
         
     callback = Callback(directory)
     get.get(query, callback.store, callback.get)
@@ -228,10 +230,10 @@ def get(
         f"Completed: {callback.completed}, remaining: {callback.remaining}, failed: {callback.failed}, warning: {callback.warning}")
     
     association.release()
-    logging.info("Association released")
+    logger.info("Association released")
 
     if dicomdir:
-        logging.info("Creating DICOMDIR")
+        logger.info("Creating DICOMDIR")
         create_dicomdir(
             [os.path.join(directory, x) for x in callback.files],
             directory, patient_key, study_key, series_key, image_key)
@@ -283,7 +285,7 @@ def find_abstract_syntaxes(
         .set_called_ae_title(called_ae_title) \
         .set_presentation_contexts([find_pc])
     association.associate()
-    logging.info("Association established")
+    logger.info("Association established")
     
     find = odil.FindSCU(association)
     find.set_affected_sop_class(find_syntax)
