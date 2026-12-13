@@ -11,4 +11,3 @@ conda:
 sphinx:
   builder: html
   configuration: documentation/conf.py
-
