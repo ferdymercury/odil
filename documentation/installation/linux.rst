@@ -44,18 +44,12 @@ Without additional options, the examples, the Python wrappers and the DCMTK conv
   
   "Code examples", "``BUILD_EXAMPLES``", "``ON`` (default), ``OFF``"
   "Python wrappers", "``BUILD_PYTHON_WRAPPERS``", "``ON`` (default), ``OFF``"
-  "Python interpreter", "``PYTHON_EXECUTABLE``", "Defaults to ``python``"
-  "Python include directory", "``PYTHON_INCLUDE_DIR``", "Default depending on the interpreter"
-  "Python library", "``PYTHON_LIBRARY``", Default depending on the interpreter
+  "Python interpreter", "``Python_EXECUTABLE``", "Found automatically through pybind11"
   "DCMTK converter", "``WITH_DCMTK``", "``ON`` (default), ``OFF``"
 
 Note that the Python wrappers are required for the command-line application.
 
-When building the Python wrappers, the Python interpreter and libraries default to whatever version is invoked when running ``python`` from a terminal. On a system that has multiple versions of Python and multiple versions of Boost.Python, the required versions should be explicitly specified to avoid version mismatch at link-time, which yield errors at run-time. The following CMake options control this behavior:
-
-- ``PYTHON_EXECUTABLE``: the Python interpreter that will be used when calling the main command-line application, ``odil``
-- ``PYTHON_INCLUDE_DIR``: the directory containing the development headers of Python
-- ``PYTHON_LIBRARY``: path to the Python library, static or shared
+When building the Python wrappers, the Python interpreter, headers and libraries are located through `pybind11`_, which relies on CMake's ``FindPython`` module. On a system with multiple Python versions, the interpreter can be selected explicitly, e.g. ``cmake -DPython_EXECUTABLE=$(which python3) ..``.
 
 Install Odil
 ------------
@@ -65,3 +59,5 @@ If your install path is a standard system path (e.g. ``/usr`` or ``/usr/local``,
 .. _instructions to set up the unofficial repository: https://github.com/lamyj/packages
 .. _make: https://www.gnu.org/software/make/
 .. _Ninja: https://ninja-build.org/
+
+.. _pybind11: https://pybind11.readthedocs.io/en/stable/

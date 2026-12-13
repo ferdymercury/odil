@@ -8,7 +8,7 @@ The Python API tries to mimic the :doc:`C++ API <../cpp/index>` as much as possi
 Basic operations
 ----------------
 
-The following example show basic manipulations of a data set. This code snippet, and all the others in this section assume that for Python 2, ``from __future__ import print_function`` was used. Note that the Python version of ``odil.DataSet`` adds a few member functions to the C++ version (e.g. ``items``, ``__len__``, ``__iter__``) to make it more similar to Python containers.
+The following example show basic manipulations of a data set. Note that the Python version of ``odil.DataSet`` adds a few member functions to the C++ version (e.g. ``items``, ``__len__``, ``__iter__``) to make it more similar to Python containers.
 
 ::
   
