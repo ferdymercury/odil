@@ -50,23 +50,16 @@ Without additional options, the examples, the Python wrappers and the DCMTK conv
   
   "Code examples", "``BUILD_EXAMPLES``", "``ON`` (default), ``OFF``"
   "Python wrappers", "``BUILD_PYTHON_WRAPPERS``", "``ON`` (default), ``OFF``"
-  "Python interpreter", "``PYTHON_EXECUTABLE``", "Defaults to ``python``"
-  "Python include directory", "``PYTHON_INCLUDE_DIR``", "Default depending on the interpreter"
-  "Python library", "``PYTHON_LIBRARY``", Default depending on the interpreter
+  "Python interpreter", "``Python_EXECUTABLE``", "Found automatically through pybind11"
   "DCMTK converter", "``WITH_DCMTK``", "``ON`` (default), ``OFF``"
 
 Note that the Python wrappers are required for the command-line application.
 
-When building the Python wrappers, the Python interpreter and libraries default to whatever version is invoked when running ``python`` from a terminal. On a system that has multiple versions of Python and multiple versions of Boost.Python, the required versions should be explicitly specified to avoid version mismatch at link-time, which yield errors at run-time. The following CMake options control this behavior:
-
-- ``PYTHON_EXECUTABLE``: the Python interpreter that will be used when calling the main command-line application, ``odil``
-- ``PYTHON_INCLUDE_DIR``: the directory containing the development headers of Python
-- ``PYTHON_LIBRARY``: path to the Python library, static or shared
+When building the Python wrappers, the Python interpreter, headers and libraries are located through `pybind11`_, which relies on CMake's ``FindPython`` module. On a system with multiple Python versions, the interpreter can be selected explicitly, e.g. ``cmake -DPython_EXECUTABLE=$(which python3) ..``.
 
 .. _Anaconda: https://anaconda.org/conda-forge/odil/
 .. _Asio: http://www.boost.org/doc/libs/release/libs/asio/
 .. _Boost: http://www.boost.org/
-.. _Boost.Python: http://www.boost.org/doc/libs/release/libs/python/
 .. _Boost Test: http://www.boost.org/doc/libs/release/libs/test/
 .. _CMake: https://cmake.org/
 .. _Debian: https://packages.debian.org/search?keywords=odil&searchon=sourcenames&suite=all&section=all
