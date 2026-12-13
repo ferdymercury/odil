@@ -57,4 +57,3 @@ void wrap_Message(pybind11::module & m)
         .value("N_DELETE_RSP", Message::Command::N_DELETE_RSP)
     ;
 }
-

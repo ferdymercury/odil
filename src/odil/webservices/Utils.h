@@ -45,4 +45,3 @@ enum class Representation
 }
 
 #endif // _6df14dad_16fc_486d_b7e0_728127e7c579
-

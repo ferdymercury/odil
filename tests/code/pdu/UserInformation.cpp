@@ -157,4 +157,3 @@ BOOST_AUTO_TEST_CASE(Write)
 
     BOOST_REQUIRE_EQUAL(data.str(), expected);
 }
-

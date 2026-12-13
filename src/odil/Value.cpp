@@ -278,4 +278,3 @@ bool operator!=(Value::DataSets const & left, Value::DataSets const & right)
 }
 
 }
-
