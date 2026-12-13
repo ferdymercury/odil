@@ -83,7 +83,6 @@ function getXMLHttpRequest(qidoRequest)
         console.log(event);
     });
     xhr.open(httpRequest.get_method(), httpRequest.get_target().toString());
-    // FIXME: no way to iterate over map!
     xhr.setRequestHeader(
         'Accept', httpRequest.get_headers().get('Accept'));
     xhr.responseType = 'arraybuffer';
