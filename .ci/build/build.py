@@ -1,6 +1,6 @@
 import os
-import subprocess
 import shlex
+import subprocess
 import sys
 
 print(f"Building with {sys.executable}")
