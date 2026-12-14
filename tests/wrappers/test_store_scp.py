@@ -15,6 +15,7 @@ import odil
 
 def run_server(use_abort):
     called = [False]
+
     def store_callback(message):
         called[0] = True
         return 0
@@ -41,6 +42,7 @@ def run_server(use_abort):
     else:
         sys.exit(1)
 
+
 class TestStoreSCP(unittest.TestCase):
     def __init__(self, *args, **kwargs):
         unittest.TestCase.__init__(self, *args, **kwargs)
@@ -56,13 +58,17 @@ class TestStoreSCP(unittest.TestCase):
                 (0008,0018) UI [2.25.95090344942250266709587559073467305647]
                 (0010,0010) PN [Doe^John]
                 (0010,0020) LO [DJ001]
-                """)
+                """
+            )
 
-        subprocess.check_call([
-            "dump2dcm", "--write-xfer-little",
-            os.path.join(self.directory, "data.txt"),
-            os.path.join(self.directory, "data.dcm")
-        ])
+        subprocess.check_call(
+            [
+                "dump2dcm",
+                "--write-xfer-little",
+                os.path.join(self.directory, "data.txt"),
+                os.path.join(self.directory, "data.dcm"),
+            ]
+        )
 
     def tearDown(self):
         shutil.rmtree(self.directory)
@@ -80,10 +86,16 @@ class TestStoreSCP(unittest.TestCase):
 
     def run_client(self):
         command = [
-            "storescu", "-ll", "error", "localhost", "11113",
-            os.path.join(self.directory, "data.dcm")]
+            "storescu",
+            "-ll",
+            "error",
+            "localhost",
+            "11113",
+            os.path.join(self.directory, "data.dcm"),
+        ]
 
         return subprocess.call(command)
+
 
 if __name__ == "__main__":
     unittest.main()

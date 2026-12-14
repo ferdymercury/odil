@@ -34,12 +34,15 @@ class TestQIDORSResponse(unittest.TestCase):
         response.set_representation(odil.webservices.Utils.Representation.DICOM_JSON)
         response.set_data_sets(self.data_sets)
         self.assertEqual(response.get_media_type(), "application/dicom+json")
-        self.assertEqual(response.get_representation(), odil.webservices.Utils.Representation.DICOM_JSON)
+        self.assertEqual(
+            response.get_representation(),
+            odil.webservices.Utils.Representation.DICOM_JSON,
+        )
         http = response.get_http_response()
         content_type = http.get_header("Content-Type")
         self.assertEqual(content_type, "application/dicom+json")
         json_http = json.loads(http.get_body().decode())
-        json_ds = [ json.loads(odil.as_json(x)) for x in self.data_sets ]
+        json_ds = [json.loads(odil.as_json(x)) for x in self.data_sets]
         self.assertEqual(json_ds, json_http)
 
     def test_Response_DicomXML(self):
@@ -47,12 +50,16 @@ class TestQIDORSResponse(unittest.TestCase):
         response.set_representation(odil.webservices.Utils.Representation.DICOM_XML)
         response.set_data_sets(self.data_sets)
         self.assertEqual(response.get_media_type(), "application/dicom+xml")
-        self.assertEqual(response.get_representation(), odil.webservices.Utils.Representation.DICOM_XML)
+        self.assertEqual(
+            response.get_representation(),
+            odil.webservices.Utils.Representation.DICOM_XML,
+        )
         http = response.get_http_response()
 
         message_bytes = [
-            name.encode()+b": "+value.encode()
-            for (name, value) in http.get_headers().items()]
+            name.encode() + b": " + value.encode()
+            for (name, value) in http.get_headers().items()
+        ]
         message_bytes.append(http.get_body())
         message_bytes = b"\r\n".join(message_bytes)
         msg = email.message_from_bytes(message_bytes)
@@ -61,8 +68,10 @@ class TestQIDORSResponse(unittest.TestCase):
         i = 0
         for part in msg.walk():
             if part.get_content_type() == "application/dicom+xml":
-                self.assertEqual(odil.as_xml(self.data_sets[i], False), part.get_payload())
-                i = i+1
+                self.assertEqual(
+                    odil.as_xml(self.data_sets[i], False), part.get_payload()
+                )
+                i = i + 1
         self.assertEqual(i, len(self.data_sets))
 
     def test_empty_response(self):

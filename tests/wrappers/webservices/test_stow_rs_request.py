@@ -7,14 +7,14 @@ import odil
 class TestSTOWRSRequest(unittest.TestCase):
     base_url_http = odil.webservices.URL("http", "example.com", "/dicom", "", "")
     full_url = odil.webservices.URL(
-        "http", # scheme
-        "example.com", # authority
-        "/dicom/studies/1.2", # path
-        "", # query
-        "" # fragment
+        "http",  # scheme
+        "example.com",  # authority
+        "/dicom/studies/1.2",  # path
+        "",  # query
+        "",  # fragment
     )
 
-    selector = odil.webservices.Selector({"studies" : "1.2"})
+    selector = odil.webservices.Selector({"studies": "1.2"})
 
     def setUp(self):
         data_set_1 = odil.DataSet()
@@ -47,13 +47,17 @@ class TestSTOWRSRequest(unittest.TestCase):
 
     def test_base_url(self):
         request = odil.webservices.STOWRSRequest(self.base_url_http)
-        base_url_http2 = odil.webservices.URL("http", "second_example.com", "/dicom", "", "")
+        base_url_http2 = odil.webservices.URL(
+            "http", "second_example.com", "/dicom", "", ""
+        )
         request.set_base_url(base_url_http2)
         self.assertEqual(request.get_base_url(), base_url_http2)
 
     def test_constructor_http(self):
         http_request = odil.webservices.HTTPRequest("POST", self.full_url)
-        http_request.set_header("Content-Type", "multipart/related;type=application/dicom")
+        http_request.set_header(
+            "Content-Type", "multipart/related;type=application/dicom"
+        )
         request = odil.webservices.STOWRSRequest(http_request)
 
         # Check for full_url
@@ -63,22 +67,34 @@ class TestSTOWRSRequest(unittest.TestCase):
         self.assertEqual(request.get_media_type(), "application/dicom")
 
         # Check for representation
-        self.assertEqual(request.get_representation(), odil.webservices.Utils.Representation.DICOM)
+        self.assertEqual(
+            request.get_representation(), odil.webservices.Utils.Representation.DICOM
+        )
 
         # Check for selector
         self.assertEqual(request.get_selector(), self.selector)
 
     def test_fail_request_datasets(self):
         request = odil.webservices.STOWRSRequest(self.base_url_http)
-        invalid_selector = odil.webservices.Selector({"studies" : "1.2", "series" : "3.4"})
+        invalid_selector = odil.webservices.Selector(
+            {"studies": "1.2", "series": "3.4"}
+        )
         with self.assertRaises(odil.Exception):
-            request.request_dicom(self.data_sets, invalid_selector, odil.webservices.Utils.Representation.DICOM)
+            request.request_dicom(
+                self.data_sets,
+                invalid_selector,
+                odil.webservices.Utils.Representation.DICOM,
+            )
 
     def test_get_http_request(self):
 
-        #DICOM+XML
+        # DICOM+XML
         request = odil.webservices.STOWRSRequest(self.base_url_http)
-        request.request_dicom(self.data_sets, self.selector, odil.webservices.Utils.Representation.DICOM_XML)
+        request.request_dicom(
+            self.data_sets,
+            self.selector,
+            odil.webservices.Utils.Representation.DICOM_XML,
+        )
         http_request = request.get_http_request()
         # Check for http_request content
         self.assertTrue(http_request.has_header("Content-Type"))
@@ -91,12 +107,14 @@ class TestSTOWRSRequest(unittest.TestCase):
         i = 0
         for part in msg.walk():
             if part.get_param("type") != "application/dicom+xml":
-                i = i+1
-        self.assertEqual(i, 3) # 3 parts (One for each dataset and 1 for binary)
+                i = i + 1
+        self.assertEqual(i, 3)  # 3 parts (One for each dataset and 1 for binary)
         self.assertEqual(request.get_base_url(), self.base_url_http)
 
-        #DICOM
-        request.request_dicom(self.data_sets, self.selector, odil.webservices.Utils.Representation.DICOM)
+        # DICOM
+        request.request_dicom(
+            self.data_sets, self.selector, odil.webservices.Utils.Representation.DICOM
+        )
         http_request_dcm = request.get_http_request()
         msg = self._http_message_to_email_message(http_request_dcm)
         self.assertTrue(msg.is_multipart())
@@ -104,25 +122,35 @@ class TestSTOWRSRequest(unittest.TestCase):
         i = 0
         for part in msg.walk():
             if part.get_param("type") != "application/dicom":
-                i = i+1
-        self.assertEqual(i, 2) # 3 parts (One for each dataset and 1 for binary)
+                i = i + 1
+        self.assertEqual(i, 2)  # 3 parts (One for each dataset and 1 for binary)
 
     def test_data_sets_equality(self):
         request = odil.webservices.STOWRSRequest(self.base_url_http)
-        request.request_dicom([self.data_sets[1]], self.selector, odil.webservices.Utils.Representation.DICOM_JSON)
+        request.request_dicom(
+            [self.data_sets[1]],
+            self.selector,
+            odil.webservices.Utils.Representation.DICOM_JSON,
+        )
         _http_request = request.get_http_request()
         self.assertSequenceEqual(request.get_data_sets(), [self.data_sets[1]])
 
     def test_equality(self):
         request = odil.webservices.STOWRSRequest(self.base_url_http)
-        request.request_dicom(self.data_sets, self.selector, odil.webservices.Utils.Representation.DICOM)
+        request.request_dicom(
+            self.data_sets, self.selector, odil.webservices.Utils.Representation.DICOM
+        )
         http_request = request.get_http_request()
         second_request = odil.webservices.STOWRSRequest(http_request)
         self.assertEqual(request, second_request)
 
-    def test_equality_2 (self):
+    def test_equality_2(self):
         request = odil.webservices.STOWRSRequest(self.base_url_http)
-        request.request_dicom(self.data_sets, self.selector, odil.webservices.Utils.Representation.DICOM_XML)
+        request.request_dicom(
+            self.data_sets,
+            self.selector,
+            odil.webservices.Utils.Representation.DICOM_XML,
+        )
         http_request = request.get_http_request()
         request_copy = odil.webservices.STOWRSRequest(http_request)
         self.assertEqual(request_copy, request)
@@ -133,12 +161,14 @@ class TestSTOWRSRequest(unittest.TestCase):
 
     def _http_message_to_email_message(self, http_message):
         message_bytes = [
-            name.encode()+b": "+value.encode()
-            for (name, value) in http_message.get_headers().items()]
+            name.encode() + b": " + value.encode()
+            for (name, value) in http_message.get_headers().items()
+        ]
         message_bytes.append(http_message.get_body())
         message_bytes = b"\r\n".join(message_bytes)
 
         return email.message_from_bytes(message_bytes)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -5,17 +5,18 @@ import odil
 
 def add_subparser(subparsers):
     parser = subparsers.add_parser(
-        "store", help="DICOM store (C-STORE)",
-        formatter_class=argparse.ArgumentDefaultsHelpFormatter)
+        "store",
+        help="DICOM store (C-STORE)",
+        formatter_class=argparse.ArgumentDefaultsHelpFormatter,
+    )
     parser.add_argument("host", help="Remote host address")
     parser.add_argument("port", type=int, help="Remote host port")
-    parser.add_argument(
-        "calling_ae_title", help="AE title of the calling application")
-    parser.add_argument(
-        "called_ae_title", help="AE title of the called application")
+    parser.add_argument("calling_ae_title", help="AE title of the calling application")
+    parser.add_argument("called_ae_title", help="AE title of the called application")
     parser.add_argument("filenames", nargs="+", help="File names")
     parser.set_defaults(function=store)
     return parser
+
 
 def store(host, port, calling_ae_title, called_ae_title, filenames):
     transfer_syntaxes = [
@@ -29,14 +30,17 @@ def store(host, port, calling_ae_title, called_ae_title, filenames):
     for filename in filenames:
         with odil.open(filename) as stream:
             _, data_set = odil.Reader.read_file(
-                stream,
-                halt_condition=lambda tag: tag>odil.registry.SOPClassUID)
+                stream, halt_condition=lambda tag: tag > odil.registry.SOPClassUID
+            )
         sop_classes.update(data_set.as_string("SOPClassUID"))
 
     presentation_contexts = [
         odil.AssociationParameters.PresentationContext(
-            2*i+1, sop_class, transfer_syntaxes,
-            odil.AssociationParameters.PresentationContext.Role.SCU)
+            2 * i + 1,
+            sop_class,
+            transfer_syntaxes,
+            odil.AssociationParameters.PresentationContext.Role.SCU,
+        )
         for i, sop_class in enumerate(sop_classes)
     ]
 
@@ -44,10 +48,11 @@ def store(host, port, calling_ae_title, called_ae_title, filenames):
     association = odil.Association()
     association.set_peer_host(host)
     association.set_peer_port(port)
-    association.update_parameters()\
-        .set_calling_ae_title(calling_ae_title)\
-        .set_called_ae_title(called_ae_title)\
-        .set_presentation_contexts(presentation_contexts)
+    association.update_parameters().set_calling_ae_title(
+        calling_ae_title
+    ).set_called_ae_title(called_ae_title).set_presentation_contexts(
+        presentation_contexts
+    )
     association.associate()
 
     store = odil.StoreSCU(association)

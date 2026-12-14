@@ -28,5 +28,6 @@ class TestVR(unittest.TestCase):
     def test_pickle(self):
         self.assertEqual(pickle.loads(pickle.dumps(odil.VR.AE)), odil.VR.AE)
 
+
 if __name__ == "__main__":
     unittest.main()

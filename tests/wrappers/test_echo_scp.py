@@ -12,6 +12,7 @@ import odil
 
 def _run_server(use_abort):
     called = [False]
+
     def echo_callback(message):
         called[0] = True
         return 0
@@ -41,6 +42,7 @@ def _run_server(use_abort):
         sys.exit(0)
     else:
         sys.exit(1)
+
 
 class TestEchoSCP(unittest.TestCase):
     def test_echo_scp_release(self):
@@ -72,6 +74,7 @@ class TestEchoSCP(unittest.TestCase):
         command.extend(["localhost", "11113"])
 
         return subprocess.call(command)
+
 
 if __name__ == "__main__":
     unittest.main()

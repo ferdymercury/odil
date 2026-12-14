@@ -28,7 +28,7 @@ cmake_options = shlex.split(os.environ.get("CMAKE_OPTIONS", ""))
 
 subprocess.check_call(
     [
-        "cmake", 
+        "cmake",
         # NOTE: if Ninja is used as a builder, compiler chain defaults to gcc on
         # Windows
         *(["-G", "Ninja"] if os.name != "nt" else []),
@@ -43,6 +43,14 @@ subprocess.check_call(
 
 subprocess.check_call(
     [
-        "cmake", "--build", ".", "--target", "install", "--config", "Release",
-        "--parallel"],
-    cwd=build_dir)
+        "cmake",
+        "--build",
+        ".",
+        "--target",
+        "install",
+        "--config",
+        "Release",
+        "--parallel",
+    ],
+    cwd=build_dir,
+)

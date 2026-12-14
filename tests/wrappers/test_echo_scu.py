@@ -14,15 +14,18 @@ class TestEchoSCU(PeerFixtureBase):
             self,
             [
                 odil.AssociationParameters.PresentationContext(
-                    3, odil.registry.Verification,
-                    [ odil.registry.ImplicitVRLittleEndian ],
-                    odil.AssociationParameters.PresentationContext.Role.SCU)
-            ]
+                    3,
+                    odil.registry.Verification,
+                    [odil.registry.ImplicitVRLittleEndian],
+                    odil.AssociationParameters.PresentationContext.Role.SCU,
+                )
+            ],
         )
 
     def test_echo(self):
         echo = odil.EchoSCU(self.association)
         echo.echo()
+
 
 if __name__ == "__main__":
     unittest.main()

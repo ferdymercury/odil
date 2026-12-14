@@ -21,7 +21,7 @@ class WADORSResponse(unittest.TestCase):
         data_set_2.add("PatientName", ["Doe^John"])
         data_set_2.add("PatientAge", ["042Y"])
 
-        self.data_sets =  [data_set_1, data_set_2]
+        self.data_sets = [data_set_1, data_set_2]
 
         bin = odil.Value.BinaryItem()
         bin.append(0x01)
@@ -33,9 +33,7 @@ class WADORSResponse(unittest.TestCase):
         bin.append(0x04)
         bulk_data_2 = odil.webservices.BulkData(bin, "plip/plop", "not/here")
 
-        self.bulk_data = [
-            bulk_data_1, bulk_data_2
-        ]
+        self.bulk_data = [bulk_data_1, bulk_data_2]
 
     def test_constructor(self):
         response = odil.webservices.WADORSResponse()
@@ -55,7 +53,9 @@ class WADORSResponse(unittest.TestCase):
         bulk = response.get_bulk_data()
         self.assertEqual(len(bulk), len(self.bulk_data))
         for i in range(len(bulk)):
-            self.assertEqual(bulk[i].data.get_memory_view(), self.bulk_data[i].data.get_memory_view())
+            self.assertEqual(
+                bulk[i].data.get_memory_view(), self.bulk_data[i].data.get_memory_view()
+            )
             self.assertEqual(bulk[i].type, self.bulk_data[i].type)
             self.assertEqual(bulk[i].location, self.bulk_data[i].location)
 
@@ -87,7 +87,9 @@ class WADORSResponse(unittest.TestCase):
         wado.set_data_sets(self.data_sets)
         wado.respond_dicom(odil.webservices.Utils.Representation.DICOM)
         self.assertEqual(wado.get_type(), odil.webservices.Utils.Type.DICOM)
-        self.assertEqual(wado.get_representation(), odil.webservices.Utils.Representation.DICOM)
+        self.assertEqual(
+            wado.get_representation(), odil.webservices.Utils.Representation.DICOM
+        )
         http = wado.get_http_response()
 
         msg = self._http_message_to_email_message(http)
@@ -103,7 +105,7 @@ class WADORSResponse(unittest.TestCase):
                 with odil.open(file[1], "rb") as stream:
                     ds = odil.Reader.read_file(stream)[1]
                 self.assertEqual(self.data_sets[i], ds)
-                i = i+1
+                i = i + 1
         self.assertEqual(i, len(self.data_sets))
 
     def test_respondDICOMXML(self):
@@ -111,7 +113,9 @@ class WADORSResponse(unittest.TestCase):
         wado.set_data_sets(self.data_sets)
         wado.respond_dicom(odil.webservices.Utils.Representation.DICOM_XML)
         self.assertEqual(wado.get_type(), odil.webservices.Utils.Type.DICOM)
-        self.assertEqual(wado.get_representation(), odil.webservices.Utils.Representation.DICOM_XML)
+        self.assertEqual(
+            wado.get_representation(), odil.webservices.Utils.Representation.DICOM_XML
+        )
         http = wado.get_http_response()
 
         msg = self._http_message_to_email_message(http)
@@ -120,8 +124,10 @@ class WADORSResponse(unittest.TestCase):
         i = 0
         for part in msg.walk():
             if part.get_content_type() == "application/dicom+xml":
-                self.assertEqual(odil.as_xml(self.data_sets[i], False), part.get_payload())
-                i = i+1
+                self.assertEqual(
+                    odil.as_xml(self.data_sets[i], False), part.get_payload()
+                )
+                i = i + 1
         self.assertEqual(i, len(self.data_sets))
 
     def test_respondDICOMJSON(self):
@@ -129,7 +135,9 @@ class WADORSResponse(unittest.TestCase):
         wado.set_data_sets(self.data_sets)
         wado.respond_dicom(odil.webservices.Utils.Representation.DICOM_JSON)
         self.assertEqual(wado.get_type(), odil.webservices.Utils.Type.DICOM)
-        self.assertEqual(wado.get_representation(), odil.webservices.Utils.Representation.DICOM_JSON)
+        self.assertEqual(
+            wado.get_representation(), odil.webservices.Utils.Representation.DICOM_JSON
+        )
         http = wado.get_http_response()
 
         msg = self._http_message_to_email_message(http)
@@ -152,12 +160,15 @@ class WADORSResponse(unittest.TestCase):
         i = 0
         for part in msg.walk():
             if part.get_param("type") != "application/octet-stream":
-                self.assertEqual(part.get("Content-Location"), self.bulk_data[i].location)
+                self.assertEqual(
+                    part.get("Content-Location"), self.bulk_data[i].location
+                )
                 self.assertEqual(part.get_content_type(), self.bulk_data[i].type)
                 self.assertEqual(
                     self.bulk_data[i].data.get_memory_view().tobytes(),
-                    part.get_payload(decode=True))
-                i = i+1
+                    part.get_payload(decode=True),
+                )
+                i = i + 1
         self.assertEqual(i, len(self.bulk_data))
 
     def test_respondPixelData(self):
@@ -173,12 +184,15 @@ class WADORSResponse(unittest.TestCase):
         i = 0
         for part in msg.walk():
             if part.get_param("type") != "image/jpeg":
-                self.assertEqual(part.get("Content-Location"), self.bulk_data[i].location)
+                self.assertEqual(
+                    part.get("Content-Location"), self.bulk_data[i].location
+                )
                 self.assertEqual(part.get_content_type(), self.bulk_data[i].type)
                 self.assertEqual(
                     self.bulk_data[i].data.get_memory_view().tobytes(),
-                    part.get_payload(decode=True))
-                i = i+1
+                    part.get_payload(decode=True),
+                )
+                i = i + 1
         self.assertEqual(i, len(self.bulk_data))
 
     def tearDown(self):
@@ -187,12 +201,14 @@ class WADORSResponse(unittest.TestCase):
 
     def _http_message_to_email_message(self, http_message):
         message_bytes = [
-            name.encode()+b": "+value.encode()
-            for (name, value) in http_message.get_headers().items()]
+            name.encode() + b": " + value.encode()
+            for (name, value) in http_message.get_headers().items()
+        ]
         message_bytes.append(http_message.get_body())
         message_bytes = b"\r\n".join(message_bytes)
 
         return email.message_from_bytes(message_bytes)
+
 
 if __name__ == "__main__":
     unittest.main()

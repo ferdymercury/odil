@@ -11,18 +11,29 @@ class TestSTOWRSResponse(unittest.TestCase):
         data_set_1.add("RetrieveURL", ["http://example.com/dicom/studies/7.8.9"])
         data_set_1.add("FailedSOPSequence", [odil.DataSet()], odil.VR.SQ)
         referenceSOPSequence_item1 = odil.DataSet()
-        referenceSOPSequence_item1.add("ReferencedSOPClassUID", [odil.registry.MRImageStorage])
+        referenceSOPSequence_item1.add(
+            "ReferencedSOPClassUID", [odil.registry.MRImageStorage]
+        )
         referenceSOPSequence_item1.add("ReferencedSOPInstanceUID", ["1.2.3.6.1"])
-        referenceSOPSequence_item1.add("RetrieveURL",
-            ["http://example.com/dicom/studies/7.8.9/series/4.5/instances/1.2.3.6.1"])
+        referenceSOPSequence_item1.add(
+            "RetrieveURL",
+            ["http://example.com/dicom/studies/7.8.9/series/4.5/instances/1.2.3.6.1"],
+        )
 
         referenceSOPSequence_item2 = odil.DataSet()
-        referenceSOPSequence_item2.add("ReferencedSOPClassUID", [odil.registry.RawDataStorage])
+        referenceSOPSequence_item2.add(
+            "ReferencedSOPClassUID", [odil.registry.RawDataStorage]
+        )
         referenceSOPSequence_item2.add("ReferencedSOPInstanceUID", ["1.2.3.6.2"])
-        referenceSOPSequence_item2.add("RetrieveURL",
-        ["http://example.com/dicom/studies/7.8.9/series/4.5/instances/1.2.3.6.2"])
+        referenceSOPSequence_item2.add(
+            "RetrieveURL",
+            ["http://example.com/dicom/studies/7.8.9/series/4.5/instances/1.2.3.6.2"],
+        )
 
-        data_set_1.add("ReferencedSOPSequence", [referenceSOPSequence_item1, referenceSOPSequence_item2])
+        data_set_1.add(
+            "ReferencedSOPSequence",
+            [referenceSOPSequence_item1, referenceSOPSequence_item2],
+        )
 
         self.data_set = data_set_1
 
@@ -35,7 +46,10 @@ class TestSTOWRSResponse(unittest.TestCase):
         response.set_representation(odil.webservices.Utils.Representation.DICOM_XML)
         response.set_store_instance_responses(self.data_set)
         self.assertEqual(response.get_media_type(), "application/dicom+xml")
-        self.assertEqual(response.get_representation(), odil.webservices.Utils.Representation.DICOM_XML)
+        self.assertEqual(
+            response.get_representation(),
+            odil.webservices.Utils.Representation.DICOM_XML,
+        )
         http = response.get_http_response()
 
         msg = self._http_message_to_email_message(http)
@@ -49,7 +63,10 @@ class TestSTOWRSResponse(unittest.TestCase):
         response.set_representation(odil.webservices.Utils.Representation.DICOM_JSON)
         response.set_store_instance_responses(self.data_set)
         self.assertEqual(response.get_media_type(), "application/dicom+json")
-        self.assertEqual(response.get_representation(), odil.webservices.Utils.Representation.DICOM_JSON)
+        self.assertEqual(
+            response.get_representation(),
+            odil.webservices.Utils.Representation.DICOM_JSON,
+        )
         http = response.get_http_response()
 
         msg = self._http_message_to_email_message(http)
@@ -109,19 +126,24 @@ class TestSTOWRSResponse(unittest.TestCase):
     def test_Representation(self):
         response = odil.webservices.STOWRSResponse()
         response.set_representation(odil.webservices.Utils.Representation.DICOM_JSON)
-        self.assertTrue(response.get_representation(), odil.webservices.Utils.Representation.DICOM_JSON)
+        self.assertTrue(
+            response.get_representation(),
+            odil.webservices.Utils.Representation.DICOM_JSON,
+        )
 
     def tearDown(self):
         self.data_set = None
 
     def _http_message_to_email_message(self, http_message):
         message_bytes = [
-            name.encode()+b": "+value.encode()
-            for (name, value) in http_message.get_headers().items()]
+            name.encode() + b": " + value.encode()
+            for (name, value) in http_message.get_headers().items()
+        ]
         message_bytes.append(http_message.get_body())
         message_bytes = b"\r\n".join(message_bytes)
 
         return email.message_from_bytes(message_bytes)
+
 
 if __name__ == "__main__":
     unittest.main()

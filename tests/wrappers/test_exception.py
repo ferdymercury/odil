@@ -13,14 +13,15 @@ class TestException(unittest.TestCase):
             raise odil.Exception()
 
     def test_cpp_generic(self):
-        tag = odil.Tag(0xdead, 0xbeef)
+        tag = odil.Tag(0xDEAD, 0xBEEF)
         with self.assertRaises(Exception):
             tag.get_name()
 
     def test_cpp_specific(self):
-        tag = odil.Tag(0xdead, 0xbeef)
+        tag = odil.Tag(0xDEAD, 0xBEEF)
         with self.assertRaises(odil.Exception):
             tag.get_name()
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -9,53 +9,96 @@ from .dicomdir import create_dicomdir
 
 logger = logging.getLogger(__name__)
 
+
 def add_subparser(subparsers):
     parser = subparsers.add_parser(
-        "get", help="DICOM retrieve (C-GET)",
-        formatter_class=argparse.ArgumentDefaultsHelpFormatter)
+        "get",
+        help="DICOM retrieve (C-GET)",
+        formatter_class=argparse.ArgumentDefaultsHelpFormatter,
+    )
     parser.add_argument("host", help="Remote host address")
     parser.add_argument("port", type=int, help="Remote host port")
+    parser.add_argument("calling_ae_title", help="AE title of the calling application")
+    parser.add_argument("called_ae_title", help="AE title of the called application")
     parser.add_argument(
-        "calling_ae_title", help="AE title of the calling application")
-    parser.add_argument(
-        "called_ae_title", help="AE title of the called application")
-    parser.add_argument(
-        "level", choices=["patient", "study"],
-        help="Root object of the retrieval")
+        "level", choices=["patient", "study"], help="Root object of the retrieval"
+    )
     parser.add_argument("keys", nargs="+", help="Retrieve keys")
     parser.add_argument(
-        "--directory", "-d", default=os.getcwd(),
-        help="Directory where the output files will be stored")
+        "--directory",
+        "-d",
+        default=os.getcwd(),
+        help="Directory where the output files will be stored",
+    )
     parser.add_argument(
-        "--iso-9660", "-I", action="store_true",
-        help="Save file names using ISO-9660 compatible file names")
+        "--iso-9660",
+        "-I",
+        action="store_true",
+        help="Save file names using ISO-9660 compatible file names",
+    )
     parser.add_argument(
-        "--layout", "-l", choices=["flat", "tree"], default="flat",
+        "--layout",
+        "-l",
+        choices=["flat", "tree"],
+        default="flat",
         help="Save files in the same directory (flat) or in a "
-            "patient/study/series tree (hierarchical)")
+        "patient/study/series tree (hierarchical)",
+    )
     parser.add_argument(
-        "--dicomdir", "-D", action="store_true",
-        help="Create a DICOMDIR from the retrieved files")
+        "--dicomdir",
+        "-D",
+        action="store_true",
+        help="Create a DICOMDIR from the retrieved files",
+    )
     parser.add_argument(
-        "--patient-key", "-p", default=[], action="append",
+        "--patient-key",
+        "-p",
+        default=[],
+        action="append",
         help="User-defined keys for PATIENT-level records, "
-            "expressed as KEYWORD[:TYPE]. TYPE defaults to 3.")
+        "expressed as KEYWORD[:TYPE]. TYPE defaults to 3.",
+    )
     parser.add_argument(
-        "--study-key", "-S", default=[], action="append",
-        help="User-defined keys for STUDY-level records")
+        "--study-key",
+        "-S",
+        default=[],
+        action="append",
+        help="User-defined keys for STUDY-level records",
+    )
     parser.add_argument(
-        "--series-key", "-s", default=[], action="append",
-        help="User-defined keys for SERIES-level records")
+        "--series-key",
+        "-s",
+        default=[],
+        action="append",
+        help="User-defined keys for SERIES-level records",
+    )
     parser.add_argument(
-        "--image-key", "-i", default=[], action="append",
-        help="User-defined keys for IMAGE-level records")
+        "--image-key",
+        "-i",
+        default=[],
+        action="append",
+        help="User-defined keys for IMAGE-level records",
+    )
     parser.set_defaults(function=get)
     return parser
 
+
 def get(
-        host, port, calling_ae_title, called_ae_title, level, keys, directory,
-        iso_9660, layout,
-        dicomdir, patient_key, study_key, series_key, image_key):
+    host,
+    port,
+    calling_ae_title,
+    called_ae_title,
+    level,
+    keys,
+    directory,
+    iso_9660,
+    layout,
+    dicomdir,
+    patient_key,
+    study_key,
+    series_key,
+    image_key,
+):
 
     if dicomdir and not iso_9660:
         raise Exception("Cannot create a DICOMDIR without ISO-9660 filenames")
@@ -76,42 +119,51 @@ def get(
         query.add(tag, value)
 
     get_syntax = getattr(
-        odil.registry,
-        f"{level.capitalize()}RootQueryRetrieveInformationModelGet")
+        odil.registry, f"{level.capitalize()}RootQueryRetrieveInformationModelGet"
+    )
 
     transfer_syntaxes = [
         odil.registry.ImplicitVRLittleEndian,
-        odil.registry.ExplicitVRLittleEndian
+        odil.registry.ExplicitVRLittleEndian,
     ]
 
     get_pc = odil.AssociationParameters.PresentationContext(
-        1, get_syntax, transfer_syntaxes,
-        odil.AssociationParameters.PresentationContext.Role.SCU)
+        1,
+        get_syntax,
+        transfer_syntaxes,
+        odil.AssociationParameters.PresentationContext.Role.SCU,
+    )
 
     abstract_syntaxes = find_abstract_syntaxes(
-        host, port, calling_ae_title, called_ae_title, level, keys)
+        host, port, calling_ae_title, called_ae_title, level, keys
+    )
     if not abstract_syntaxes:
         # Negotiate ALL storage syntaxes. Is there a better way to do this?
         abstract_syntaxes = [
-            entry.key() for entry in odil.registry.uids_dictionary
+            entry.key()
+            for entry in odil.registry.uids_dictionary
             if entry.data().name.endswith("Storage")
         ]
     if len(abstract_syntaxes) > 126:
         raise Exception("Too many storage syntaxes")
     storage_pcs = [
         odil.AssociationParameters.PresentationContext(
-            2*(i+1)+1, uid, transfer_syntaxes,
-            odil.AssociationParameters.PresentationContext.Role.SCP)
+            2 * (i + 1) + 1,
+            uid,
+            transfer_syntaxes,
+            odil.AssociationParameters.PresentationContext.Role.SCP,
+        )
         for i, uid in enumerate(abstract_syntaxes)
     ]
 
     association = odil.Association()
     association.set_peer_host(host)
     association.set_peer_port(port)
-    association.update_parameters()\
-        .set_calling_ae_title(calling_ae_title)\
-        .set_called_ae_title(called_ae_title) \
-        .set_presentation_contexts([get_pc]+storage_pcs)
+    association.update_parameters().set_calling_ae_title(
+        calling_ae_title
+    ).set_called_ae_title(called_ae_title).set_presentation_contexts(
+        [get_pc] + storage_pcs
+    )
     association.associate()
     logger.info("Association established")
 
@@ -133,8 +185,7 @@ def get(
         def store(self, data_set):
             specific_character_set = odil.Value.Strings()
             if "SpecificCharacterSet" in data_set:
-                specific_character_set = data_set.as_string(
-                    "SpecificCharacterSet")
+                specific_character_set = data_set.as_string("SpecificCharacterSet")
             as_unicode = lambda x: odil.as_unicode(x, specific_character_set)
 
             if layout == "flat":
@@ -154,16 +205,18 @@ def get(
                 study_directory = []
                 if "StudyID" in data_set and data_set.as_string("StudyID"):
                     study_directory.append(data_set.as_string("StudyID")[0])
-                if ("StudyDescription" in data_set and
-                        data_set.as_string("StudyDescription")):
-                    study_directory.append(
-                        data_set.as_string("StudyDescription")[0])
+                if "StudyDescription" in data_set and data_set.as_string(
+                    "StudyDescription"
+                ):
+                    study_directory.append(data_set.as_string("StudyDescription")[0])
 
                 if not study_directory:
                     study_instance_uid = data_set.as_string("StudyInstanceUID")[0]
                     study_directory.append(
                         self._study_ids.setdefault(
-                            study_instance_uid, 1+len(self._study_ids)))
+                            study_instance_uid, 1 + len(self._study_ids)
+                        )
+                    )
 
                 study_directory = "_".join(as_unicode(x) for x in study_directory)
 
@@ -173,16 +226,18 @@ def get(
                 series_directory = []
                 if "SeriesNumber" in data_set and data_set.as_int("SeriesNumber"):
                     series_directory.append(str(data_set.as_int("SeriesNumber")[0]))
-                if ("SeriesDescription" in data_set and
-                        data_set.as_string("SeriesDescription")):
-                    series_directory.append(
-                        data_set.as_string("SeriesDescription")[0])
+                if "SeriesDescription" in data_set and data_set.as_string(
+                    "SeriesDescription"
+                ):
+                    series_directory.append(data_set.as_string("SeriesDescription")[0])
 
                 if not series_directory:
                     series_instance_uid = data_set.as_string("series_instance_uid")[0]
                     series_directory.append(
                         self._series_ids.setdefault(
-                            series_instance_uid, 1+len(self._series_ids)))
+                            series_instance_uid, 1 + len(self._series_ids)
+                        )
+                    )
 
                 series_directory = "_".join(as_unicode(x) for x in series_directory)
 
@@ -191,7 +246,8 @@ def get(
                     study_directory = to_iso_9660(study_directory)
                     series_directory = to_iso_9660(series_directory)
                 directory = os.path.join(
-                    patient_directory, study_directory, series_directory)
+                    patient_directory, study_directory, series_directory
+                )
                 if not os.path.isdir(os.path.join(self.directory, directory)):
                     os.makedirs(os.path.join(self.directory, directory))
             else:
@@ -200,11 +256,13 @@ def get(
             self.stored.setdefault(directory, 0)
 
             if iso_9660:
-                filename = f"IM{1+self.stored[directory]:06d}"
+                filename = f"IM{1 + self.stored[directory]:06d}"
             else:
                 filename = as_unicode(data_set.as_string("SOPInstanceUID")[0])
 
-            with odil.open(os.path.join(self.directory, directory, filename), "wb") as fd:
+            with odil.open(
+                os.path.join(self.directory, directory, filename), "wb"
+            ) as fd:
                 odil.Writer.write_file(data_set, fd)
 
             self.stored[directory] += 1
@@ -214,10 +272,10 @@ def get(
             for type_ in ["completed", "remaining", "failed", "warning"]:
                 base = f"number_of_{type_}_sub_operations"
                 if getattr(message, f"has_{base}")():
-                    setattr(
-                        self, type_, getattr(message, f"get_{base}")())
+                    setattr(self, type_, getattr(message, f"get_{base}")())
             logger.info(
-                f"Remaining: {self.remaining}, completed: {self.completed}, failed: {self.failed}, warning: {self.warning}")
+                f"Remaining: {self.remaining}, completed: {self.completed}, failed: {self.failed}, warning: {self.warning}"
+            )
 
     if not os.path.isdir(directory):
         os.makedirs(directory)
@@ -227,7 +285,8 @@ def get(
     callback = Callback(directory)
     get.get(query, callback.store, callback.get)
     print(
-        f"Completed: {callback.completed}, remaining: {callback.remaining}, failed: {callback.failed}, warning: {callback.warning}")
+        f"Completed: {callback.completed}, remaining: {callback.remaining}, failed: {callback.failed}, warning: {callback.warning}"
+    )
 
     association.release()
     logger.info("Association released")
@@ -236,12 +295,17 @@ def get(
         logger.info("Creating DICOMDIR")
         create_dicomdir(
             [os.path.join(directory, x) for x in callback.files],
-            directory, patient_key, study_key, series_key, image_key)
+            directory,
+            patient_key,
+            study_key,
+            series_key,
+            image_key,
+        )
 
-def find_abstract_syntaxes(
-        host, port, calling_ae_title, called_ae_title, level, keys):
-    """ Return the abstract syntaxes corresponding to the query, based on
-        SOP Classes in Study.
+
+def find_abstract_syntaxes(host, port, calling_ae_title, called_ae_title, level, keys):
+    """Return the abstract syntaxes corresponding to the query, based on
+    SOP Classes in Study.
     """
 
     query = odil.DataSet()
@@ -265,25 +329,27 @@ def find_abstract_syntaxes(
     query.add("SOPClassesInStudy")
 
     find_syntax = getattr(
-        odil.registry,
-        f"{level.capitalize()}RootQueryRetrieveInformationModelFind")
+        odil.registry, f"{level.capitalize()}RootQueryRetrieveInformationModelFind"
+    )
 
     transfer_syntaxes = [
         odil.registry.ImplicitVRLittleEndian,
-        odil.registry.ExplicitVRLittleEndian
+        odil.registry.ExplicitVRLittleEndian,
     ]
 
     find_pc = odil.AssociationParameters.PresentationContext(
-        1, find_syntax, transfer_syntaxes,
-        odil.AssociationParameters.PresentationContext.Role.SCU)
+        1,
+        find_syntax,
+        transfer_syntaxes,
+        odil.AssociationParameters.PresentationContext.Role.SCU,
+    )
 
     association = odil.Association()
     association.set_peer_host(host)
     association.set_peer_port(port)
-    association.update_parameters()\
-        .set_calling_ae_title(calling_ae_title)\
-        .set_called_ae_title(called_ae_title) \
-        .set_presentation_contexts([find_pc])
+    association.update_parameters().set_calling_ae_title(
+        calling_ae_title
+    ).set_called_ae_title(called_ae_title).set_presentation_contexts([find_pc])
     association.associate()
     logger.info("Association established")
 
@@ -295,6 +361,7 @@ def find_abstract_syntaxes(
         if "SOPClassesInStudy" in data_set:
             sop_classes.update(data_set.as_string("SOPClassesInStudy"))
     return sop_classes
+
 
 def to_iso_9660(value):
     return re.sub(r"[^A-Z0-9_]", "_", value[:8].upper())

@@ -13,21 +13,20 @@ class TestElementsDictionaryKey(unittest.TestCase):
     def test_string_constructor(self):
         _key = odil.ElementsDictionaryKey("60xx0010")
 
+
 class TestElementsDictionaryEntry(unittest.TestCase):
     def test_constructor(self):
-        entry = odil.ElementsDictionaryEntry(
-            "Patient's Name", "PatientName", "PN", "1")
+        entry = odil.ElementsDictionaryEntry("Patient's Name", "PatientName", "PN", "1")
         self.assertEqual(entry.name, "Patient's Name")
         self.assertEqual(entry.keyword, "PatientName")
         self.assertEqual(entry.vr, "PN")
         self.assertEqual(entry.vm, "1")
 
+
 class TestElementsDictionary(unittest.TestCase):
     def test_contains(self):
-        self.assertTrue(
-            odil.registry.PatientName in odil.registry.public_dictionary)
-        self.assertFalse(
-            odil.Tag(0x0001, 0x0001) in odil.registry.public_dictionary)
+        self.assertTrue(odil.registry.PatientName in odil.registry.public_dictionary)
+        self.assertFalse(odil.Tag(0x0001, 0x0001) in odil.registry.public_dictionary)
         self.assertTrue("60xx0010" in odil.registry.public_dictionary)
         self.assertFalse("foo" in odil.registry.public_dictionary)
 
@@ -44,6 +43,7 @@ class TestElementsDictionary(unittest.TestCase):
         self.assertEqual(entry.keyword, "OverlayRows")
         self.assertEqual(entry.vr, "US")
         self.assertEqual(entry.vm, "1")
+
 
 if __name__ == "__main__":
     unittest.main()

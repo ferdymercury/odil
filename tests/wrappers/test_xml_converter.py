@@ -11,17 +11,17 @@ class TestXMLConverter(unittest.TestCase):
 
         self.xml = (
             """<?xml version="1.0" encoding="utf-8"?>"""
-              "<NativeDicomModel>"
-                """<DicomAttribute vr="PN" tag="00100010" keyword="PatientName">"""
-                  """<PersonName number="1">"""
-                    "<Alphabetic>"
-                      "<FamilyName>Foo</FamilyName>"
-                      "<GivenName>Bar</GivenName>"
-                    "</Alphabetic>"
-                  "</PersonName>"
-                "</DicomAttribute>"
-              "</NativeDicomModel>"
-            )
+            "<NativeDicomModel>"
+            """<DicomAttribute vr="PN" tag="00100010" keyword="PatientName">"""
+            """<PersonName number="1">"""
+            "<Alphabetic>"
+            "<FamilyName>Foo</FamilyName>"
+            "<GivenName>Bar</GivenName>"
+            "</Alphabetic>"
+            "</PersonName>"
+            "</DicomAttribute>"
+            "</NativeDicomModel>"
+        )
 
     def test_ugly_print(self):
         serialized = odil.as_xml(self.data_set, False)
@@ -36,6 +36,7 @@ class TestXMLConverter(unittest.TestCase):
     def test_as_dataset(self):
         data_set = odil.from_xml(self.xml)
         self.assertTrue(data_set == self.data_set)
+
 
 if __name__ == "__main__":
     unittest.main()

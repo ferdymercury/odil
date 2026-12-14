@@ -24,5 +24,6 @@ class TestURL(unittest.TestCase):
         url = odil.webservices.URL("http", "foo.com", "/bar", "plip=plop", "here")
         self.assertEqual(str(url), "http://foo.com/bar?plip=plop#here")
 
+
 if __name__ == "__main__":
     unittest.main()

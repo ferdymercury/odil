@@ -16,12 +16,14 @@ class TestHTTPRequest(unittest.TestCase):
         request = odil.webservices.HTTPRequest(
             method="GET",
             target=odil.webservices.URL.parse("http://example.com/foo?bar=quux"),
-            http_version="HTTP/1.1", headers={"foo": "bar"}, body="body")
+            http_version="HTTP/1.1",
+            headers={"foo": "bar"},
+            body="body",
+        )
         self.assertEqual(request.get_method(), "GET")
-        self.assertEqual(
-            str(request.get_target()), "http://example.com/foo?bar=quux")
+        self.assertEqual(str(request.get_target()), "http://example.com/foo?bar=quux")
         self.assertEqual(request.get_http_version(), "HTTP/1.1")
-        self.assertEqual(dict(request.get_headers()), {"foo":"bar"})
+        self.assertEqual(dict(request.get_headers()), {"foo": "bar"})
         self.assertEqual(request.get_body(), b"body")
 
     def test_method(self):
@@ -32,9 +34,9 @@ class TestHTTPRequest(unittest.TestCase):
     def test_target(self):
         request = odil.webservices.HTTPRequest()
         request.set_target(
-            odil.webservices.URL.parse("http://example.com/foo?bar=quux"))
-        self.assertEqual(
-            str(request.get_target()), "http://example.com/foo?bar=quux")
+            odil.webservices.URL.parse("http://example.com/foo?bar=quux")
+        )
+        self.assertEqual(str(request.get_target()), "http://example.com/foo?bar=quux")
 
     def test_http_version(self):
         request = odil.webservices.HTTPRequest()
@@ -50,6 +52,7 @@ class TestHTTPRequest(unittest.TestCase):
         request = odil.webservices.HTTPRequest()
         request.set_body("body")
         self.assertEqual(request.get_body(), b"body")
+
 
 if __name__ == "__main__":
     unittest.main()

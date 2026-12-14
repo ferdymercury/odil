@@ -4,31 +4,45 @@ import odil
 
 
 def add_subparser(subparsers):
-    parser = subparsers.add_parser(
-        "dicomdir",
-        help="Create a DICOMDIR")
+    parser = subparsers.add_parser("dicomdir", help="Create a DICOMDIR")
     parser.add_argument(
-        "names", nargs="+", metavar="name", help="DICOM files or directories")
+        "names", nargs="+", metavar="name", help="DICOM files or directories"
+    )
+    parser.add_argument("directory", help="Output directory for the DICOMDIR file")
     parser.add_argument(
-        "directory", help="Output directory for the DICOMDIR file")
-    parser.add_argument(
-        "--patient-key", "-p", default=[], action="append",
+        "--patient-key",
+        "-p",
+        default=[],
+        action="append",
         help="User-defined keys for PATIENT-level records, "
-            "expressed as KEYWORD[:TYPE]. TYPE defaults to 3.")
+        "expressed as KEYWORD[:TYPE]. TYPE defaults to 3.",
+    )
     parser.add_argument(
-        "--study-key", "-S", default=[], action="append",
-        help="User-defined keys for STUDY-level records")
+        "--study-key",
+        "-S",
+        default=[],
+        action="append",
+        help="User-defined keys for STUDY-level records",
+    )
     parser.add_argument(
-        "--series-key", "-s", default=[], action="append",
-        help="User-defined keys for SERIES-level records")
+        "--series-key",
+        "-s",
+        default=[],
+        action="append",
+        help="User-defined keys for SERIES-level records",
+    )
     parser.add_argument(
-        "--image-key", "-i", default=[], action="append",
-        help="User-defined keys for IMAGE-level records")
+        "--image-key",
+        "-i",
+        default=[],
+        action="append",
+        help="User-defined keys for IMAGE-level records",
+    )
     parser.set_defaults(function=create_dicomdir)
     return parser
 
-def create_dicomdir(
-        names, directory, patient_key, study_key, series_key, image_key):
+
+def create_dicomdir(names, directory, patient_key, study_key, series_key, image_key):
     files = []
     for name in names:
         if os.path.isfile(name):
@@ -39,8 +53,7 @@ def create_dicomdir(
                 for filename in filenames:
                     filename = os.path.join(dirpath, filename)
                     try:
-                        odil.Reader.read_file(
-                            filename, halt_condition=lambda x: True)
+                        odil.Reader.read_file(filename, halt_condition=lambda x: True)
                     except Exception:
                         # Not a DICOM file
                         pass
@@ -51,7 +64,7 @@ def create_dicomdir(
     if any(not x.startswith(directory) for x in files):
         raise Exception(f"All files must be under {directory}")
 
-    files = [x[len(directory)+1:] for x in files]
+    files = [x[len(directory) + 1 :] for x in files]
 
     keys = {}
     for level in ["patient", "study", "series", "image"]:

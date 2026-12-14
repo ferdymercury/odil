@@ -12,8 +12,7 @@ class TestWriter(unittest.TestCase):
         writer = odil.Writer(stream, odil.ByteOrdering.LittleEndian, False)
         self.assertEqual(writer.byte_ordering, odil.ByteOrdering.LittleEndian)
         self.assertFalse(writer.explicit_vr)
-        self.assertEqual(
-            writer.item_encoding, odil.Writer.ItemEncoding.ExplicitLength)
+        self.assertEqual(writer.item_encoding, odil.Writer.ItemEncoding.ExplicitLength)
         self.assertFalse(writer.use_group_length)
 
     def test_constructor_2(self):
@@ -21,8 +20,7 @@ class TestWriter(unittest.TestCase):
         writer = odil.Writer(stream, odil.registry.ExplicitVRBigEndian)
         self.assertEqual(writer.byte_ordering, odil.ByteOrdering.BigEndian)
         self.assertTrue(writer.explicit_vr)
-        self.assertEqual(
-            writer.item_encoding, odil.Writer.ItemEncoding.ExplicitLength)
+        self.assertEqual(writer.item_encoding, odil.Writer.ItemEncoding.ExplicitLength)
         self.assertFalse(writer.use_group_length)
 
     def test_write_data_set(self):
@@ -37,8 +35,7 @@ class TestWriter(unittest.TestCase):
 
         self.assertEqual(
             string_io.getvalue(),
-            b"\x10\x00\x10\x00" b"PN" b"\x08\x00" b"Foo^Bar "
-            b"\x10\x00\x20\x00" b"LO" b"\x04\x00" b"FOO "
+            b"\x10\x00\x10\x00PN\x08\x00Foo^Bar \x10\x00\x20\x00LO\x04\x00FOO ",
         )
 
     def test_write_tag(self):
@@ -66,21 +63,52 @@ class TestWriter(unittest.TestCase):
         stream = odil.iostream(string_io)
 
         odil.Writer.write_file(
-            data_set, stream, odil.DataSet(),
-            odil.registry.ExplicitVRLittleEndian)
+            data_set, stream, odil.DataSet(), odil.registry.ExplicitVRLittleEndian
+        )
 
         data = (
-            128*b"\0"+b"DICM"+
-            b"\x02\x00\x00\x00" b"UL" b"\x04\x00" b"\x80\x00\x00\x00"
-            b"\x02\x00\x01\x00" b"OB" b"\x00\x00" b"\x02\x00\x00\x00" b"\x00\x01"
-            b"\x02\x00\x02\x00" b"UI" b"\x08\x00" b"1.2.3.4\x00"
-            b"\x02\x00\x03\x00" b"UI" b"\x0a\x00" b"1.2.3.4.5\x00"
-            b"\x02\x00\x10\x00" b"UI" b"\x14\x00" b"1.2.840.10008.1.2.1\x00"
-            b"\x02\x00\x12\x00" b"UI" b"\x1e\x00" b"1.2.826.0.1.3680043.9.55600.0\x00"
-            b"\x02\x00\x13\x00" b"SH" b"\x06\x00" b"Odil 0"
-            b"\x08\x00\x16\x00" b"UI" b"\x08\x00" b"1.2.3.4\x00"
-            b"\x08\x00\x18\x00" b"UI" b"\x0a\x00" b"1.2.3.4.5\x00"
-            b"\x10\x00\x10\x00" b"PN" b"\x08\x00" b"Foo^Bar ")
+            128 * b"\0" + b"DICM" + b"\x02\x00\x00\x00"
+            b"UL"
+            b"\x04\x00"
+            b"\x80\x00\x00\x00"
+            b"\x02\x00\x01\x00"
+            b"OB"
+            b"\x00\x00"
+            b"\x02\x00\x00\x00"
+            b"\x00\x01"
+            b"\x02\x00\x02\x00"
+            b"UI"
+            b"\x08\x00"
+            b"1.2.3.4\x00"
+            b"\x02\x00\x03\x00"
+            b"UI"
+            b"\x0a\x00"
+            b"1.2.3.4.5\x00"
+            b"\x02\x00\x10\x00"
+            b"UI"
+            b"\x14\x00"
+            b"1.2.840.10008.1.2.1\x00"
+            b"\x02\x00\x12\x00"
+            b"UI"
+            b"\x1e\x00"
+            b"1.2.826.0.1.3680043.9.55600.0\x00"
+            b"\x02\x00\x13\x00"
+            b"SH"
+            b"\x06\x00"
+            b"Odil 0"
+            b"\x08\x00\x16\x00"
+            b"UI"
+            b"\x08\x00"
+            b"1.2.3.4\x00"
+            b"\x08\x00\x18\x00"
+            b"UI"
+            b"\x0a\x00"
+            b"1.2.3.4.5\x00"
+            b"\x10\x00\x10\x00"
+            b"PN"
+            b"\x08\x00"
+            b"Foo^Bar "
+        )
 
         self.assertEqual(string_io.getvalue(), data)
 
@@ -96,27 +124,59 @@ class TestWriter(unittest.TestCase):
         _stream = odil.iostream(BytesIO())
 
         odil.Writer.write_file(
-            data_set, path, odil.DataSet(),
-            odil.registry.ExplicitVRLittleEndian)
+            data_set, path, odil.DataSet(), odil.registry.ExplicitVRLittleEndian
+        )
 
         data = (
-            128*b"\0"+b"DICM"+
-            b"\x02\x00\x00\x00" b"UL" b"\x04\x00" b"\x80\x00\x00\x00"
-            b"\x02\x00\x01\x00" b"OB" b"\x00\x00" b"\x02\x00\x00\x00" b"\x00\x01"
-            b"\x02\x00\x02\x00" b"UI" b"\x08\x00" b"1.2.3.4\x00"
-            b"\x02\x00\x03\x00" b"UI" b"\x0a\x00" b"1.2.3.4.5\x00"
-            b"\x02\x00\x10\x00" b"UI" b"\x14\x00" b"1.2.840.10008.1.2.1\x00"
-            b"\x02\x00\x12\x00" b"UI" b"\x1e\x00" b"1.2.826.0.1.3680043.9.55600.0\x00"
-            b"\x02\x00\x13\x00" b"SH" b"\x06\x00" b"Odil 0"
-            b"\x08\x00\x16\x00" b"UI" b"\x08\x00" b"1.2.3.4\x00"
-            b"\x08\x00\x18\x00" b"UI" b"\x0a\x00" b"1.2.3.4.5\x00"
-            b"\x10\x00\x10\x00" b"PN" b"\x08\x00" b"Foo^Bar ")
+            128 * b"\0" + b"DICM" + b"\x02\x00\x00\x00"
+            b"UL"
+            b"\x04\x00"
+            b"\x80\x00\x00\x00"
+            b"\x02\x00\x01\x00"
+            b"OB"
+            b"\x00\x00"
+            b"\x02\x00\x00\x00"
+            b"\x00\x01"
+            b"\x02\x00\x02\x00"
+            b"UI"
+            b"\x08\x00"
+            b"1.2.3.4\x00"
+            b"\x02\x00\x03\x00"
+            b"UI"
+            b"\x0a\x00"
+            b"1.2.3.4.5\x00"
+            b"\x02\x00\x10\x00"
+            b"UI"
+            b"\x14\x00"
+            b"1.2.840.10008.1.2.1\x00"
+            b"\x02\x00\x12\x00"
+            b"UI"
+            b"\x1e\x00"
+            b"1.2.826.0.1.3680043.9.55600.0\x00"
+            b"\x02\x00\x13\x00"
+            b"SH"
+            b"\x06\x00"
+            b"Odil 0"
+            b"\x08\x00\x16\x00"
+            b"UI"
+            b"\x08\x00"
+            b"1.2.3.4\x00"
+            b"\x08\x00\x18\x00"
+            b"UI"
+            b"\x0a\x00"
+            b"1.2.3.4.5\x00"
+            b"\x10\x00\x10\x00"
+            b"PN"
+            b"\x08\x00"
+            b"Foo^Bar "
+        )
 
         with open(path, "rb") as fd:
             contents = fd.read()
         os.remove(path)
 
         self.assertEqual(contents, data)
+
 
 if __name__ == "__main__":
     unittest.main()

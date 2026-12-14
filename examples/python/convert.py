@@ -10,11 +10,18 @@ def main():
     parser.add_argument("output")
     parser.add_argument("--transfer-syntax", "-t", help="Transfer syntax")
     parser.add_argument(
-        "--item-length", "-i", choices=["Explicit", "Undefined"],
-        default="Explicit", help="Item length encoding")
+        "--item-length",
+        "-i",
+        choices=["Explicit", "Undefined"],
+        default="Explicit",
+        help="Item length encoding",
+    )
     parser.add_argument(
-        "--use-group-length", "-g", action="store_true",
-        help="Include group length tags")
+        "--use-group-length",
+        "-g",
+        action="store_true",
+        help="Include group length tags",
+    )
     arguments = parser.parse_args()
 
     if arguments.transfer_syntax not in dir(odil.registry):
@@ -27,9 +34,11 @@ def main():
     arguments.transfer_syntax = uid
 
     arguments.item_length = getattr(
-        odil.Writer.ItemEncoding, f"{arguments.item_length}Length")
+        odil.Writer.ItemEncoding, f"{arguments.item_length}Length"
+    )
 
     convert(**arguments.__dict__)
+
 
 def convert(input, output, transfer_syntax, item_length, use_group_length):
     with odil.open(input) as stream:
@@ -37,14 +46,17 @@ def convert(input, output, transfer_syntax, item_length, use_group_length):
 
     to_remove = [
         "FileMetaInformationVersion",
-        "MediaStorageSOPClassUID", "MediaStorageSOPInstanceUID",
+        "MediaStorageSOPClassUID",
+        "MediaStorageSOPInstanceUID",
         "TransferSyntaxUID",
-        "ImplementationClassUID", "ImplementationVersionName"
+        "ImplementationClassUID",
+        "ImplementationVersionName",
     ]
     for name in to_remove:
         header.remove(getattr(odil.registry, name))
 
     odil.write(data_set, output, header, transfer_syntax, item_length, use_group_length)
+
 
 if __name__ == "__main__":
     sys.exit(main())

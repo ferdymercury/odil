@@ -24,20 +24,19 @@ class TestAssociation(unittest.TestCase):
 
         association = odil.Association()
         association.set_parameters(parameters)
-        self.assertEqual(
-            association.get_parameters().get_called_ae_title(), "foo")
+        self.assertEqual(association.get_parameters().get_called_ae_title(), "foo")
 
     def test_update_parameters(self):
         association = odil.Association()
         association.update_parameters().set_called_ae_title("foo")
-        self.assertEqual(
-            association.get_parameters().get_called_ae_title(), "foo")
+        self.assertEqual(association.get_parameters().get_called_ae_title(), "foo")
 
     def test_next_message_id(self):
         association = odil.Association()
         id1 = association.next_message_id()
         id2 = association.next_message_id()
         self.assertNotEqual(id1, id2)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -11,8 +11,8 @@ class TestReader(unittest.TestCase):
         stream = odil.iostream(BytesIO())
         reader = odil.Reader(stream, odil.registry.ImplicitVRLittleEndian)
         self.assertEqual(
-            reader.transfer_syntax.encode(),
-            odil.registry.ImplicitVRLittleEndian)
+            reader.transfer_syntax.encode(), odil.registry.ImplicitVRLittleEndian
+        )
         self.assertEqual(reader.byte_ordering, odil.ByteOrdering.LittleEndian)
         self.assertFalse(reader.explicit_vr)
         self.assertFalse(reader.keep_group_length)
@@ -21,15 +21,15 @@ class TestReader(unittest.TestCase):
         stream = odil.iostream(BytesIO())
         reader = odil.Reader(stream, odil.registry.ExplicitVRBigEndian, True)
         self.assertEqual(
-            reader.transfer_syntax.encode(), odil.registry.ExplicitVRBigEndian)
+            reader.transfer_syntax.encode(), odil.registry.ExplicitVRBigEndian
+        )
         self.assertEqual(reader.byte_ordering, odil.ByteOrdering.BigEndian)
         self.assertTrue(reader.explicit_vr)
         self.assertTrue(reader.keep_group_length)
 
     def test_read_data_set(self):
         string_io = BytesIO(
-            b"\x10\x00\x10\x00PN\x07\x00Foo^Bar"
-            b"\x10\x00\x20\x00CS\x03\x00FOO"
+            b"\x10\x00\x10\x00PN\x07\x00Foo^Bar\x10\x00\x20\x00CS\x03\x00FOO"
         )
         stream = odil.iostream(string_io)
         reader = odil.Reader(stream, odil.registry.ExplicitVRLittleEndian)
@@ -40,12 +40,11 @@ class TestReader(unittest.TestCase):
 
     def test_read_data_set_halt_condition(self):
         string_io = BytesIO(
-            b"\x10\x00\x10\x00" b"PN" b"\x08\x00" b"Foo^Bar "
-            b"\x10\x00\x20\x00" b"LO" b"\x04\x00" b"FOO "
+            b"\x10\x00\x10\x00PN\x08\x00Foo^Bar \x10\x00\x20\x00LO\x04\x00FOO "
         )
         stream = odil.iostream(string_io)
         reader = odil.Reader(stream, odil.registry.ExplicitVRLittleEndian)
-        data_set = reader.read_data_set(lambda x: x==odil.registry.PatientID)
+        data_set = reader.read_data_set(lambda x: x == odil.registry.PatientID)
         self.assertEqual(data_set.size(), 1)
         self.assertSequenceEqual(data_set.as_string("PatientName"), [b"Foo^Bar"])
 
@@ -67,13 +66,19 @@ class TestReader(unittest.TestCase):
         reader = odil.Reader(stream, odil.registry.ExplicitVRLittleEndian)
         self.assertEqual(
             reader.read_element(odil.registry.PatientName),
-            odil.Element([b"Foo^Bar"], odil.VR.PN))
+            odil.Element([b"Foo^Bar"], odil.VR.PN),
+        )
 
     def test_read_file_stream(self):
         data = (
-            128*b"\x00"+b"DICM"+
-            b"\x02\x00\x10\x00" b"UI" b"\x14\x00" b"1.2.840.10008.1.2.1\x00"
-            b"\x10\x00\x10\x00" b"PN" b"\x08\x00" b"Foo^Bar "
+            128 * b"\x00" + b"DICM" + b"\x02\x00\x10\x00"
+            b"UI"
+            b"\x14\x00"
+            b"1.2.840.10008.1.2.1\x00"
+            b"\x10\x00\x10\x00"
+            b"PN"
+            b"\x08\x00"
+            b"Foo^Bar "
         )
         string_io = BytesIO(data)
         stream = odil.iostream(string_io)
@@ -83,16 +88,22 @@ class TestReader(unittest.TestCase):
         self.assertEqual(len(header), 1)
         self.assertSequenceEqual(
             header.as_string("TransferSyntaxUID"),
-            [odil.registry.ExplicitVRLittleEndian])
+            [odil.registry.ExplicitVRLittleEndian],
+        )
 
         self.assertEqual(len(data_set), 1)
         self.assertSequenceEqual(data_set.as_string("PatientName"), [b"Foo^Bar"])
 
     def test_read_file_path(self):
         data = (
-            128*b"\x00"+b"DICM"+
-            b"\x02\x00\x10\x00" b"UI" b"\x14\x00" b"1.2.840.10008.1.2.1\x00"
-            b"\x10\x00\x10\x00" b"PN" b"\x08\x00" b"Foo^Bar "
+            128 * b"\x00" + b"DICM" + b"\x02\x00\x10\x00"
+            b"UI"
+            b"\x14\x00"
+            b"1.2.840.10008.1.2.1\x00"
+            b"\x10\x00\x10\x00"
+            b"PN"
+            b"\x08\x00"
+            b"Foo^Bar "
         )
 
         fd, path = tempfile.mkstemp()
@@ -107,16 +118,22 @@ class TestReader(unittest.TestCase):
         self.assertEqual(len(header), 1)
         self.assertSequenceEqual(
             header.as_string("TransferSyntaxUID"),
-            [odil.registry.ExplicitVRLittleEndian])
+            [odil.registry.ExplicitVRLittleEndian],
+        )
 
         self.assertEqual(len(data_set), 1)
         self.assertSequenceEqual(data_set.as_string("PatientName"), [b"Foo^Bar"])
 
     def test_open_context(self):
         data = (
-            128*b"\x00"+b"DICM"+
-            b"\x02\x00\x10\x00" b"UI" b"\x14\x00" b"1.2.840.10008.1.2.1\x00"
-            b"\x10\x00\x10\x00" b"PN" b"\x08\x00" b"Foo^Bar "
+            128 * b"\x00" + b"DICM" + b"\x02\x00\x10\x00"
+            b"UI"
+            b"\x14\x00"
+            b"1.2.840.10008.1.2.1\x00"
+            b"\x10\x00\x10\x00"
+            b"PN"
+            b"\x08\x00"
+            b"Foo^Bar "
         )
 
         fd, path = tempfile.mkstemp()
@@ -128,6 +145,7 @@ class TestReader(unittest.TestCase):
                 _header, _data_set = odil.Reader.read_file(fd)
         finally:
             os.remove(path)
+
 
 if __name__ == "__main__":
     unittest.main()
