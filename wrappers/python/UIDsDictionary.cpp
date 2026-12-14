@@ -28,4 +28,3 @@ void wrap_UIDsDictionary(pybind11::module & m)
 
     bind_map<UIDsDictionary>(m, "UIDsDictionary");
 }
-

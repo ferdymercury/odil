@@ -41,7 +41,7 @@ jobs:
           apt-get update
           DEBIAN_FRONTEND=noninteractive apt-get install -y git python3
         if: ${{ contains(matrix.packaging, 'apt') }}
-      
+
       - name: Provision (Micromamba)
         uses: mamba-org/setup-micromamba@v3
         with:
@@ -49,22 +49,22 @@ jobs:
           environment-name: odil
           create-args: python=3.11
         if: ${{ contains(matrix.packaging, 'conda') }}
-      
+
       - name: Checkout latest revision
         uses: actions/checkout@v7
-      
+
       - name: Set-up (${{ matrix.packaging }})
         run: ${{ matrix.python }} .ci/build/${{ matrix.packaging }}.py
-      
+
       - name: Build
         run: ${{ matrix.python }} ./.ci/build/build.py
-      
+
       - name: Shorten macOS hostname
         if: runner.os == 'macOS'
         run: |
           sudo scutil --set HostName macos-runner
           sudo scutil --set LocalHostName macos-runner
           sudo scutil --set ComputerName macos-runner
-      
+
       - name: Run tests
         run: ${{ matrix.python }} ./.ci/build/post_build.py
