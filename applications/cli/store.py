@@ -48,11 +48,12 @@ def store(host, port, calling_ae_title, called_ae_title, filenames):
     association = odil.Association()
     association.set_peer_host(host)
     association.set_peer_port(port)
-    association.update_parameters().set_calling_ae_title(
-        calling_ae_title
-    ).set_called_ae_title(called_ae_title).set_presentation_contexts(
-        presentation_contexts
-    )
+    # fmt: off
+    association.update_parameters() \
+        .set_calling_ae_title(calling_ae_title) \
+        .set_called_ae_title(called_ae_title) \
+        .set_presentation_contexts(presentation_contexts)
+    # fmt: on
     association.associate()
 
     store = odil.StoreSCU(association)
