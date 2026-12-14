@@ -23,5 +23,6 @@ class TestJSONConverter(unittest.TestCase):
         data_set = odil.from_json(self.json)
         self.assertTrue(data_set == self.data_set)
 
+
 if __name__ == "__main__":
     unittest.main()

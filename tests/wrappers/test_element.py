@@ -9,14 +9,14 @@ class TestElement(unittest.TestCase):
     def _test_sequences(self, odil_contents, python_contents):
         if python_contents and isinstance(python_contents[0], bytearray):
             self.assertSequenceEqual(
-                [bytearray(list(item)) for item in odil_contents],
-                python_contents)
+                [bytearray(list(item)) for item in odil_contents], python_contents
+            )
         else:
             self.assertSequenceEqual(list(odil_contents), list(python_contents))
 
     def _test_value(self, element, vr, contents, type_check, accessor):
         self.assertTrue(type_check(element))
-        self.assertEqual(element.empty(), len(contents)==0)
+        self.assertEqual(element.empty(), len(contents) == 0)
         self.assertEqual(element.size(), len(contents))
         self.assertEqual(len(element), len(contents))
         # Polymorphic test
@@ -103,13 +103,20 @@ class TestElement(unittest.TestCase):
     def _test_pickle(self, contents, vr, accessor):
         element = odil.Element(contents, vr)
         self.assertSequenceEqual(
-            accessor(pickle.loads(pickle.dumps(element))), accessor(element))
+            accessor(pickle.loads(pickle.dumps(element))), accessor(element)
+        )
         self.assertEqual(pickle.loads(pickle.dumps(element)).vr, vr)
 
     def _test(
-            self,
-            empty_content, contents, other_contents, vr, other_vr,
-            type_check, accessor):
+        self,
+        empty_content,
+        contents,
+        other_contents,
+        vr,
+        other_vr,
+        type_check,
+        accessor,
+    ):
         self._test_implicit_container(empty_content, vr, type_check, accessor)
         self._test_container(contents, vr, type_check, accessor)
         self._test_modify(contents, vr, accessor)
@@ -125,42 +132,66 @@ class TestElement(unittest.TestCase):
             vr = getattr(odil.VR, vr)
             if odil.is_int(vr):
                 self._test_implicit_container(
-                    odil.Value.Integers(), vr,
-                    odil.Element.is_int, odil.Element.as_int)
+                    odil.Value.Integers(), vr, odil.Element.is_int, odil.Element.as_int
+                )
             elif odil.is_real(vr):
                 self._test_implicit_container(
-                    odil.Value.Reals(), vr,
-                    odil.Element.is_real, odil.Element.as_real)
+                    odil.Value.Reals(), vr, odil.Element.is_real, odil.Element.as_real
+                )
             elif odil.is_string(vr):
                 self._test_implicit_container(
-                    odil.Value.Strings(), vr,
-                    odil.Element.is_string, odil.Element.as_string)
+                    odil.Value.Strings(),
+                    vr,
+                    odil.Element.is_string,
+                    odil.Element.as_string,
+                )
             elif vr == odil.VR.SQ:
                 self._test_implicit_container(
-                    odil.Value.DataSets(), vr,
-                    odil.Element.is_data_set, odil.Element.as_data_set)
+                    odil.Value.DataSets(),
+                    vr,
+                    odil.Element.is_data_set,
+                    odil.Element.as_data_set,
+                )
             elif odil.is_binary(vr):
                 self._test_implicit_container(
-                    odil.Value.Binary(), vr,
-                    odil.Element.is_binary, odil.Element.as_binary)
+                    odil.Value.Binary(),
+                    vr,
+                    odil.Element.is_binary,
+                    odil.Element.as_binary,
+                )
 
     def test_integers(self):
         self._test(
-            odil.Value.Integers(), [1234, 5678, 9012], [3456, 7890],
-            odil.VR.US, odil.VR.UL,
-            odil.Element.is_int, odil.Element.as_int)
+            odil.Value.Integers(),
+            [1234, 5678, 9012],
+            [3456, 7890],
+            odil.VR.US,
+            odil.VR.UL,
+            odil.Element.is_int,
+            odil.Element.as_int,
+        )
 
     def test_reals(self):
         self._test(
-            odil.Value.Reals(), [12.34, 56.78, 90.12], [1., 2.],
-            odil.VR.FD, odil.VR.DS,
-            odil.Element.is_real, odil.Element.as_real)
+            odil.Value.Reals(),
+            [12.34, 56.78, 90.12],
+            [1.0, 2.0],
+            odil.VR.FD,
+            odil.VR.DS,
+            odil.Element.is_real,
+            odil.Element.as_real,
+        )
 
     def test_strings(self):
         self._test(
-            odil.Value.Strings(), [b"foo", b"bar", b"baz"], [b"plip", b"plop"],
-            odil.VR.CS, odil.VR.UT,
-            odil.Element.is_string, odil.Element.as_string)
+            odil.Value.Strings(),
+            [b"foo", b"bar", b"baz"],
+            [b"plip", b"plop"],
+            odil.VR.CS,
+            odil.VR.UT,
+            odil.Element.is_string,
+            odil.Element.as_string,
+        )
 
     def test_data_sets(self):
         data_set_1 = odil.DataSet(PatientID=["DJ1234"])
@@ -169,22 +200,31 @@ class TestElement(unittest.TestCase):
 
         self._test(
             odil.Value.DataSets(),
-            [data_set_1, data_set_2, data_set_3], [data_set_2, data_set_1],
-            odil.VR.SQ, odil.VR.UN,
-            odil.Element.is_data_set, odil.Element.as_data_set)
+            [data_set_1, data_set_2, data_set_3],
+            [data_set_2, data_set_1],
+            odil.VR.SQ,
+            odil.VR.UN,
+            odil.Element.is_data_set,
+            odil.Element.as_data_set,
+        )
 
     def test_binary(self):
         self._test(
             odil.Value.Binary(),
             [bytearray([0x01, 0x02]), bytearray([0x03]), bytearray([0x04, 0x05])],
             [bytearray([0x04]), bytearray([0x05, 0x06])],
-            odil.VR.OB, odil.VR.OW,
-            odil.Element.is_binary, odil.Element.as_binary)
+            odil.VR.OB,
+            odil.VR.OW,
+            odil.Element.is_binary,
+            odil.Element.as_binary,
+        )
 
     def test_pickle_empty(self):
         self.assertEqual(
             pickle.loads(pickle.dumps(odil.Element(odil.VR.CS))),
-            odil.Element(odil.VR.CS))
+            odil.Element(odil.VR.CS),
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -32,13 +32,14 @@ class Generator(odil.FindSCP.DataSetGenerator):
         self._response_index = 0
 
     def done(self):
-        return (self._response_index == len(self._responses))
+        return self._response_index == len(self._responses)
 
     def next(self):
         self._response_index += 1
 
     def get(self):
         return self._responses[self._response_index]
+
 
 def run_server():
     association = odil.Association()
@@ -66,6 +67,7 @@ def run_server():
     else:
         sys.exit(1)
 
+
 class TestFindSCP(unittest.TestCase):
     def test_find_scp_release(self):
         process = multiprocessing.Process(target=run_server)
@@ -82,20 +84,28 @@ class TestFindSCP(unittest.TestCase):
         self.assertEqual(len(data_sets[0]), 2)
 
         self.assertSequenceEqual(
-            data_sets[0].as_string("PatientName"), [b"Hello^World"])
+            data_sets[0].as_string("PatientName"), [b"Hello^World"]
+        )
         self.assertSequenceEqual(data_sets[0].as_string("PatientID"), [b"1234"])
 
-        self.assertSequenceEqual(
-            data_sets[1].as_string("PatientName"), [b"Doe^John"])
+        self.assertSequenceEqual(data_sets[1].as_string("PatientName"), [b"Doe^John"])
         self.assertSequenceEqual(data_sets[1].as_string("PatientID"), [b"5678"])
 
     def run_client(self):
         command = [
             "findscu",
-            "-P", "-k", "QueryRetrieveLevel=PATIENT",
-            "-k", "PatientID=*", "-k", "PatientName",
-            "-q", "-X",
-            "localhost", "11113"]
+            "-P",
+            "-k",
+            "QueryRetrieveLevel=PATIENT",
+            "-k",
+            "PatientID=*",
+            "-k",
+            "PatientName",
+            "-q",
+            "-X",
+            "localhost",
+            "11113",
+        ]
 
         retcode = subprocess.call(command)
         if retcode != 0:
@@ -110,6 +120,7 @@ class TestFindSCP(unittest.TestCase):
             os.remove(file_)
 
         return data_sets
+
 
 if __name__ == "__main__":
     unittest.main()

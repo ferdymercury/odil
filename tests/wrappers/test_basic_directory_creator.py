@@ -65,8 +65,8 @@ class TestBasicDirectoryCreator(unittest.TestCase):
 
     def test_extra_record_keys_list(self):
         creator = odil.BasicDirectoryCreator(
-            self.root, self.files,
-            { "SERIES": [["SeriesDescription", 1]]})
+            self.root, self.files, {"SERIES": [["SeriesDescription", 1]]}
+        )
         creator()
         with open(os.path.join(self.root, "DICOMDIR"), "rb") as fd:
             _header, dicomdir = odil.Reader.read_file(odil.iostream(fd))
@@ -74,13 +74,12 @@ class TestBasicDirectoryCreator(unittest.TestCase):
         records = dicomdir.as_data_set("DirectoryRecordSequence")
 
         self._test_default_records(records)
-        self.assertSequenceEqual(
-            records[2].as_string("SeriesDescription"), [b"Series"])
+        self.assertSequenceEqual(records[2].as_string("SeriesDescription"), [b"Series"])
 
     def test_extra_record_keys_tuple(self):
         creator = odil.BasicDirectoryCreator(
-            self.root, self.files,
-            { "SERIES": (("SeriesDescription", 1), )})
+            self.root, self.files, {"SERIES": (("SeriesDescription", 1),)}
+        )
         creator()
         with open(os.path.join(self.root, "DICOMDIR"), "rb") as fd:
             _header, dicomdir = odil.Reader.read_file(odil.iostream(fd))
@@ -88,38 +87,39 @@ class TestBasicDirectoryCreator(unittest.TestCase):
         records = dicomdir.as_data_set("DirectoryRecordSequence")
 
         self._test_default_records(records)
-        self.assertSequenceEqual(
-            records[2].as_string("SeriesDescription"), [b"Series"])
+        self.assertSequenceEqual(records[2].as_string("SeriesDescription"), [b"Series"])
 
     def _test_default_records(self, records):
         self.assertEqual(len(records), 5)
 
         self.assertSequenceEqual(
-            records[0].as_string("DirectoryRecordType"), [b"PATIENT"])
-        self.assertSequenceEqual(
-            records[0].as_string("PatientID"), [b"DJ123"])
+            records[0].as_string("DirectoryRecordType"), [b"PATIENT"]
+        )
+        self.assertSequenceEqual(records[0].as_string("PatientID"), [b"DJ123"])
 
         self.assertSequenceEqual(
-            records[1].as_string("DirectoryRecordType"), [b"STUDY"])
-        self.assertSequenceEqual(
-            records[1].as_string("StudyInstanceUID"), [b"1.2.3.4"])
-        self.assertSequenceEqual(
-            records[1].as_string("StudyDescription"), [b"Study"])
+            records[1].as_string("DirectoryRecordType"), [b"STUDY"]
+        )
+        self.assertSequenceEqual(records[1].as_string("StudyInstanceUID"), [b"1.2.3.4"])
+        self.assertSequenceEqual(records[1].as_string("StudyDescription"), [b"Study"])
 
         self.assertSequenceEqual(
-            records[2].as_string("DirectoryRecordType"), [b"SERIES"])
+            records[2].as_string("DirectoryRecordType"), [b"SERIES"]
+        )
         self.assertSequenceEqual(
-            records[2].as_string("SeriesInstanceUID"), [b"1.2.3.4.1"])
+            records[2].as_string("SeriesInstanceUID"), [b"1.2.3.4.1"]
+        )
 
         self.assertSequenceEqual(
-            records[3].as_string("DirectoryRecordType"), [b"IMAGE"])
-        self.assertSequenceEqual(
-            records[3].as_int("InstanceNumber"), [1])
+            records[3].as_string("DirectoryRecordType"), [b"IMAGE"]
+        )
+        self.assertSequenceEqual(records[3].as_int("InstanceNumber"), [1])
 
         self.assertSequenceEqual(
-            records[4].as_string("DirectoryRecordType") , [b"IMAGE"])
-        self.assertSequenceEqual(
-            records[4].as_int("InstanceNumber"), [2])
+            records[4].as_string("DirectoryRecordType"), [b"IMAGE"]
+        )
+        self.assertSequenceEqual(records[4].as_int("InstanceNumber"), [2])
+
 
 if __name__ == "__main__":
     unittest.main()

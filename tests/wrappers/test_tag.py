@@ -87,19 +87,21 @@ class TestTag(unittest.TestCase):
 
     def test_hash(self):
         tag = odil.Tag(
-            odil.registry.PatientName.group, odil.registry.PatientName.element)
+            odil.registry.PatientName.group, odil.registry.PatientName.element
+        )
         d = {tag: True}
 
         self.assertTrue(tag in d)
         self.assertTrue(odil.registry.PatientName in d)
 
-        tag = odil.Tag(
-            odil.registry.PatientID.group, odil.registry.PatientID.element)
+        tag = odil.Tag(odil.registry.PatientID.group, odil.registry.PatientID.element)
 
     def test_pickle(self):
         self.assertEqual(
             pickle.loads(pickle.dumps(odil.registry.PatientName)),
-            odil.registry.PatientName)
+            odil.registry.PatientName,
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

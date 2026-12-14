@@ -9,9 +9,10 @@ class TestVRFinder(unittest.TestCase):
         data_set = odil.DataSet()
         data_set.add(odil.registry.BitsAllocated, [8])
         vr = finder(
-            odil.Tag(0x7fe0, 0x0010), data_set,
-            odil.registry.ExplicitVRLittleEndian)
+            odil.Tag(0x7FE0, 0x0010), data_set, odil.registry.ExplicitVRLittleEndian
+        )
         self.assertEqual(vr, odil.VR.OB)
+
 
 if __name__ == "__main__":
     unittest.main()

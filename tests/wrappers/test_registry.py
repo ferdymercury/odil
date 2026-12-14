@@ -35,5 +35,6 @@ class TestRegistry(unittest.TestCase):
         self.assertEqual(entry.keyword, "ExplicitVRLittleEndian")
         self.assertEqual(entry.type, "Transfer Syntax")
 
+
 if __name__ == "__main__":
     unittest.main()

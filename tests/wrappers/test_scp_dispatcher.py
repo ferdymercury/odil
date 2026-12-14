@@ -12,6 +12,7 @@ import odil
 
 def run_server(use_abort):
     called = [False]
+
     def echo_callback(message):
         called[0] = True
         return 0
@@ -40,6 +41,7 @@ def run_server(use_abort):
     else:
         sys.exit(1)
 
+
 class TestSCPDispatcher(unittest.TestCase):
     def test_echo(self):
         process = multiprocessing.Process(target=run_server, args=(False,))
@@ -57,6 +59,7 @@ class TestSCPDispatcher(unittest.TestCase):
         command.extend(["localhost", "11113"])
 
         return subprocess.call(command)
+
 
 if __name__ == "__main__":
     unittest.main()

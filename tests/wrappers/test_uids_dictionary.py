@@ -6,10 +6,12 @@ import odil
 class TestUIDsDictionaryEntry(unittest.TestCase):
     def test_constructor(self):
         entry = odil.UIDsDictionaryEntry(
-            "MR Image Storage", "MRImageStorage",  "SOP Class")
+            "MR Image Storage", "MRImageStorage", "SOP Class"
+        )
         self.assertEqual(entry.name, "MR Image Storage")
         self.assertEqual(entry.keyword, "MRImageStorage")
         self.assertEqual(entry.type, "SOP Class")
+
 
 class TestUIDsDictionary(unittest.TestCase):
     def test_get_item(self):
@@ -17,6 +19,7 @@ class TestUIDsDictionary(unittest.TestCase):
         self.assertEqual(entry.name, "MR Image Storage")
         self.assertEqual(entry.keyword, "MRImageStorage")
         self.assertEqual(entry.type, "SOP Class")
+
 
 if __name__ == "__main__":
     unittest.main()

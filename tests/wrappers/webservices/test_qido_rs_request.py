@@ -12,14 +12,17 @@ class TestQIDORSRequest(unittest.TestCase):
         "PatientName=TOTO&"
         "SharedFunctionalGroupsSequence.EffectiveEchoTime=10.5&"
         "includefield=00200020&includefield=52009229.00200035",
-        ""
+        "",
     )
 
     def test_url_constructor(self):
         request = odil.webservices.QIDORSRequest(self.base_url_http)
         self.assertEqual(request.get_base_url(), self.base_url_http)
         self.assertEqual(request.get_media_type(), "")
-        self.assertEqual(request.get_representation(), odil.webservices.Utils.Representation.DICOM_JSON)
+        self.assertEqual(
+            request.get_representation(),
+            odil.webservices.Utils.Representation.DICOM_JSON,
+        )
         self.assertEqual(request.get_url(), odil.webservices.URL())
         self.assertEqual(request.get_selector(), odil.webservices.Selector())
         self.assertEqual(request.get_query_data_set(), None)
@@ -49,7 +52,7 @@ class TestQIDORSRequest(unittest.TestCase):
             "includefield=PatientOrientation&"
             "includefield=SharedFunctionalGroupsSequence.ImageOrientation&"
             "fuzzymatching=false",
-            ""
+            "",
         )
         # Check for whole url
         self.assertEqual(request.get_url(), full_url_alphabetic)
@@ -59,7 +62,9 @@ class TestQIDORSRequest(unittest.TestCase):
         http_request.set_header("Accept", "application/dicom+json")
         request = odil.webservices.QIDORSRequest(http_request)
         # Check For Selector
-        self.assertEqual(request.get_selector().get_path(False), "/studies/1.2/instances")
+        self.assertEqual(
+            request.get_selector().get_path(False), "/studies/1.2/instances"
+        )
 
     def test_query_dataset(self):
         http_request = odil.webservices.HTTPRequest("GET", self.full_url)
@@ -67,7 +72,7 @@ class TestQIDORSRequest(unittest.TestCase):
         request = odil.webservices.QIDORSRequest(http_request)
         # Check For DataSet
         dataset = odil.DataSet()
-        dataset.add(odil.Tag("PatientName"),["TOTO"])
+        dataset.add(odil.Tag("PatientName"), ["TOTO"])
         dataset.add(odil.Tag("00200020"))
         shared = odil.DataSet()
         shared.add(odil.Tag("EffectiveEchoTime"), [10.5])
@@ -89,17 +94,27 @@ class TestQIDORSRequest(unittest.TestCase):
         http_request = odil.webservices.HTTPRequest("GET", self.full_url)
         http_request.set_header("Accept", "application/dicom+json")
         request = odil.webservices.QIDORSRequest(http_request)
-        self.assertEqual(request.get_representation(), odil.webservices.Utils.Representation.DICOM_JSON)
+        self.assertEqual(
+            request.get_representation(),
+            odil.webservices.Utils.Representation.DICOM_JSON,
+        )
 
     def test_media_type_xml(self):
         http_request = odil.webservices.HTTPRequest("GET", self.full_url)
-        http_request.set_header("Accept", "multipart/related;type=application/dicom+xml")
+        http_request.set_header(
+            "Accept", "multipart/related;type=application/dicom+xml"
+        )
         request = odil.webservices.QIDORSRequest(http_request)
-        self.assertEqual(request.get_representation(), odil.webservices.Utils.Representation.DICOM_XML)
+        self.assertEqual(
+            request.get_representation(),
+            odil.webservices.Utils.Representation.DICOM_XML,
+        )
 
     def test_media_type_unrecognized(self):
         http_request = odil.webservices.HTTPRequest("GET", self.full_url)
-        http_request.set_header("Accept", "multipart/related;type=application/dicom+json")
+        http_request.set_header(
+            "Accept", "multipart/related;type=application/dicom+json"
+        )
         with self.assertRaises(odil.Exception):
             odil.webservices.QIDORSRequest(http_request)
 
@@ -109,7 +124,7 @@ class TestQIDORSRequest(unittest.TestCase):
         selector.set_study("1.2").set_instance("")
         # DataSet
         dataset = odil.DataSet()
-        dataset.add(odil.Tag("PatientName"),["TOTO"])
+        dataset.add(odil.Tag("PatientName"), ["TOTO"])
         dataset.add(odil.Tag("00200020"))
         shared = odil.DataSet()
         shared.add(odil.Tag("StudyDate"), [20130509])
@@ -118,9 +133,7 @@ class TestQIDORSRequest(unittest.TestCase):
 
         request = odil.webservices.QIDORSRequest(self.base_url_http)
         request.request_datasets(
-            odil.webservices.Utils.Representation.DICOM_XML,
-            selector,
-            dataset
+            odil.webservices.Utils.Representation.DICOM_XML, selector, dataset
         )
 
         full_url_alphabetic_tags = odil.webservices.URL(
@@ -132,9 +145,11 @@ class TestQIDORSRequest(unittest.TestCase):
             "includefield=PatientOrientation&"
             "includefield=SharedFunctionalGroupsSequence.ImageOrientation&"
             "fuzzymatching=false",
-            ""
+            "",
         )
-        self.assertEqual(request.get_http_request().get_target(), full_url_alphabetic_tags)
+        self.assertEqual(
+            request.get_http_request().get_target(), full_url_alphabetic_tags
+        )
         self.assertEqual(request.get_http_request().get_method(), "GET")
 
     def test_equality(self):
@@ -146,7 +161,7 @@ class TestQIDORSRequest(unittest.TestCase):
             "includefield=00200020&"
             "includefield=52009229.00200035&"
             "PatientName=TOTO"
-            ""
+            "",
         )
         http_request_base = odil.webservices.HTTPRequest("GET", self.full_url)
         http_request_base.set_header("Accept", "application/dicom+json")
@@ -166,7 +181,7 @@ class TestQIDORSRequest(unittest.TestCase):
             "includefield=00200020&"
             "includefield=52009229.00200035&"
             "PatientName=TUTU"
-            ""
+            "",
         )
         http_request_base = odil.webservices.HTTPRequest("GET", self.full_url)
         http_request_base.set_header("Accept", "application/dicom+json")
@@ -176,6 +191,7 @@ class TestQIDORSRequest(unittest.TestCase):
         request_cpy = odil.webservices.QIDORSRequest(http_request_cpy)
 
         self.assertIsNot(request, request_cpy)
+
 
 if __name__ == "__main__":
     unittest.main()

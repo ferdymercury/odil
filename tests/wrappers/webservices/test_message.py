@@ -28,8 +28,7 @@ class TestMessage(unittest.TestCase):
     def test_set_headers(self):
         message = odil.webservices.Message()
         message.set_headers({"foo": "bar", "plip": "plop"})
-        self.assertEqual(
-            dict(message.get_headers()), {"foo": "bar", "plip": "plop"})
+        self.assertEqual(dict(message.get_headers()), {"foo": "bar", "plip": "plop"})
 
     def test_modify_header(self):
         message = odil.webservices.Message({"foo": "bar", "plip": "plop"})
@@ -45,6 +44,7 @@ class TestMessage(unittest.TestCase):
         message = odil.webservices.Message()
         message.set_body("body")
         self.assertEqual(message.get_body(), b"body")
+
 
 if __name__ == "__main__":
     unittest.main()
