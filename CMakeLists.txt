@@ -32,24 +32,7 @@ set_property(GLOBAL PROPERTY USE_FOLDERS ON)
 
 if(WIN32)
     # We have to set _WIN32_WINNT for Asio
-    if(${CMAKE_SYSTEM_VERSION} EQUAL 10) # Windows 10
-        add_definitions(-D _WIN32_WINNT=0x0A00)
-    elseif(${CMAKE_SYSTEM_VERSION} EQUAL 6.3) # Windows 8.1
-        add_definitions(-D _WIN32_WINNT=0x0603)
-    elseif(${CMAKE_SYSTEM_VERSION} EQUAL 6.2) # Windows 8
-        add_definitions(-D _WIN32_WINNT=0x0602)
-    elseif(${CMAKE_SYSTEM_VERSION} EQUAL 6.1) # Windows 7
-        add_definitions(-D _WIN32_WINNT=0x0601)
-    elseif(${CMAKE_SYSTEM_VERSION} EQUAL 6.0) # Windows Vista
-        add_definitions(-D _WIN32_WINNT=0x0600)
-    else() # Windows XP (5.1)
-        add_definitions(-D _WIN32_WINNT=0x0501)
-    endif()
-
-    # Starting with Visual Studio 2015 / VC 14 / MSVC 19.00, snprintf is present
-    if(${MSVC_VERSION} GREATER_EQUAL "1900")
-        add_definitions(-D HAVE_SNPRINTF)
-    endif()
+    add_definitions(-D _WIN32_WINNT=0x0A00) # Windows 10
 
     if(MSVC)
         add_compile_options(/MP)
