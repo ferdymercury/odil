@@ -68,9 +68,12 @@ def find(host, port, calling_ae_title, called_ae_title, level, keys, decode_uids
     association = odil.Association()
     association.set_peer_host(host)
     association.set_peer_port(port)
-    association.update_parameters().set_calling_ae_title(
-        calling_ae_title
-    ).set_called_ae_title(called_ae_title).set_presentation_contexts([find_pc])
+    # fmt: off
+    association.update_parameters() \
+        .set_calling_ae_title(calling_ae_title) \
+        .set_called_ae_title(called_ae_title) \
+        .set_presentation_contexts([find_pc])
+    # fmt: on
     association.associate()
     logger.info("Association established")
 

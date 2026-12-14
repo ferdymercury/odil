@@ -159,11 +159,12 @@ def get(
     association = odil.Association()
     association.set_peer_host(host)
     association.set_peer_port(port)
-    association.update_parameters().set_calling_ae_title(
-        calling_ae_title
-    ).set_called_ae_title(called_ae_title).set_presentation_contexts(
-        [get_pc] + storage_pcs
-    )
+    # fmt: off
+    association.update_parameters() \
+        .set_calling_ae_title(calling_ae_title) \
+        .set_called_ae_title(called_ae_title) \
+        .set_presentation_contexts([get_pc] + storage_pcs)
+    # fmt: on
     association.associate()
     logger.info("Association established")
 
