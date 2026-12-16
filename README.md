@@ -4,7 +4,7 @@ As of November 11 2026, Odil is no longer supported or updated by the original d
 
 # Odil
 
-[![Build Status (Appveyor)](https://ci.appveyor.com/api/projects/status/github/lamyj/odil?svg=true)](https://ci.appveyor.com/project/lamyj/odil)
+[![Build Status (Appveyor)](https://ci.appveyor.com/api/projects/status/github/ferdymercury/odil?svg=true)](https://ci.appveyor.com/project/ferdymercury/odil)
 [![Conda Version](https://img.shields.io/conda/vn/conda-forge/odil.svg)](https://anaconda.org/conda-forge/odil)
 
 Odil is a [DICOM][] library which provides a user-friendly C++11 and Python API for the different parts of the DICOM standard:
