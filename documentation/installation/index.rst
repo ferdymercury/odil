@@ -28,7 +28,7 @@ The system-specific instructions will detail how to install using pre-compiled p
 
 .. code-block:: bash
 
-  wget https://github.com/lamyj/odil/archive/v0.13.3.tar.gz
+  wget https://github.com/ferdymercury/odil/archive/v0.13.3.tar.gz
   tar -x -f v0.13.3.tar.gz
   cd odil-0.13.3
 
@@ -36,7 +36,7 @@ You can also clone the `Git repository`_. Note that the latest Git version may n
 
 .. code-block:: bash
   
-  git clone https://github.com/lamyj/odil
+  git clone https://github.com/ferdymercury/odil
   cd odil
   git checkout v0.13.3
 
@@ -66,8 +66,8 @@ When building the Python wrappers, the Python interpreter, headers and libraries
 .. _DCMTK: http://dicom.offis.de/dcmtk.php.en
 .. _Filesystem: http://www.boost.org/doc/libs/release/libs/filesystem/
 .. _Fusion: http://www.boost.org/doc/libs/release/libs/fusion/doc/html/
-.. _Github: https://github.com/lamyj/odil/releases
-.. _Git repository: https://github.com/lamyj/odil
+.. _Github: https://github.com/ferdymercury/odil/releases
+.. _Git repository: https://github.com/ferdymercury/odil
 .. _ICU4C: https://ssl.icu-project.org/apiref/icu4c/
 .. _JsonCpp: https://github.com/open-source-parsers/jsoncpp
 .. _Log: http://www.boost.org/doc/libs/release/libs/log/
