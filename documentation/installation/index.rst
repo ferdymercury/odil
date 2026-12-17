@@ -76,5 +76,4 @@ When building the Python wrappers, the Python interpreter, headers and libraries
 .. _pybind11: https://pybind11.readthedocs.io/en/stable/
 .. _Spirit: http://www.boost.org/doc/libs/release/libs/spirit/
 .. _Ubuntu: http://packages.ubuntu.com/search?keywords=odil&searchon=sourcenames&suite=all&section=all
-.. _unofficial packages: https://github.com/lamyj/packages/
 .. _Uuid: http://www.boost.org/doc/libs/release/libs/uuid/
