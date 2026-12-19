@@ -1,10 +1,6 @@
 Installation on Linux
 =====================
 
-Unofficial packages are provided for stable Debian and Ubuntu versions. After following the `instructions to set up the unofficial repository`_, install the ``odil`` package with the usual tools provided by your distribution, for example ``sudo apt-get install odil``.
-
-This will install the main command-line application as well as the C++ library and the Python wrappers.
-
 If your distribution has no pre-compiled package available, you can compile it from source; refer to the :doc:`generic install instructions <index>` for minimum required versions.
 
 Install dependencies
@@ -56,7 +52,6 @@ Install Odil
 
 If your install path is a standard system path (e.g. ``/usr`` or ``/usr/local``, being *root* may be required in these cases), no additional step need to be taken. In a user-dependent path or a non-standard system path, you may need to update two environment variables. Assuming your install prefix is ``/some/location``, add ``/some/location/bin`` to your ``PATH``, and ``/some/location/lib`` to your ``LD_LIBRARY_PATH``. With Python wrappers, you should also add ``/some/location/lib/python3.5/site-packages`` (update according to the Python version you built for) to your ``PYTHONPATH``.
 
-.. _instructions to set up the unofficial repository: https://github.com/lamyj/packages
 .. _make: https://www.gnu.org/software/make/
 .. _Ninja: https://ninja-build.org/
 
